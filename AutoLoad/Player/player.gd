@@ -40,6 +40,7 @@ func _potion_upgrade():
 	potion._potion_upgrade(true)
 	currency._potion_upgrade_cost(true)
 	
+	Game.save._save_player()
 	Game.save._save_potion()
 
 #포션 강화 초기화(테스트용)
@@ -47,4 +48,17 @@ func _reset_potion_upgrade():
 	potion._potion_reset()
 	currency._reset_potion_upgrade_cost()
 	
+	Game.save._save_player()
 	Game.save._save_potion()
+
+#무기 강화
+func _weapon_upgrade(name):
+	currency._weapon_upgrade_cost(true, name)
+	
+	Game.save._save_player()
+
+#무기 강화 초기화(테스트용)
+func _reset_weapon_upgrade(name):
+	currency._reset_weapon_upgrade_cost(name)
+	
+	Game.save._save_player()

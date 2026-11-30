@@ -25,6 +25,7 @@ extends Control
 @onready var right_under_panel = $Right_Panel/Right_Under_Panel
 
 @onready var weaponup_panel = $Right_Panel/Panel/WeaponUpPanel
+@onready var weaponup_btn = $Right_Panel/WeaponUpButton
 @onready var weaponup_normal = $Right_Panel/WeaponUpButton/WeaponUp_Normal
 @onready var weaponup_over = $Right_Panel/WeaponUpButton/WeaponUp_Over
 @onready var weaponup_texture = $Right_Panel/Panel/WeaponUpTexture
@@ -101,8 +102,10 @@ func _upgrade_preview():
 	if current_preview["lv"] == max_level:
 		_set_right_under(true)
 		item_max = true
+		weaponup_btn.disabled = true
 	else:
 		item_max = false
+		weaponup_btn.disabled = false
 	
 	
 func _sell_button_pressed():
@@ -133,8 +136,8 @@ func _on_weapon_up_button_pressed() -> void:
 	if selected_item_name == "" or item_max:
 		return
 		
-	Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 2)
-	#get_parent().get_parent().get_parent()._get_coin()
+	Game.maintenance._weapon_upgrade(selected_item_name)
+	get_parent().get_parent().get_parent()._get_coin()
 	_upgrade_preview()
 	_set_stone(true)
 
@@ -174,6 +177,7 @@ func _sell_inventory_control(show, other_press):
 func _set_up_item(item_name: String, item_type: String):
 	selected_item_name = item_name
 	weaponup_texture.texture = WeaponData.weapons[item_type].data[item_name]["texture"]
+	weaponup_btn.disabled = false
 	_set_language()
 	_set_left_item_name(true)
 	_upgrade_preview()
@@ -181,6 +185,7 @@ func _set_up_item(item_name: String, item_type: String):
 
 func _remove_up_item():
 	selected_item_name = ""
+	weaponup_btn.disabled = true
 	_set_stone(false)
 	_set_right_under(false)
 	_set_left_item_name(false)
@@ -196,3 +201,12 @@ func _set_left_item_name(selected):
 	else:
 		item_name_text.text = ""
 		
+
+
+func _on_button_pressed() -> void:
+	if selected_item_name == "" or Game.player.inventory.weapon[selected_item_name]["lv"] == 0:
+		return
+		
+	Game.maintenance._reset_weapon_upgrade(selected_item_name)
+	get_parent().get_parent().get_parent()._get_coin()
+	storeup_weapon._on_iventory_right_item_button_pressed(storeup_weapon.selected_panel)

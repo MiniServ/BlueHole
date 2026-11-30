@@ -22,6 +22,18 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2dd1r"]
+texture = ExtResource("1_iihsu")
+region_rect = Rect2(1841, 1353, 239, 89)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8aw1e"]
+texture = ExtResource("1_iihsu")
+region_rect = Rect2(2181, 1353, 239, 89)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olryk"]
+texture = ExtResource("1_iihsu")
+region_rect = Rect2(1841, 1353, 239, 89)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2dd1r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8aw1e"]
@@ -157,21 +169,32 @@ layout_mode = 0
 offset_right = 132.0
 offset_bottom = 132.0
 
-[node name="WeaponUpButton" type="TextureButton" parent="Right_Panel" unique_id=924817932]
+[node name="WeaponUpButton" type="Button" parent="Right_Panel" unique_id=1412927558]
+layout_mode = 0
+offset_left = 1081.0
+offset_top = 359.0
+offset_right = 1201.0
+offset_bottom = 403.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2dd1r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8aw1e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_olryk")
+
+[node name="WeaponUpButton2" type="TextureButton" parent="Right_Panel" unique_id=924817932]
+visible = false
 layout_mode = 0
 offset_left = 1081.0
 offset_top = 358.0
 offset_right = 1201.0
 offset_bottom = 403.0
 
-[node name="WeaponUp_Normal" type="Sprite2D" parent="Right_Panel/WeaponUpButton" unique_id=452956906]
+[node name="WeaponUp_Normal" type="Sprite2D" parent="Right_Panel/WeaponUpButton2" unique_id=452956906]
 position = Vector2(60, 23)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_iihsu")
 region_enabled = true
 region_rect = Rect2(1841, 1353, 239, 89)
 
-[node name="WeaponUp_Over" type="Sprite2D" parent="Right_Panel/WeaponUpButton" unique_id=867410737]
+[node name="WeaponUp_Over" type="Sprite2D" parent="Right_Panel/WeaponUpButton2" unique_id=867410737]
 visible = false
 position = Vector2(60, 23)
 scale = Vector2(0.5, 0.5)
@@ -436,9 +459,19 @@ theme = SubResource("Theme_ax3bx")
 [node name="Store_Up_Weapon_Inventory" parent="Left_Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=433938281 instance=ExtResource("5_ax3bx")]
 layout_mode = 2
 
+[node name="Button" type="Button" parent="." unique_id=1215270493]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 81.0
+offset_right = 745.0
+offset_bottom = 118.0
+text = "초기화(임시)"
+
 [connection signal="mouse_entered" from="Right_Panel/Panel/WeaponUpTextureButton" to="." method="_on_weapon_up_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="Right_Panel/Panel/WeaponUpTextureButton" to="." method="_on_weapon_up_texture_button_mouse_exited"]
 [connection signal="pressed" from="Right_Panel/Panel/WeaponUpTextureButton" to="." method="_on_weapon_up_texture_button_pressed"]
-[connection signal="mouse_entered" from="Right_Panel/WeaponUpButton" to="." method="_on_weapon_up_button_mouse_entered"]
-[connection signal="mouse_exited" from="Right_Panel/WeaponUpButton" to="." method="_on_weapon_up_button_mouse_exited"]
 [connection signal="pressed" from="Right_Panel/WeaponUpButton" to="." method="_on_weapon_up_button_pressed"]
+[connection signal="mouse_entered" from="Right_Panel/WeaponUpButton2" to="." method="_on_weapon_up_button_mouse_entered"]
+[connection signal="mouse_exited" from="Right_Panel/WeaponUpButton2" to="." method="_on_weapon_up_button_mouse_exited"]
+[connection signal="pressed" from="Right_Panel/WeaponUpButton2" to="." method="_on_weapon_up_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

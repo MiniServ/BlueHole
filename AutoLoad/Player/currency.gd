@@ -41,9 +41,9 @@ func _weapon_upgrade_cost(use, name):
 	var weapon: Dictionary = Game.player.inventory.weapon[name]
 	for i in weapon["lv"]:
 		cost += ceili(cost * 0.2)
-	
 	if use:
 		Game.player.soulstone -= cost
+		print(cost)
 	else:
 		return cost
 
@@ -52,7 +52,7 @@ func _reset_weapon_upgrade_cost(name):
 	var value = 5000
 	var cost = 5000
 	var weapon: Dictionary = Game.player.inventory.weapon[name]
-	for i in weapon["lv"]:
+	for i in weapon["lv"]-1:
 		value += ceili(value * 0.2)
 		cost += value
 	

@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 func _get_coin():
 	#snapshot = Api.stat.get_snapshot()
 	#coin.text = str(snapshot.get("growth_currency", 0))
-	soulstone.text = "111"
+	soulstone.text = str(Game.player.soulstone)
 
 func _on_player_button_mouse_entered() -> void:
 	player_normal.visible = false
