@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://3bkplboh8428" path="res://Art/ui/player_ui_box.png" id="3_vpy8x"]
 [ext_resource type="PackedScene" uid="uid://cwjl5fljlag73" path="res://Maintenance/Weapon_Upgrade/weapon_upgrade_inventory.tscn" id="5_ax3bx"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xian2"]
+texture = ExtResource("1_iihsu")
+region_rect = Rect2(1908.0024, 1267, 107.99756, 27)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kuy1h"]
 texture = ExtResource("1_iihsu")
 region_rect = Rect2(1692, 316, 263, 263)
@@ -88,6 +92,31 @@ VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_05fe2")
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_c44b2")
+
+[node name="StoneContainer" type="HBoxContainer" parent="." unique_id=1527359931]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 30.0
+offset_right = 317.0
+offset_bottom = 57.0
+theme_override_constants/separation = 5
+
+[node name="Panel" type="Panel" parent="StoneContainer" unique_id=2043100258]
+custom_minimum_size = Vector2(54, 15)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_xian2")
+
+[node name="Stone_After" type="Label" parent="StoneContainer" unique_id=910406145]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = ExtResource("3_ax3bx")
+theme_override_font_sizes/font_size = 22
+text = "100000000"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Right_Panel" type="Panel" parent="." unique_id=940299443]
 self_modulate = Color(1, 1, 1, 0)

@@ -3,6 +3,7 @@ extends RefCounted
 var stat = preload("res://AutoLoad/Player/stat.gd").new()
 var currency = preload("res://AutoLoad/Player/currency.gd").new()
 var potion = preload("res://AutoLoad/Player/potion.gd").new()
+var inventory = preload("res://AutoLoad/Player/inventory.gd").new()
 
 var level = 0
 var soulstone = 10000000

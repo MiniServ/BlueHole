@@ -1,6 +1,6 @@
 extends RefCounted
 
-
+#플레이어 강화 재화
 func _player_upgrade_cost(use, level):
 	var cost = 5000
 	cost += ceili(level ** 2 * 30)
@@ -10,11 +10,11 @@ func _player_upgrade_cost(use, level):
 	else:
 		return cost
 
+#플레이어 강화 리셋
 func _reset_player_upgrade_cost():
 	var cost = 0
 	for i in Game.player.level:
 		cost += 5000 + ceili(i ** 2 * 30)
-		print(cost)
 	
 	Game.player.soulstone += cost
 
@@ -33,4 +33,28 @@ func _reset_potion_upgrade_cost():
 	for i in Game.player.potion.potion_stat["lv"]:
 		cost += 5000
 	
+	Game.player.soulstone += cost
+
+#무기 강화 재화
+func _weapon_upgrade_cost(use, name):
+	var cost = 5000
+	var weapon: Dictionary = Game.player.inventory.weapon[name]
+	for i in weapon["lv"]:
+		cost += ceili(cost * 0.2)
+	
+	if use:
+		Game.player.soulstone -= cost
+	else:
+		return cost
+
+#무기 강화 리셋
+func _reset_weapon_upgrade_cost(name):
+	var value = 5000
+	var cost = 5000
+	var weapon: Dictionary = Game.player.inventory.weapon[name]
+	for i in weapon["lv"]:
+		value += ceili(value * 0.2)
+		cost += value
+	
+	print(cost)
 	Game.player.soulstone += cost

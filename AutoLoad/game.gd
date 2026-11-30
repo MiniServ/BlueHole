@@ -1,6 +1,7 @@
 extends Node
 
 var player = preload("res://AutoLoad/Player/player.gd").new()
+var maintenance = preload("res://AutoLoad/Maintenance/maintenance.gd").new()
 var save = preload("res://AutoLoad/SaveLoad/savemanager.gd").new()
 
 # Called when the node enters the scene tree for the first time.

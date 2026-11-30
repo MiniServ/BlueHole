@@ -1,4 +1,7 @@
 extends Control
+#재화
+@onready var stone_container = $StoneContainer
+@onready var stone_after = $StoneContainer/Stone_After
 
 @onready var before_name_text = $Right_Panel/Right_Under_Upgrade_Panel/HBox_Before_Name/Before_Name
 @onready var before_atk_text = $Right_Panel/Right_Under_Upgrade_Panel/HBox_Before_Attack/Before_Attack_Text
@@ -33,8 +36,9 @@ extends Control
 @onready var right_panel = $Right_Panel
 @onready var left_panel = $Left_Panel
 
-var selected_entry_id = ""
-var selected_item_id = "long_sword"
+var selected_item_name = ""
+
+var max_level = 9
 
 var item_max = false
 
@@ -43,14 +47,27 @@ func _ready() -> void:
 	_set_right_under(false)
 	_set_left_item_name(false)
 
+func _set_stone(use):
+	if !use or item_max:
+		stone_container.visible = false
+		return
+		
+	stone_container.visible = true
+	var cost = 0
+	cost += Game.player.currency._weapon_upgrade_cost(false, selected_item_name)
+	
+	var after_stone = Game.player.soulstone - cost
+	
+	stone_after.text = str(after_stone)
+	
 func _set_language():
 	var lang_stat = LangData.weapon_up.get(LangData.language)
 	var lang_stat2 = LangData.weapon_name.get(LangData.language)
 	
-	before_name_text.text = lang_stat2.get(selected_item_id) + " +"
+	before_name_text.text = lang_stat2.get(selected_item_name) + " +"
 	before_atk_text.text = lang_stat.get("watk") + " : "
 	before_amount_text.text = lang_stat.get("amount") + " : "
-	after_name_text.text = lang_stat2.get(selected_item_id) + " +"
+	after_name_text.text = lang_stat2.get(selected_item_name) + " +"
 	after_atk_text.text = lang_stat.get("watk") + " : "
 	after_amount_text.text = lang_stat.get("amount") + " : "
 	
@@ -71,44 +88,17 @@ func _upgrade_preview():
 	right_under_upgrade_max_text.visible = false
 	right_under_panel.visible = false
 	
-	#var preview: Dictionary = Api.maintenance.get_equipment_upgrade_preview(selected_entry_id, FrontGlobal.player_id)
-	var preview: Dictionary = Api.maintenance.get_equipment_upgrade_preview(
-		selected_entry_id,
-		FrontGlobal.player_id
-	)
+	var current_preview: Dictionary = Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 0)
+	var next_preview: Dictionary = Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 1)
 	
-	#print(preview.get("current_effects", {}))
+	before_upgrade.text = str(current_preview["lv"])
+	before_atk.text = str(current_preview["atk"])
+	before_amount.text = str(current_preview["cnt"])
+	after_upgrade.text = str(next_preview["lv"])
+	after_atk.text = str(next_preview["atk"])
+	after_amount.text = str(next_preview["cnt"])
 	
-	if not bool(preview.get("ok", false)):
-		#print(preview.get("reason", "UNKNOWN"))
-		return
-		
-	var current_level = preview.get("upgrade_level", 0)
-	var next_level = preview.get("next_upgrade_level", 0)
-	var max_level = preview.get("upgrade_level_max", 0)
-
-	var current_effects: Dictionary = preview.get("current_effects", {})
-	var stat_add: Dictionary = current_effects.get("stat_add", {})
-
-	var has_attack: bool = stat_add.has("physical_attack")
-	var current_atk: float = float(stat_add.get("physical_attack", 0.0))
-	#var current_atk = floor(preview["current_effects"]["stat_add"]["physical_attack"] * 10.0) / 10.0
-
-	var next_effects: Dictionary = preview.get("current_effects", {})
-	var next_stat_add: Dictionary = next_effects.get("stat_add", {})
-
-	var next_has_attack: bool = next_stat_add.has("physical_attack")
-	var next_atk: float = float(next_stat_add.get("physical_attack", 0.0))
-	#var next_atk = floor(preview["next_effects"]["stat_add"]["physical_attack"] * 10.0) / 10.0
-	
-	before_upgrade.text = str(current_level)
-	before_atk.text = str(current_atk)
-	before_amount.text = str(1)
-	after_upgrade.text = str(next_level)
-	after_atk.text = str(next_atk)
-	after_amount.text = str(1)
-	
-	if current_level == max_level:
+	if current_preview["lv"] == max_level:
 		_set_right_under(true)
 		item_max = true
 	else:
@@ -124,7 +114,7 @@ func _other_button_pressed():
 
 #무기 강화
 func _on_weapon_up_button_mouse_entered() -> void:
-	if selected_entry_id == "" or item_max:
+	if selected_item_name == "" or item_max:
 		return
 		
 	weaponup_normal.visible = false
@@ -132,7 +122,7 @@ func _on_weapon_up_button_mouse_entered() -> void:
 
 
 func _on_weapon_up_button_mouse_exited() -> void:
-	if selected_entry_id == "" or item_max:
+	if selected_item_name == "" or item_max:
 		return
 		
 	weaponup_normal.visible = true
@@ -140,12 +130,13 @@ func _on_weapon_up_button_mouse_exited() -> void:
 
 
 func _on_weapon_up_button_pressed() -> void:
-	if selected_entry_id == "" or item_max:
+	if selected_item_name == "" or item_max:
 		return
-	
-	var result: Dictionary = Api.maintenance.upgrade_inventory_item(selected_entry_id, FrontGlobal.player_id)
-	get_parent().get_parent().get_parent()._get_coin()
+		
+	Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 2)
+	#get_parent().get_parent().get_parent()._get_coin()
 	_upgrade_preview()
+	_set_stone(true)
 
 
 func _on_weapon_up_texture_button_mouse_entered() -> void:
@@ -180,16 +171,17 @@ func _sell_inventory_control(show, other_press):
 		right_panel.visible = true
 	get_parent().get_parent().get_parent().blocker.visible = false
 
-func _set_up_item(entry_id: String, item_id: String):
-	selected_entry_id = entry_id
-	selected_item_id = item_id
-	weaponup_texture.texture  = FrontGlobal._set_item_texture(item_id)
+func _set_up_item(item_name: String, item_type: String):
+	selected_item_name = item_name
+	weaponup_texture.texture = WeaponData.weapons[item_type].data[item_name]["texture"]
 	_set_language()
 	_set_left_item_name(true)
 	_upgrade_preview()
+	_set_stone(true)
 
 func _remove_up_item():
-	selected_entry_id = ""
+	selected_item_name = ""
+	_set_stone(false)
 	_set_right_under(false)
 	_set_left_item_name(false)
 	weaponup_texture.texture = null
@@ -197,7 +189,10 @@ func _remove_up_item():
 func _set_left_item_name(selected):
 	var lang_stat = LangData.weapon_name.get(LangData.language)
 	if selected:
-		item_name_text.text = lang_stat.get(selected_item_id)
+		if lang_stat.get(selected_item_name) == null:
+			item_name_text.text = "테스트 용 아이템"
+		else:
+			item_name_text.text = lang_stat.get(selected_item_name)
 	else:
 		item_name_text.text = ""
 		

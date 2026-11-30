@@ -242,6 +242,7 @@ static var weapon_up = {
 #무기
 static var weapon_name = {
 	0: {
+		"anchovy": "멸치",
 		"long_sword": "롱소드",
 		"weapon_poleaxe": "검(궤도)",
 		"weapon_inquisitor_axe": "검(난사)",
