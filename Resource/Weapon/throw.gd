@@ -1,7 +1,7 @@
 extends Resource
 #투척
 
-var sardine: Dictionary ={
+var data: Dictionary ={
 	#정어리
 	"sardine": {
 		"name": "sardine",
@@ -14,5 +14,6 @@ var sardine: Dictionary ={
 		"skill": "boost",
 		"wgt": 1,
 		"cnt": 3,
+		"cost": 1000,
 	},
 }

@@ -5,7 +5,7 @@ extends Control
 @onready var storesell_left = $Left_Panel
 @onready var storesell_weapon = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Weapon_Inventory
 @onready var storesell_accessory = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Accessory_Inventory
-@onready var storesell_memory = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Accessory_Inventory
+@onready var storesell_syncro = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Syncro_Inventory
 
 @onready var storesellapply_normal = $Right_Panel/StoreSellApplyButton/StoreSellApply_Normal
 @onready var storesellapply_over = $Right_Panel/StoreSellApplyButton/StoreSellApply_Over
@@ -17,11 +17,11 @@ extends Control
 @onready var weaponsell_over = $Left_Panel/WeaponSellButton/WeaponSell_Over
 @onready var accessorysell_normal = $Left_Panel/AccessorySellButton/AccessorySell_Normal
 @onready var accessorysell_over = $Left_Panel/AccessorySellButton/AccessorySell_Over
-@onready var helmetsell_normal = $Left_Panel/HelmetSellButton/HelmetSell_Normal
-@onready var helmetsell_over = $Left_Panel/HelmetSellButton/HelmetSell_Over
+@onready var syncrosell_normal = $Left_Panel/SyncroSellButton/SyncroSell_Normal
+@onready var syncrosell_over = $Left_Panel/SyncroSellButton/SyncroSell_Over
 @onready var weaponsell_button = $Left_Panel/WeaponSellButton
 @onready var accessorysell_button = $Left_Panel/AccessorySellButton
-@onready var helmetell_button = $Left_Panel/HelmetSellButton
+@onready var syncroell_button = $Left_Panel/SyncroSellButton
 @onready var weaponup_left = $Left_Panel/WeaponUp
 
 @onready var right_panel = $Right_Panel
@@ -31,21 +31,20 @@ extends Control
 
 var click_left = ""
 
-var sell_item_type = []
-var entry_id = []
+var sell_item: Dictionary
 
-var selected_item_id = ""
+var selected_item_name = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_set_left_item_name(false)
+	_set_left_item_name(false, "")
 
 	
 func _sell_button_pressed():
 	_on_weapon_sell_button_pressed()
 	storesell_weapon._after_sell()
 	storesell_accessory._after_sell()
-	storesell_memory._after_sell()
+	storesell_syncro._after_sell()
 	_sell_inventory_control(true)
 
 #func _after_buy():
@@ -75,24 +74,28 @@ func _sell_inventory_control(show):
 		right_panel.visible = true
 
 
-func create_item(name: String, item_id: String) -> void:
+func _create_item(item_name: String, item_type: String, type: String) -> void:
 	#print(item_id)
 	var panel := Panel.new()
-	panel.name = name
+	panel.name = item_name
 	panel.custom_minimum_size = Vector2(130, 130)
 
 	var button := TextureButton.new()
-	button.name = item_id
-	button.anchor_right = 1.0
-	button.anchor_bottom = 1.0
-	button.texture_normal  = FrontGlobal._set_item_texture(item_id)
+	match type:
+		"weapon": button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
+		"accessory": button.texture_normal = AccData.data[item_name]["texture"]
+		"syncro": button.texture_normal = SyncData.data[item_name]["texture"]
 	button.ignore_texture_size = true
-	button.stretch_mode = TextureButton.STRETCH_SCALE
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	button.custom_minimum_size = Vector2(122, 122)
 
 	panel.add_child(button)
 	storesell_grid.add_child(panel)
+	
+	button.set_anchors_and_offsets_preset(
+		Control.PRESET_CENTER,
+		Control.PRESET_MODE_KEEP_SIZE
+	)
 	
 	_set_panel_style(panel, false)
 
@@ -100,8 +103,8 @@ func create_item(name: String, item_id: String) -> void:
 	button.mouse_exited.connect(_on_sell_item_button_mouse_exited.bind(panel))
 	button.pressed.connect(_on_sell_right_item_button_pressed.bind(panel))
 	
-	selected_item_id = item_id
-	_set_left_item_name(true)
+	selected_item_name = item_name
+	_set_left_item_name(true, type)
 	
 func _set_panel_style(panel: Panel, selected: bool) -> void:
 	var style := StyleBoxFlat.new()
@@ -123,23 +126,23 @@ func _on_sell_item_button_mouse_exited(panel: Panel) -> void:
 
 func _on_sell_right_item_button_pressed(panel: Panel) -> void:
 	panel.queue_free()
-	var name = panel.name
-	var result = name.trim_suffix("_1")
-	if sell_item_type.has("weapon"):
-		var target = storesell_weapon.get_node(result)
+	var name = str(panel.name)
+	if sell_item[name]["type"] == "weapon":
+		var target = storesell_weapon.get_node(name)
 		storesell_weapon._remove_right_panel(target)
-	if sell_item_type.has("accessory"):
-		var target = storesell_accessory.get_node(result)
+	elif sell_item[name]["type"] == "accessory":
+		var target = storesell_accessory.get_node(name)
 		storesell_accessory._remove_right_panel(target)
-	if sell_item_type.has("memory"):
-		var target = storesell_memory.get_node(result)
-		storesell_memory._remove_right_panel(target)
+	elif sell_item[name]["type"] == "syncro":
+		var target = storesell_syncro.get_node(name)
+		storesell_syncro._remove_right_panel(target)
 	#print(entry_id)
 
 
 func _remove_item(target_name: String):
 	var target = storesell_grid.get_node(target_name)
 	target.queue_free()
+	_set_left_item_name(false, "")
 	
 
 func _on_store_sell_apply_button_mouse_entered() -> void:
@@ -155,22 +158,21 @@ func _on_store_sell_apply_button_mouse_exited() -> void:
 
 
 func _on_store_sell_apply_button_pressed() -> void:
-	for a in entry_id.size():
-		var result = Api.maintenance.sell_inventory_item(entry_id[a], FrontGlobal.player_id)
-		if sell_item_type.has("weapon"):
+	for a in sell_item.values():
+		Game.maintenance._sell_item(a["name"], a["item_type"], a["type"])
+		if a["type"] == "weapon":
 			storesell_weapon._after_sell()
-		if sell_item_type.has("accessory"):
+		if a["type"] == "accessory":
 			storesell_accessory._after_sell()
-		if sell_item_type.has("memory"):
-			storesell_memory._after_sell()
-		entry_id.erase(get_child(0).get_meta("entry_id"))
-		#_on_store_sell_cancel_button_pressed()
+		if a["type"] == "syncro":
+			storesell_syncro._after_sell()
+	sell_item.clear()
 	for child in storesell_grid.get_children():
 		remove_child(child)
 		child.queue_free()
 	get_parent().get_parent().get_parent()._get_coin()
 	get_parent().get_node("Store_Buy")._after_sell()
-	_set_left_item_name(false)
+	_set_left_item_name(false, "")
 
 func _on_store_sell_cancel_button_mouse_entered() -> void:
 	storesellcancel_normal.visible = false
@@ -210,7 +212,7 @@ func _on_weapon_sell_button_pressed() -> void:
 	
 	storesell_weapon.visible = true
 	storesell_accessory.visible = false
-	storesell_memory.visible = false
+	storesell_syncro.visible = false
 
 
 func _on_accessory_sell_button_mouse_entered() -> void:
@@ -234,43 +236,47 @@ func _on_accessory_sell_button_pressed() -> void:
 	
 	storesell_weapon.visible = false
 	storesell_accessory.visible = true
-	storesell_memory.visible = false
+	storesell_syncro.visible = false
 
 
-func _on_helmet_sell_button_mouse_entered() -> void:
-	helmetsell_normal.visible = false
-	helmetsell_over.visible = true
+func _on_syncro_sell_button_mouse_entered() -> void:
+	syncrosell_normal.visible = false
+	syncrosell_over.visible = true
 
 
-func _on_helmet_sell_button_mouse_exited() -> void:
-	if click_left == "memory":
+func _on_syncro_sell_button_mouse_exited() -> void:
+	if click_left == "syncro":
 		return
 		
-	helmetsell_normal.visible = true
-	helmetsell_over.visible = false
+	syncrosell_normal.visible = true
+	syncrosell_over.visible = false
 
 
-func _on_helmet_sell_button_pressed() -> void:
-	helmetsell_normal.visible = false
-	helmetsell_over.visible = true
-	click_left = "memory"
+func _on_syncro_sell_button_pressed() -> void:
+	syncrosell_normal.visible = false
+	syncrosell_over.visible = true
+	click_left = "syncro"
 	_click_left_reset()
 	
 	storesell_weapon.visible = false
 	storesell_accessory.visible = false
-	storesell_memory.visible = true
+	storesell_syncro.visible = true
 
 func _click_left_reset():
 	_on_weapon_sell_button_mouse_exited()
 	_on_accessory_sell_button_mouse_exited()
-	_on_helmet_sell_button_mouse_exited()
+	_on_syncro_sell_button_mouse_exited()
 
-func _set_left_item_name(selected):
-	var lang_stat = LangData.weapon_name.get(LangData.language)
+func _set_left_item_name(selected, type):
+	var lang_stat
+	match type:
+		"weapon": lang_stat = LangData.weapon_name.get(LangData.language)
+		"accessory": lang_stat = LangData.accessory_name.get(LangData.language)
+		"syncro": lang_stat = LangData.syncro_name.get(LangData.language)
 	if selected:
-		if lang_stat.get(selected_item_id) == null:
+		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"
 		else:
-			item_name_text.text = lang_stat.get(selected_item_id)
+			item_name_text.text = lang_stat.get(selected_item_name)
 	else:
 		item_name_text.text = ""

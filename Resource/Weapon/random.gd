@@ -14,5 +14,6 @@ var data: Dictionary ={
 		"skill": "proliferous",
 		"wgt": 1,
 		"cnt": 10,
+		"cost": 1000,
 	},
 }

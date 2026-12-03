@@ -14,10 +14,10 @@ extends CanvasLayer
 @onready var soulstone = $MarginContainer/Panel/SoulStone_Text
 
 @onready var player_upgrade = $MarginContainer/Panel/Player_Upgrade
-#@onready var Store_Buy = $MarginContainer/Panel/Store_Buy
+@onready var Store_Buy = $MarginContainer/Panel/Store_Buy
 @onready var weapon_upgrade = $MarginContainer/Panel/Weapon_Upgrade
 @onready var potion = $MarginContainer/Panel/Potion
-#@onready var Store_Sell = $MarginContainer/Panel/Store_Sell
+@onready var Store_Sell = $MarginContainer/Panel/Store_Sell
 
 @onready var blocker = $Blocker
 
@@ -70,9 +70,9 @@ func _on_player_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = true
-	#Store_Buy.visible = false
+	Store_Buy.visible = false
 	potion.visible = false
-	#Store_Sell._other_button_pressed()
+	Store_Sell._other_button_pressed()
 	weapon_upgrade._other_button_pressed()
 	
 
@@ -98,9 +98,9 @@ func _on_store_buy_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = false
-	#Store_Buy.visible = true
+	Store_Buy.visible = true
 	potion.visible = false
-	#Store_Sell._other_button_pressed()
+	Store_Sell._other_button_pressed()
 	weapon_upgrade._other_button_pressed()
 
 
@@ -125,11 +125,11 @@ func _on_weapon_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = false
-	#Store_Buy.visible = false
+	Store_Buy.visible = false
 	potion.visible = false
 	weapon_upgrade._sell_button_pressed()
 	weapon_upgrade.visible = true
-	#Store_Sell._other_button_pressed()
+	Store_Sell._other_button_pressed()
 
 
 func _on_potion_button_mouse_entered() -> void:
@@ -153,9 +153,9 @@ func _on_potion_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = false
-	#Store_Buy.visible = false
+	Store_Buy.visible = false
 	potion.visible = true
-	#Store_Sell._other_button_pressed()
+	Store_Sell._other_button_pressed()
 	weapon_upgrade._other_button_pressed()
 
 
@@ -180,12 +180,12 @@ func _on_store_sell_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = false
-	#Store_Buy.visible = false
+	Store_Buy.visible = false
 	potion.visible = false
-	#Store_Sell.visible = true
+	Store_Sell.visible = true
 	weapon_upgrade._other_button_pressed()
 	
-	#Store_Sell._sell_button_pressed()
+	Store_Sell._sell_button_pressed()
 
 func _click_reset():
 	_on_player_button_mouse_exited()
@@ -311,8 +311,8 @@ func _on_button_pressed() -> void:
 	player_upgrade.visible = false
 	potion.visible = false
 	weapon_upgrade.visible = false
-	#Store_Buy.visible = false
-	#Store_Sell.visible = false
+	Store_Buy.visible = false
+	Store_Sell.visible = false
 
 
 #func _on_weapon_up_texture_button_mouse_entered() -> void:

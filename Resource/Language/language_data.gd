@@ -239,10 +239,30 @@ static var weapon_up = {
 	},
 }
 
+#동기화
+static var syncro_name = {
+	0: {
+		"shark": "상어",
+	},
+}
+
+#악세
+static var accessory_name = {
+	0: {
+		"hp_acc": "체력증가",
+		"hp_more_acc": "체력많이증가",
+	},
+}
+
 #무기
 static var weapon_name = {
 	0: {
 		"anchovy": "멸치",
+		"sonic_generator": "초음파발생기",
+		"gas_gun": "가스총",
+		"cutlassfish": "갈치",
+		"harpoon": "작살",
+		"sardine": "정어리",
 		"long_sword": "롱소드",
 		"weapon_poleaxe": "검(궤도)",
 		"weapon_inquisitor_axe": "검(난사)",

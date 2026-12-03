@@ -1,7 +1,7 @@
 extends Resource
 #사출
 
-var harpoon: Dictionary ={
+var data: Dictionary ={
 	#작살
 	"harpoon":{
 		"name": "harpoon",
@@ -13,6 +13,7 @@ var harpoon: Dictionary ={
 		"cri_dmg": 1.25,
 		"skill": "acceleration",
 		"wgt": 1,
-		"cnt": 1
+		"cnt": 1,
+		"cost": 1000,
 	},
 }

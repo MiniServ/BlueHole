@@ -92,7 +92,7 @@ func _upgrade_preview():
 	var current_preview: Dictionary = Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 0)
 	var next_preview: Dictionary = Game.maintenance.weapon._get_weapon_upgrade(selected_item_name, 1)
 	
-	before_upgrade.text = str(current_preview["lv"])
+	before_upgrade.text = str(int(current_preview["lv"]))
 	before_atk.text = str(current_preview["atk"])
 	before_amount.text = str(current_preview["cnt"])
 	after_upgrade.text = str(next_preview["lv"])

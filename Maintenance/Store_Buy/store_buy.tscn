@@ -1,28 +1,37 @@
 [gd_scene format=3 uid="uid://cc4buvxkblwfk"]
 
-[ext_resource type="Script" uid="uid://bhi6on7jna60g" path="res://Maintenance/store_buy.gd" id="1_ot8bd"]
+[ext_resource type="Script" uid="uid://bhi6on7jna60g" path="res://Maintenance/Store_Buy/store_buy.gd" id="1_ot8bd"]
 [ext_resource type="Texture2D" uid="uid://ceha715dpl6d4" path="res://Art/ui/Strore_ui_box.png" id="1_vri85"]
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="3_ot8bd"]
 [ext_resource type="Theme" uid="uid://bkmmg6ftncnjr" path="res://Theme/scroll_theme.tres" id="4_ot8bd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vnb14"]
+texture = ExtResource("1_vri85")
+region_rect = Rect2(1908.0024, 1267, 107.99756, 27)
 
 [node name="Store_Buy" type="Control" unique_id=1974663687]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_ot8bd")
 
-[node name="Arrow12" type="Sprite2D" parent="." unique_id=1599124763]
-position = Vector2(190.27754, 42)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_vri85")
-region_enabled = true
-region_rect = Rect2(1907.6051, 1266.4908, 108.696655, 27.67627)
-
-[node name="Coin_After" type="Label" parent="." unique_id=1544839604]
+[node name="StoneContainer" type="HBoxContainer" parent="." unique_id=621301847]
 layout_mode = 0
-offset_left = 222.27753
+offset_left = 163.0
 offset_top = 30.0
-offset_right = 317.27753
+offset_right = 317.0
 offset_bottom = 57.0
+theme_override_constants/separation = 5
+
+[node name="Panel" type="Panel" parent="StoneContainer" unique_id=688279150]
+custom_minimum_size = Vector2(54, 15)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_vnb14")
+
+[node name="Stone_After" type="Label" parent="StoneContainer" unique_id=1549490268]
+layout_mode = 2
+size_flags_horizontal = 10
 theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
 theme_override_fonts/font = ExtResource("3_ot8bd")
 theme_override_font_sizes/font_size = 22

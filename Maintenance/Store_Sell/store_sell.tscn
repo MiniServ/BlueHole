@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://slul887n7cv7" path="res://Maintenance/Store_Sell/store_sell_weapon_inventory.tscn" id="4_8qtn3"]
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="4_ot3d3"]
 [ext_resource type="PackedScene" uid="uid://lsfqlpxugofm" path="res://Maintenance/Store_Sell/store_sell_accessory_inventory.tscn" id="5_21myi"]
-[ext_resource type="PackedScene" uid="uid://bp0jqb1nvqxji" path="res://Maintenance/Store_Sell/store_sell_memory_inventory.tscn" id="6_21myi"]
+[ext_resource type="PackedScene" uid="uid://bp0jqb1nvqxji" path="res://Maintenance/Store_Sell/store_sell_syncro_inventory.tscn" id="6_21myi"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qunr1"]
 texture = ExtResource("2_ylc3n")
@@ -286,21 +286,21 @@ texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(307, 374, 74, 88)
 
-[node name="HelmetSellButton" type="TextureButton" parent="Left_Panel" unique_id=620404440]
+[node name="SyncroSellButton" type="TextureButton" parent="Left_Panel" unique_id=620404440]
 layout_mode = 0
 offset_left = 489.0
 offset_top = 19.0
 offset_right = 561.0
 offset_bottom = 91.0
 
-[node name="HelmetSell_Normal" type="Sprite2D" parent="Left_Panel/HelmetSellButton" unique_id=608850603]
+[node name="SyncroSell_Normal" type="Sprite2D" parent="Left_Panel/SyncroSellButton" unique_id=608850603]
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(538, 103, 103, 121)
 
-[node name="HelmetSell_Over" type="Sprite2D" parent="Left_Panel/HelmetSellButton" unique_id=1251619782]
+[node name="SyncroSell_Over" type="Sprite2D" parent="Left_Panel/SyncroSellButton" unique_id=1251619782]
 visible = false
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
@@ -353,7 +353,7 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[node name="Store_Sell_Memory_Inventory" parent="Left_Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1503696425 instance=ExtResource("6_21myi")]
+[node name="Store_Sell_Syncro_Inventory" parent="Left_Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1503696425 instance=ExtResource("6_21myi")]
 visible = false
 layout_mode = 2
 
@@ -369,6 +369,6 @@ layout_mode = 2
 [connection signal="mouse_entered" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_entered"]
 [connection signal="mouse_exited" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_exited"]
 [connection signal="pressed" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_pressed"]
-[connection signal="mouse_entered" from="Left_Panel/HelmetSellButton" to="." method="_on_helmet_sell_button_mouse_entered"]
-[connection signal="mouse_exited" from="Left_Panel/HelmetSellButton" to="." method="_on_helmet_sell_button_mouse_exited"]
-[connection signal="pressed" from="Left_Panel/HelmetSellButton" to="." method="_on_helmet_sell_button_pressed"]
+[connection signal="mouse_entered" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_mouse_entered"]
+[connection signal="mouse_exited" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_mouse_exited"]
+[connection signal="pressed" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_pressed"]

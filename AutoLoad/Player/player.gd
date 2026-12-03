@@ -62,3 +62,26 @@ func _reset_weapon_upgrade(name):
 	currency._reset_weapon_upgrade_cost(name)
 	
 	Game.save._save_player()
+
+#아이템 구매
+func _buy_item(name, item_type, type, use):
+	currency._buy_item_cost(name, item_type, type, use)
+	match type:
+		"weapon": inventory._add_weapon(name, item_type)
+		"accessory": inventory._add_accessory(name)
+		"syncro": inventory._add_syncro(name)
+	
+	Game.save._save_inventory()
+	Game.save._save_player()
+
+#아이템 판매
+func _sell_item(name, item_type, type, use):
+	currency._sell_item_cost(name, item_type, type, use)
+	match type:
+		"weapon": inventory._erase_weapon(name)
+		"accessory": inventory._erase_accessory(name)
+		"syncro": inventory._erase_syncro(name)
+	
+	Game.save._save_inventory()
+	Game.save._save_player()
+	

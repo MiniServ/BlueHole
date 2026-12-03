@@ -13,6 +13,7 @@ var data: Dictionary ={
 		"cri_dmg": 1.5,
 		"skill": "enlargement",
 		"wgt": 1,
-		"cnt": 1
+		"cnt": 1,
+		"cost": 1000,
 	},
 }

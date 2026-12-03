@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://fmwkfn02ak03" path="res://Art/item/soul_coin.png" id="4_m7a3a"]
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="5_0w6g3"]
 [ext_resource type="PackedScene" uid="uid://c457lubydt6yt" path="res://Maintenance/Player_Upgrade/player_upgrade.tscn" id="6_hoe2s"]
+[ext_resource type="PackedScene" uid="uid://cc4buvxkblwfk" path="res://Maintenance/Store_Buy/store_buy.tscn" id="7_7ajp1"]
 [ext_resource type="PackedScene" uid="uid://fobd4oj3ly1q" path="res://Maintenance/Weapon_Upgrade/weapon_upgrade.tscn" id="8_nij1q"]
 [ext_resource type="PackedScene" uid="uid://8fd7278sroa1" path="res://Maintenance/Potion/potion.tscn" id="9_12k8o"]
+[ext_resource type="PackedScene" uid="uid://frhkhfbpsgmd" path="res://Maintenance/Store_Sell/store_sell.tscn" id="10_en7yl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgjno"]
 texture = ExtResource("3_p2rhb")
@@ -182,12 +184,19 @@ vertical_alignment = 1
 [node name="Player_Upgrade" parent="MarginContainer/Panel" unique_id=629512587 instance=ExtResource("6_hoe2s")]
 layout_mode = 1
 
+[node name="Store_Buy" parent="MarginContainer/Panel" unique_id=1974663687 instance=ExtResource("7_7ajp1")]
+visible = false
+layout_mode = 0
+
 [node name="Weapon_Upgrade" parent="MarginContainer/Panel" unique_id=2058134427 instance=ExtResource("8_nij1q")]
 visible = false
 layout_mode = 0
 
 [node name="Potion" parent="MarginContainer/Panel" unique_id=1955637590 instance=ExtResource("9_12k8o")]
 visible = false
+layout_mode = 0
+
+[node name="Store_Sell" parent="MarginContainer/Panel" unique_id=148657625 instance=ExtResource("10_en7yl")]
 layout_mode = 0
 
 [node name="Blocker" type="Control" parent="." unique_id=1651530512]

@@ -56,5 +56,35 @@ func _reset_weapon_upgrade_cost(name):
 		value += ceili(value * 0.2)
 		cost += value
 	
-	print(cost)
 	Game.player.soulstone += cost
+
+#아이템 구매 재화
+func _buy_item_cost(name, item_type, type, use):
+	var cost
+	match type:
+		"weapon": cost = WeaponData.weapons[item_type].data[name]["cost"]
+		"accessory": cost = AccData.data[name]["cost"]
+		"syncro": cost = SyncData.data[name]["cost"]
+	
+	if use:
+		Game.player.soulstone -= cost
+	else:
+		return cost
+
+#아이템 판매 재화
+func _sell_item_cost(name, item_type, type, use):
+	var cost = 100
+	
+	if type == "weapon":
+		var value = 5000
+		var weapon: Dictionary = Game.player.inventory.weapon[name]
+		for i in weapon["lv"]-1:
+			value += ceili(value * 0.2)
+			
+		value = roundi(value * 0.6)
+		cost += value
+	
+	if use:
+		Game.player.soulstone += cost
+	else:
+		return cost

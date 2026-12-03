@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _get_inventory_weapon():
 	for weapon in Game.player.inventory.weapon.values():
-		create_item(weapon["name"], weapon["type"])
+		_create_item(weapon["name"], weapon["type"])
 
 func _reset_inven():
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
@@ -30,7 +30,7 @@ func _reset_inven():
 	#_load_inventory()
 	_get_inventory_weapon()
 
-func create_item(item_name: String, item_type: String) -> void:
+func _create_item(item_name: String, item_type: String) -> void:
 	var panel := Panel.new()
 	panel.name = item_name
 	panel.custom_minimum_size = Vector2(130, 130)
@@ -41,7 +41,7 @@ func create_item(item_name: String, item_type: String) -> void:
 	button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	button.custom_minimum_size = Vector2(124, 124)
+	button.custom_minimum_size = Vector2(122, 122)
 
 	panel.add_child(button)
 	add_child(panel)
@@ -61,7 +61,7 @@ func _set_panel_style(panel: Panel, selected: bool) -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#2c2f33")
 	style.border_color = Color.WHITE if selected else Color("#2b2b2f")
-	style.set_border_width_all(3)
+	style.set_border_width_all(4)
 
 	panel.add_theme_stylebox_override("panel", style)
 
