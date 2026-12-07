@@ -1,0 +1,2094 @@
+[gd_scene format=3 uid="uid://goww6w3113by"]
+
+[ext_resource type="Script" uid="uid://beqlh1st2fxx6" path="res://ui/menu/equipment.gd" id="1_vlc7g"]
+[ext_resource type="Texture2D" uid="uid://dur7ugkt7gli4" path="res://ui/art/ui/player_ui_box.png" id="2_otnfo"]
+[ext_resource type="Texture2D" uid="uid://7310yxtp622r" path="res://ui/art/item/potion_empty.png" id="3_i6amg"]
+[ext_resource type="Texture2D" uid="uid://c2huqr24go04f" path="res://ui/art/item/potion_hp.png" id="4_gqs7q"]
+[ext_resource type="Texture2D" uid="uid://camwoqstipo3d" path="res://ui/art/item/potion_mp.png" id="5_v01ln"]
+[ext_resource type="PackedScene" uid="uid://bno7ait3yntdh" path="res://ui/menu/equip_weapon_inventory.tscn" id="6_gqs7q"]
+[ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://ui/font/MonaS12.ttf" id="6_qblh2"]
+[ext_resource type="Theme" uid="uid://bkmmg6ftncnjr" path="res://ui/utility/scroll_theme.tres" id="7_0r6qe"]
+[ext_resource type="PackedScene" uid="uid://bfnqsuuhscr4c" path="res://ui/menu/equip_accessory_inventory.tscn" id="7_dx1kn"]
+[ext_resource type="PackedScene" uid="uid://cuwbpghhqry1m" path="res://ui/menu/equip_talisman_inventory.tscn" id="8_qblh2"]
+[ext_resource type="Texture2D" uid="uid://b0o7sfs68dir8" path="res://ui/art/test/image.png" id="11_gwdjw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlc7g"]
+texture = ExtResource("2_otnfo")
+region_rect = Rect2(6454, 54, 3078, 1709)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qblh2"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_2dd1r"]
+base_font = ExtResource("6_qblh2")
+variation_embolden = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0r6qe"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gwdjw"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp7hm"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dx1kn"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bd84p"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fq30s"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hl3n3"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfivw"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52p3r"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dx1kn"]
+atlas = ExtResource("3_i6amg")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qblh2"]
+atlas = ExtResource("3_i6amg")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r6qe"]
+atlas = ExtResource("3_i6amg")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwdjw"]
+atlas = ExtResource("4_gqs7q")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp7hm"]
+atlas = ExtResource("4_gqs7q")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52p3r"]
+atlas = ExtResource("4_gqs7q")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s631"]
+atlas = ExtResource("5_v01ln")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd84p"]
+atlas = ExtResource("5_v01ln")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fq30s"]
+atlas = ExtResource("5_v01ln")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8aw1e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dx1kn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qblh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r6qe")
+}],
+"loop": 1,
+"name": &"Empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwdjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp7hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52p3r")
+}],
+"loop": 1,
+"name": &"HP",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s631")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bd84p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fq30s")
+}],
+"loop": 1,
+"name": &"MP",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8s631"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxak1"]
+bg_color = Color(0.17254902, 0.18431373, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.16862746, 0.18431373, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2dd1r"]
+texture = ExtResource("2_otnfo")
+region_rect = Rect2(1188, 160, 263, 263)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2dd1r"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sd7w8"]
+texture = ExtResource("2_otnfo")
+region_rect = Rect2(3200, 54, 1354, 1709)
+
+[node name="Equipment" type="CanvasLayer" unique_id=231607376]
+script = ExtResource("1_vlc7g")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1121468950]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1787471417]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_vlc7g")
+
+[node name="Weapon1" type="Panel" parent="MarginContainer/Panel" unique_id=187221293]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 50.0
+offset_right = 159.0
+offset_bottom = 182.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qblh2")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Weapon1" unique_id=21343507]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 14.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "1"
+
+[node name="Weapon1" type="TextureButton" parent="MarginContainer/Panel/Weapon1" unique_id=746463393]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Weapon1_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon1/Weapon1" unique_id=1999034164]
+position = Vector2(65, 68.375)
+scale = Vector2(0.5, 0.5231707)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(75, 671, 76, 217)
+
+[node name="Weapon1_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon1/Weapon1" unique_id=104534986]
+visible = false
+position = Vector2(65, 68.500015)
+scale = Vector2(0.52777773, 0.5512195)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="Weapon1_Texture" type="TextureRect" parent="MarginContainer/Panel/Weapon1/Weapon1" unique_id=631474998]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+expand_mode = 1
+
+[node name="Weapon2" type="Panel" parent="MarginContainer/Panel" unique_id=763908221]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 50.0
+offset_right = 400.0
+offset_bottom = 182.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0r6qe")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Weapon2" unique_id=2098762555]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "2"
+
+[node name="Weapon2" type="TextureButton" parent="MarginContainer/Panel/Weapon2" unique_id=863577460]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Weapon2_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon2/Weapon2" unique_id=817274299]
+position = Vector2(65, 68.375)
+scale = Vector2(0.5, 0.5231707)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(75, 671, 76, 217)
+
+[node name="Weapon2_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon2/Weapon2" unique_id=430041320]
+visible = false
+position = Vector2(65, 68.5)
+scale = Vector2(0.528, 0.551)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="Weapon2_Texture" type="TextureRect" parent="MarginContainer/Panel/Weapon2/Weapon2" unique_id=1170430276]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+expand_mode = 1
+
+[node name="Weapon3" type="Panel" parent="MarginContainer/Panel" unique_id=864670845]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 50.0
+offset_right = 643.0
+offset_bottom = 182.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gwdjw")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Weapon3" unique_id=520345949]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "3"
+
+[node name="Weapon3" type="TextureButton" parent="MarginContainer/Panel/Weapon3" unique_id=2069237731]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Weapon3_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon3/Weapon3" unique_id=1752229539]
+position = Vector2(65, 68.375)
+scale = Vector2(0.5, 0.5231707)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(75, 671, 76, 217)
+
+[node name="Weapon3_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon3/Weapon3" unique_id=1041060764]
+visible = false
+position = Vector2(65, 68.5)
+scale = Vector2(0.528, 0.551)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="Weapon3_Texture" type="TextureRect" parent="MarginContainer/Panel/Weapon3/Weapon3" unique_id=1666729449]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+expand_mode = 1
+
+[node name="Weapon4" type="Panel" parent="MarginContainer/Panel" unique_id=2050446738]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 224.0
+offset_right = 278.0
+offset_bottom = 356.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wp7hm")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Weapon4" unique_id=1998103479]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "4"
+
+[node name="Weapon4" type="TextureButton" parent="MarginContainer/Panel/Weapon4" unique_id=2033015743]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Weapon4_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon4/Weapon4" unique_id=1286293083]
+position = Vector2(65, 68.375)
+scale = Vector2(0.5, 0.5231707)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(75, 671, 76, 217)
+
+[node name="Weapon4_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon4/Weapon4" unique_id=1755276719]
+visible = false
+position = Vector2(65, 68.5)
+scale = Vector2(0.528, 0.551)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="Weapon4_Texture" type="TextureRect" parent="MarginContainer/Panel/Weapon4/Weapon4" unique_id=1065081184]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 132.0
+offset_bottom = 131.0
+expand_mode = 1
+
+[node name="Weapon5" type="Panel" parent="MarginContainer/Panel" unique_id=1774199437]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 224.0
+offset_right = 522.0
+offset_bottom = 356.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dx1kn")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Weapon5" unique_id=1134773963]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "5"
+
+[node name="Weapon5" type="TextureButton" parent="MarginContainer/Panel/Weapon5" unique_id=1389669585]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Weapon5_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon5/Weapon5" unique_id=131595783]
+position = Vector2(65, 68.375)
+scale = Vector2(0.5, 0.5231707)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(75, 671, 76, 217)
+
+[node name="Weapon5_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon5/Weapon5" unique_id=221679549]
+visible = false
+position = Vector2(65, 68.5)
+scale = Vector2(0.528, 0.551)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="Weapon5_Texture" type="TextureRect" parent="MarginContainer/Panel/Weapon5/Weapon5" unique_id=285130645]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+expand_mode = 1
+
+[node name="Accessory1" type="Panel" parent="MarginContainer/Panel" unique_id=2141131265]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 440.0
+offset_right = 159.0
+offset_bottom = 572.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd84p")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Accessory1" unique_id=246113612]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 14.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "1"
+
+[node name="Accessory1" type="TextureButton" parent="MarginContainer/Panel/Accessory1" unique_id=295210791]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Accessory1_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory1/Accessory1" unique_id=1779503270]
+position = Vector2(67, 66.499954)
+scale = Vector2(0.5, 0.503)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(300, 678, 174, 208)
+
+[node name="Accessory1_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory1/Accessory1" unique_id=1503218239]
+visible = false
+position = Vector2(67, 66.499954)
+scale = Vector2(0.71544725, 0.71917814)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(297, 287, 123, 146)
+
+[node name="Accessory2" type="Panel" parent="MarginContainer/Panel" unique_id=1864849155]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 440.0
+offset_right = 321.0
+offset_bottom = 572.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fq30s")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Accessory2" unique_id=2011464613]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "2"
+
+[node name="Accessory2" type="TextureButton" parent="MarginContainer/Panel/Accessory2" unique_id=271944302]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Accessory2_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory2/Accessory2" unique_id=1871431094]
+position = Vector2(67, 66.499954)
+scale = Vector2(0.5, 0.503)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(300, 678, 174, 208)
+
+[node name="Accessory2_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory2/Accessory2" unique_id=1189990661]
+visible = false
+position = Vector2(67, 66.499954)
+scale = Vector2(0.71544725, 0.71917814)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(297, 287, 123, 146)
+
+[node name="Accessory3" type="Panel" parent="MarginContainer/Panel" unique_id=1295353684]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 440.0
+offset_right = 482.0
+offset_bottom = 572.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hl3n3")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Accessory3" unique_id=1365936960]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "3"
+
+[node name="Accessory3" type="TextureButton" parent="MarginContainer/Panel/Accessory3" unique_id=137170689]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Accessory3_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory3/Accessory3" unique_id=1835300758]
+position = Vector2(67, 66.499954)
+scale = Vector2(0.5, 0.503)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(300, 678, 174, 208)
+
+[node name="Accessory3_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory3/Accessory3" unique_id=1068972349]
+visible = false
+position = Vector2(67, 66.499954)
+scale = Vector2(0.71544725, 0.71917814)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(297, 287, 123, 146)
+
+[node name="Accessory4" type="Panel" parent="MarginContainer/Panel" unique_id=542737645]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 440.0
+offset_right = 643.0
+offset_bottom = 572.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nfivw")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Accessory4" unique_id=169469815]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 16.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_2dd1r")
+text = "4"
+
+[node name="Accessory4" type="TextureButton" parent="MarginContainer/Panel/Accessory4" unique_id=641072149]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Accessory4_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory4/Accessory4" unique_id=13045580]
+position = Vector2(67, 66.499954)
+scale = Vector2(0.5, 0.503)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(300, 678, 174, 208)
+
+[node name="Accessory4_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory4/Accessory4" unique_id=2014165752]
+visible = false
+position = Vector2(67, 66.499954)
+scale = Vector2(0.71544725, 0.71917814)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(297, 287, 123, 146)
+
+[node name="HP_Potion" type="Panel" parent="MarginContainer/Panel" unique_id=694945622]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 663.0
+offset_right = 232.0
+offset_bottom = 795.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_52p3r")
+
+[node name="HPPotion" type="TextureButton" parent="MarginContainer/Panel/HP_Potion" unique_id=127390867]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MarginContainer/Panel/HP_Potion/HPPotion" unique_id=2035884041]
+position = Vector2(64, 83)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_8aw1e")
+animation = &"HP"
+autoplay = "HP"
+frame_progress = 0.6793883
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/HP_Potion/HPPotion" unique_id=1346011238]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 3.0
+offset_right = 130.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10"
+horizontal_alignment = 1
+
+[node name="MP_Potion" type="Panel" parent="MarginContainer/Panel" unique_id=1448690547]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 663.0
+offset_right = 411.0
+offset_bottom = 795.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8s631")
+
+[node name="MPPotion" type="TextureButton" parent="MarginContainer/Panel/MP_Potion" unique_id=2130978822]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MarginContainer/Panel/MP_Potion/MPPotion" unique_id=79393293]
+position = Vector2(64, 83)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_8aw1e")
+animation = &"MP"
+autoplay = "MP"
+frame_progress = 0.35108003
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/MP_Potion/MPPotion" unique_id=1508289822]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 3.0
+offset_right = 130.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10"
+horizontal_alignment = 1
+
+[node name="Talisman" type="Panel" parent="MarginContainer/Panel" unique_id=990208846]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 663.0
+offset_right = 643.0
+offset_bottom = 795.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxak1")
+
+[node name="Talisman" type="TextureButton" parent="MarginContainer/Panel/Talisman" unique_id=991410361]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 132.0
+
+[node name="Talisman_Normal" type="Sprite2D" parent="MarginContainer/Panel/Talisman/Talisman" unique_id=1114472948]
+position = Vector2(68.00001, 70.50006)
+scale = Vector2(0.49689412, 0.50000006)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(639, 690, 161, 190)
+
+[node name="Talisman_Over" type="Sprite2D" parent="MarginContainer/Panel/Talisman/Talisman" unique_id=566677411]
+visible = false
+position = Vector2(67.99997, 70.50001)
+scale = Vector2(0.5442174, 0.5459769)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(553, 262, 147, 174)
+
+[node name="Equip_Desc_BackUp" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=1533645705]
+visible = false
+layout_mode = 0
+offset_left = 690.0
+offset_top = 50.0
+offset_right = 1081.0
+offset_bottom = 795.0
+
+[node name="Weapon1" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=690814609]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1" unique_id=1462676347]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer" unique_id=1462858436]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer" unique_id=403408387]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1583960453]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "이름 : "
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer" unique_id=439539403]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "이단심판관의 방패 + 9"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer" unique_id=242744275]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1795555077]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "전용기술 : "
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=761754672]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "가속"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer" unique_id=1948831437]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1871819649]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "공격력 : "
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon1/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1826781124]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1109119702]
+layout_mode = 2
+
+[node name="Weapon2" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=98786662]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon2" unique_id=823730726]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon2/MarginContainer" unique_id=1138385273]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon2/MarginContainer/VBoxContainer" unique_id=1876829550]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "이름 : 롱소드"
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon2/MarginContainer/VBoxContainer" unique_id=979969485]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "전용기술 : 가속"
+
+[node name="Label4" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon2/MarginContainer/VBoxContainer" unique_id=1129441404]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "공격력 : 10"
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=2007315221]
+layout_mode = 2
+
+[node name="Weapon3" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=994668814]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon3" unique_id=105728706]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon3/MarginContainer" unique_id=1819126794]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon3/MarginContainer/VBoxContainer" unique_id=573854753]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon3/MarginContainer/VBoxContainer" unique_id=780077171]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label4" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon3/MarginContainer/VBoxContainer" unique_id=655218509]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1464931396]
+layout_mode = 2
+
+[node name="Weapon4" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=37248973]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon4" unique_id=1056231738]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon4/MarginContainer" unique_id=952895465]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon4/MarginContainer/VBoxContainer" unique_id=106520424]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon4/MarginContainer/VBoxContainer" unique_id=986040815]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label4" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon4/MarginContainer/VBoxContainer" unique_id=738692866]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator5" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=669840242]
+layout_mode = 2
+
+[node name="Weapon5" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=167610078]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon5" unique_id=1445313427]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon5/MarginContainer" unique_id=1973216396]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon5/MarginContainer/VBoxContainer" unique_id=992531363]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon5/MarginContainer/VBoxContainer" unique_id=1105213770]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label4" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Weapon5/MarginContainer/VBoxContainer" unique_id=1028742301]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator6" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1467388031]
+layout_mode = 2
+
+[node name="Accessory1" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1303827812]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory1" unique_id=271885852]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory1/MarginContainer" unique_id=1610784974]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory1/MarginContainer/VBoxContainer" unique_id=1838313697]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory1/MarginContainer/VBoxContainer" unique_id=62095856]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator7" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=931390721]
+layout_mode = 2
+
+[node name="Accessory2" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=2089839858]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory2" unique_id=505734957]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory2/MarginContainer" unique_id=2118745206]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory2/MarginContainer/VBoxContainer" unique_id=593806171]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory2/MarginContainer/VBoxContainer" unique_id=938901239]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator8" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1601879843]
+layout_mode = 2
+
+[node name="Accessory3" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1809716782]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory3" unique_id=1924140908]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory3/MarginContainer" unique_id=1210959838]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory3/MarginContainer/VBoxContainer" unique_id=1420495455]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory3/MarginContainer/VBoxContainer" unique_id=1597868426]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1072808385]
+layout_mode = 2
+
+[node name="Accessory4" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1414640563]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory4" unique_id=777812200]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory4/MarginContainer" unique_id=568578373]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory4/MarginContainer/VBoxContainer" unique_id=655258942]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Accessory4/MarginContainer/VBoxContainer" unique_id=716713571]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator9" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=1350987043]
+layout_mode = 2
+
+[node name="Talisman" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc_BackUp" unique_id=183151498]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Talisman" unique_id=1936437543]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc_BackUp/Talisman" unique_id=1875023973]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "효과 : 물리 방어력이 크게 증가한다. "
+
+[node name="Equip_Desc" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=1974376707]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 50.0
+offset_right = 1081.0
+offset_bottom = 851.0
+
+[node name="Equip_Panel" type="Panel" parent="MarginContainer/Panel/Equip_Desc" unique_id=1351612739]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_2dd1r")
+
+[node name="Equip_Texture" type="TextureRect" parent="MarginContainer/Panel/Equip_Desc/Equip_Panel" unique_id=756812084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+expand_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MarginContainer/Panel/Equip_Desc/Equip_Panel" unique_id=2133825125]
+visible = false
+position = Vector2(100.5, 126)
+scale = Vector2(0.44599998, 0.46000004)
+sprite_frames = SubResource("SpriteFrames_8aw1e")
+animation = &"HP"
+autoplay = "HP"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc" unique_id=209639307]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+
+[node name="Weapon" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=654629713]
+visible = false
+layout_mode = 2
+
+[node name="Weapon_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=441892008]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 30
+text = "롱소드 +9"
+
+[node name="Empty1" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=258444312]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=282570328]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer" unique_id=1661807702]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer" unique_id=1001114122]
+layout_mode = 2
+
+[node name="Skill_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1268065461]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "가속"
+
+[node name="Weapon_Type" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1589485980]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "검"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer" unique_id=816404609]
+layout_mode = 2
+
+[node name="MP_Cost_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1104131444]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "소비MP"
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1789966189]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "1000"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=990791672]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Weapon_Atk_Type" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=633635287]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "궤도"
+
+[node name="Empty2" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer" unique_id=1166464425]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer" unique_id=1689137534]
+layout_mode = 2
+
+[node name="Weight_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1174040040]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "중량"
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=900832334]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=813272948]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Empty3" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=1221946979]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="ATK" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=1471184453]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 30
+text = "공격력"
+
+[node name="Empty4" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=1608986315]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=978690633]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2" unique_id=1998173628]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer" unique_id=1778394562]
+layout_mode = 2
+
+[node name="Physical_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=700881217]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "물리"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=560884471]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Physical_Value" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1382336886]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+horizontal_alignment = 2
+
+[node name="PScaling_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=696146185]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "물리보정"
+
+[node name="PScaling_Value" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1091429234]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "A"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer" unique_id=1804783840]
+layout_mode = 2
+
+[node name="Magic_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=1250396738]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "마법"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=20090640]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=707077661]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "-"
+horizontal_alignment = 2
+
+[node name="MScaling_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=1020509542]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "마법보정"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=418350312]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "-"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer" unique_id=732141017]
+layout_mode = 2
+
+[node name="Critical_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3" unique_id=1422141851]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "치명타"
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3" unique_id=808085238]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+horizontal_alignment = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3" unique_id=1391869574]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Empty5" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=1863267940]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="Special" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=2000765107]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 30
+text = "특수"
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=157707197]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4" unique_id=1394103531]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4/VBoxContainer" unique_id=86420082]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "-"
+
+[node name="Accessory" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=180958055]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1331976022]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 30
+text = "악세서리"
+
+[node name="Empty5" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1320817905]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=788203061]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer2" unique_id=1038200607]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "???한 효과를 부여한다."
+
+[node name="Empty2" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=174254761]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Empty4" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1108720802]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1035803]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer" unique_id=193657337]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=740559870]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "중량"
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=1169320061]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=1649510153]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Potion" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=481980217]
+layout_mode = 2
+
+[node name="Potion_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion" unique_id=1714424639]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 30
+text = "HP 회복물약 + 7"
+
+[node name="Empty4" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion" unique_id=1176367544]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion" unique_id=1702419776]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer" unique_id=2099338423]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer" unique_id=1598965019]
+layout_mode = 2
+
+[node name="Potion_Amount_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1167479199]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "개수"
+
+[node name="Potion_Amount" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=506815493]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1438405444]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer" unique_id=33360819]
+layout_mode = 2
+
+[node name="Potion_Value_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1766922366]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "회복량"
+
+[node name="Potion_Value" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1951158574]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1187070999]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
+
+[node name="Character_Data" type="Label" parent="MarginContainer/Panel" unique_id=1468668853]
+layout_mode = 0
+offset_left = 1122.0
+offset_top = 19.0
+offset_right = 1513.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "캐릭터 데이터"
+
+[node name="Player_Desc" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=1812949166]
+layout_mode = 0
+offset_left = 1147.0
+offset_top = 50.0
+offset_right = 1488.0
+offset_bottom = 816.0
+
+[node name="Level" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=2146700029]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Level" unique_id=1795258510]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "레벨"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Level" unique_id=1638138780]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "50"
+
+[node name="Soul" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1974232166]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Soul" unique_id=1219001744]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "소지 소울"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Soul" unique_id=1822166383]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10000000"
+
+[node name="Empty1" type="Label" parent="MarginContainer/Panel/Player_Desc" unique_id=1057242851]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="HP" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1288265693]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/HP" unique_id=793730643]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "최대 체력"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/HP" unique_id=1238655704]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10000"
+
+[node name="MP" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=995932475]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/MP" unique_id=559237432]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "최대 마력"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/MP" unique_id=302434852]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "10000"
+
+[node name="Defense" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1443295269]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Defense" unique_id=1275408100]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "방어력"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Defense" unique_id=1532284752]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "1000"
+
+[node name="PATK" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=759368377]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/PATK" unique_id=1145720945]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "물리 공격력"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/PATK" unique_id=1226323688]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "1000"
+
+[node name="MATK" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=301682298]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/MATK" unique_id=866239181]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "마법 공격력"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/MATK" unique_id=71020563]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "1000"
+
+[node name="Aborb" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=193673060]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Aborb" unique_id=1214745271]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "흡수"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Aborb" unique_id=1613593440]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Mastery" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=420636013]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Mastery" unique_id=399372941]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "숙련도"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Mastery" unique_id=1251099549]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Lcuk" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=764040280]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Lcuk" unique_id=1802014367]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "행운"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Lcuk" unique_id=244832310]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Empty2" type="Label" parent="MarginContainer/Panel/Player_Desc" unique_id=1480248146]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Weight" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=2125446309]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Weight" unique_id=1962215114]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "중량"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Weight" unique_id=269955231]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100/ 101"
+
+[node name="Load_Level" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=730497513]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Load_Level" unique_id=44301693]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "(겁나 무거움)"
+
+[node name="Empty3" type="Label" parent="MarginContainer/Panel/Player_Desc" unique_id=158563890]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Reroll" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1079180411]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Reroll" unique_id=1532428020]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "새로고침"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Reroll" unique_id=197565891]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "3"
+
+[node name="Empty4" type="Label" parent="MarginContainer/Panel/Player_Desc" unique_id=571222714]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+
+[node name="Reduce_Rate" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=135324855]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Reduce_Rate" unique_id=1296241805]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "데미지 경감률"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Reduce_Rate" unique_id=2147061598]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100%"
+
+[node name="Slow" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=418968268]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Slow" unique_id=1329437900]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "둔화 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Slow" unique_id=9821791]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Poison" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1162851293]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Poison" unique_id=2146823368]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "독 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Poison" unique_id=1592845516]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Burn" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1475378351]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Burn" unique_id=1715178587]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "화상 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Burn" unique_id=571474395]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Frost" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=824982665]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Frost" unique_id=896476499]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "동상 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Frost" unique_id=909406254]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Dark" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=463896728]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Dark" unique_id=578122861]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "암흑 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Dark" unique_id=701437910]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Confuse" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1101751827]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Confuse" unique_id=661341853]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "혼란 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Confuse" unique_id=838546109]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="Death" type="HBoxContainer" parent="MarginContainer/Panel/Player_Desc" unique_id=1563267557]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Player_Desc/Death" unique_id=513855866]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "죽음 저항"
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Death" unique_id=1493230544]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 22
+text = "100"
+
+[node name="MoveButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1803675752]
+visible = false
+layout_mode = 0
+offset_left = -28.0
+offset_top = -36.0
+offset_right = 1572.0
+offset_bottom = 864.0
+
+[node name="Weapon_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=1696767323]
+layout_mode = 0
+offset_left = -728.0
+offset_right = -32.0
+offset_bottom = 856.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Weapon_Inven" unique_id=458307545]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 50.0
+offset_right = 662.0
+offset_bottom = 741.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Item_Name" type="Label" parent="MarginContainer/Panel/Weapon_Inven/VBoxContainer" unique_id=882066056]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 26
+text = "창"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/Weapon_Inven/VBoxContainer" unique_id=317113070]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("7_0r6qe")
+
+[node name="Equip_Weapon_Inventory" parent="MarginContainer/Panel/Weapon_Inven/VBoxContainer/ScrollContainer" unique_id=433938281 instance=ExtResource("6_gqs7q")]
+layout_mode = 2
+
+[node name="Weapon_Apply" type="TextureButton" parent="MarginContainer/Panel/Weapon_Inven" unique_id=1122281110]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 776.0
+offset_right = 202.0
+offset_bottom = 822.0
+
+[node name="Weapon_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" unique_id=483771756]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Weapon_Apply_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" unique_id=1121197003]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Weapon_Apply_Text" type="Label" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" unique_id=352080242]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "장착"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Weapon_Cancel" type="TextureButton" parent="MarginContainer/Panel/Weapon_Inven" unique_id=921011486]
+layout_mode = 0
+offset_left = 283.0
+offset_top = 776.0
+offset_right = 403.0
+offset_bottom = 822.0
+
+[node name="Weapon_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" unique_id=901549345]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Weapon_Cancel_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" unique_id=105317454]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Weapon_Cancel_Text" type="Label" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" unique_id=1229804316]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "취소"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Weapon_Unequip" type="TextureButton" parent="MarginContainer/Panel/Weapon_Inven" unique_id=2115666994]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 776.0
+offset_right = 604.0
+offset_bottom = 822.0
+
+[node name="Weapon_Unequip_Normal" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" unique_id=2074736321]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Weapon_Unequip_Over" type="Sprite2D" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" unique_id=1108600667]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Weapon_Unequip_Text" type="Label" parent="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" unique_id=1933174492]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "해제"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Accessory_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=1242584106]
+visible = false
+layout_mode = 0
+offset_left = -728.0
+offset_right = -32.0
+offset_bottom = 856.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
+
+[node name="Equip_Accessory_Inventory" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1303806430 instance=ExtResource("7_dx1kn")]
+layout_mode = 0
+
+[node name="Accessory_Apply" type="TextureButton" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1038108853]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 775.0
+offset_right = 282.0
+offset_bottom = 821.0
+
+[node name="Accessory_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" unique_id=187236618]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Accessory_Apply_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" unique_id=386106486]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Accessory_Apply_Text" type="Label" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" unique_id=1508317913]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "장착"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Accessory_Cancel" type="TextureButton" parent="MarginContainer/Panel/Accessory_Inven" unique_id=920204956]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 776.0
+offset_right = 482.0
+offset_bottom = 822.0
+
+[node name="Accessory_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" unique_id=2023351704]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Accessory_Cancel_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" unique_id=1265761694]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Accessory_Cancel_Text" type="Label" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" unique_id=856900163]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "취소"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Talisman_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=649039980]
+visible = false
+layout_mode = 0
+offset_left = -728.0
+offset_right = -32.0
+offset_bottom = 856.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
+
+[node name="Equip_Talisman_Inventory" parent="MarginContainer/Panel/Talisman_Inven" unique_id=1593746708 instance=ExtResource("8_qblh2")]
+layout_mode = 0
+
+[node name="Talisman_Apply" type="TextureButton" parent="MarginContainer/Panel/Talisman_Inven" unique_id=1475468671]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 775.0
+offset_right = 282.0
+offset_bottom = 821.0
+
+[node name="Talisman_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" unique_id=202732364]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Talisman_Apply_Over" type="Sprite2D" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" unique_id=375320956]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Talisman_Apply_Text" type="Label" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" unique_id=1747023216]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "장착"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Talisman_Cancel" type="TextureButton" parent="MarginContainer/Panel/Talisman_Inven" unique_id=714152307]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 776.0
+offset_right = 482.0
+offset_bottom = 822.0
+
+[node name="Talisman_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" unique_id=1276168572]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Talisman_Cancel_Over" type="Sprite2D" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" unique_id=256226526]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Talisman_Cancel_Text" type="Label" parent="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" unique_id=1366195916]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "취소"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line1" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1365989298]
+position = Vector2(666, 430.99997)
+scale = Vector2(0.5, 0.49969077)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(1069, 101, 7, 1617)
+
+[node name="Line2" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1480812509]
+position = Vector2(1104, 431)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_otnfo")
+region_enabled = true
+region_rect = Rect2(1069, 101, 7, 1617)
+
+[node name="Blocker" type="Control" parent="." unique_id=336582710]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=243846161]
+visible = false
+modulate = Color(1, 1, 1, 0.47843137)
+position = Vector2(795, 447)
+texture = ExtResource("11_gwdjw")
+
+[connection signal="gui_input" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_gui_input" binds= [1]]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_gui_input" binds= [2]]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_gui_input" binds= [3]]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_gui_input" binds= [4]]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_gui_input" binds= [5]]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/HP_Potion/HPPotion" to="." method="_on_hp_potion_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/HP_Potion/HPPotion" to="." method="_on_hp_potion_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/HP_Potion/HPPotion" to="." method="_on_hp_potion_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/MP_Potion/MPPotion" to="." method="_on_mp_potion_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/MP_Potion/MPPotion" to="." method="_on_mp_potion_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/MP_Potion/MPPotion" to="." method="_on_mp_potion_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Talisman/Talisman" to="." method="_on_talisman_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Talisman/Talisman" to="." method="_on_talisman_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Talisman/Talisman" to="." method="_on_talisman_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/MoveButton" to="." method="_on_move_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" to="." method="_on_weapon_apply_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" to="." method="_on_weapon_apply_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" to="." method="_on_weapon_apply_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" to="." method="_on_weapon_cancel_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" to="." method="_on_weapon_cancel_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon_Inven/Weapon_Cancel" to="." method="_on_weapon_cancel_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" to="." method="_on_weapon_unequip_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" to="." method="_on_weapon_unequip_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Weapon_Inven/Weapon_Unequip" to="." method="_on_weapon_unequip_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" to="." method="_on_accessory_apply_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" to="." method="_on_accessory_apply_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" to="." method="_on_accessory_apply_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" to="." method="_on_talisman_apply_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" to="." method="_on_talisman_apply_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Talisman_Inven/Talisman_Apply" to="." method="_on_talisman_apply_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" to="." method="_on_talisman_cancel_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" to="." method="_on_talisman_cancel_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Talisman_Inven/Talisman_Cancel" to="." method="_on_talisman_cancel_pressed"]
