@@ -77,7 +77,7 @@ func _after_sell():
 func _get_need_coin(selected):
 	used_coin = Game.player.soulstone
 	if selected:
-		used_coin -= Game.player.currency._buy_item_cost(selected_panel.get_meta("name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), false)
+		used_coin -= Game.player.currency._buy_item_cost(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), false)
 	
 	stone_after.text = str(used_coin)
 	
@@ -101,9 +101,9 @@ func _on_store_buy_apply_button_mouse_exited() -> void:
 
 
 func _on_store_buy_apply_button_pressed() -> void:
-	Game.maintenance._buy_item(selected_panel.get_meta("name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"))
+	Game.maintenance._buy_item(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"))
 	selected_panel.queue_free()
-	_create_store_item(selected_panel.get_meta("name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), "selled")
+	_create_store_item(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), "selled")
 	storebuyapply.disabled = true
 	get_parent().get_parent().get_parent()._get_coin()
 	_get_need_coin(false)
@@ -130,7 +130,7 @@ func _create_store_item(item_name: String, item_type: String, type: String, pane
 	var panel := Panel.new()
 	panel.custom_minimum_size = Vector2(130, 130)
 	panel.set_meta("panel_type", panel_type)
-	panel.set_meta("name", item_name)
+	panel.set_meta("item_name", item_name)
 	panel.set_meta("item_type", item_type)
 	panel.set_meta("type", type)
 
@@ -170,15 +170,15 @@ func _create_store_item(item_name: String, item_type: String, type: String, pane
 		"locked": _set_panel_style_locked(panel)
 
 func _on_store_item_button_mouse_entered(panel: Panel) -> void:
-	_set_left_item_name(true, panel.get_meta("name"), panel.get_meta("type"))
+	_set_left_item_name(true, panel.get_meta("item_name"), panel.get_meta("type"))
 	_set_panel_style(panel, true)
 
 func _on_store_item_button_mouse_exited(panel: Panel) -> void:
 	if selected_panel == panel:
-		_set_left_item_name(true, selected_panel.get_meta("name"), selected_panel.get_meta("type"))
+		_set_left_item_name(true, selected_panel.get_meta("item_name"), selected_panel.get_meta("type"))
 		return
 	elif selected_panel != null:
-		_set_left_item_name(true, selected_panel.get_meta("name"), selected_panel.get_meta("type"))
+		_set_left_item_name(true, selected_panel.get_meta("item_name"), selected_panel.get_meta("type"))
 	else:
 		_set_left_item_name(false, "", "")
 		
@@ -202,7 +202,7 @@ func _on_store_right_item_button_pressed(panel: Panel) -> void:
 	_get_need_coin(true)
 	if used_coin >= 0:
 		storebuyapply.disabled = false
-	_set_left_item_name(true, panel.get_meta("name"), selected_panel.get_meta("type"))
+	_set_left_item_name(true, panel.get_meta("item_name"), selected_panel.get_meta("type"))
 	
 
 	

@@ -34,8 +34,8 @@ func _create_item(item_name: String, item_type: String) -> void:
 	var panel := Panel.new()
 	panel.name = item_name
 	panel.custom_minimum_size = Vector2(130, 130)
-	panel.set_meta("name", item_name)
-	panel.set_meta("type", item_type)
+	panel.set_meta("item_name", item_name)
+	panel.set_meta("item_type", item_type)
 
 	var button := TextureButton.new()
 	button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
@@ -72,7 +72,7 @@ func _on_iventory_item_button_mouse_entered(panel: Panel) -> void:
 		old_item_name = parent.selected_item_name
 		
 	_set_panel_style(panel, true)
-	parent.selected_item_name = panel.get_meta("name")
+	parent.selected_item_name = panel.get_meta("item_name")
 	parent._set_left_item_name(true)
 
 
@@ -103,7 +103,7 @@ func _on_iventory_right_item_button_pressed(panel: Panel) -> void:
 	
 	selected_panel  = panel
 	_set_panel_style(panel, true)
-	parent._set_up_item(panel.get_meta("name"), panel.get_meta("type"))
+	parent._set_up_item(panel.get_meta("item_name"), panel.get_meta("item_type"))
 		
 	#if selected_panel.has(panel.name):
 		#selected_panel.erase(panel.name)

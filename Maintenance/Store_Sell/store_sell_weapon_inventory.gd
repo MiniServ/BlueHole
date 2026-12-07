@@ -22,8 +22,8 @@ func _after_sell():
 func _create_item(item_name: String, item_type: String) -> void:
 	var panel := Panel.new()
 	panel.name = item_name
-	panel.set_meta("name", item_name)
-	panel.set_meta("type", item_type)
+	panel.set_meta("item_name", item_name)
+	panel.set_meta("item_type", item_type)
 	panel.custom_minimum_size = Vector2(130, 130)
 
 	var button := TextureButton.new()
@@ -57,7 +57,7 @@ func _set_panel_style(panel: Panel, selected: bool) -> void:
 
 func _on_iventory_item_button_mouse_entered(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
-	parent.selected_item_name = panel.get_meta("name")
+	parent.selected_item_name = panel.get_meta("item_name")
 	parent._set_left_item_name(true, "weapon")
 	_set_panel_style(panel, true)
 
@@ -65,13 +65,13 @@ func _on_iventory_item_button_mouse_entered(panel: Panel) -> void:
 func _on_iventory_item_button_mouse_exited(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
 	if selected_panel.has(panel.name):
-		parent.selected_item_name = panel.get_meta("name")
+		parent.selected_item_name = panel.get_meta("item_name")
 		parent._set_left_item_name(true, "weapon")
 		return
 	elif selected_panel.size() > 0:
 		print(selected_panel.back())
 		var panel_name = NodePath(selected_panel.back())
-		parent.selected_item_name = get_node(panel_name).get_meta("name")
+		parent.selected_item_name = get_node(panel_name).get_meta("item_name")
 		parent._set_left_item_name(true, "weapon")
 	else:
 		parent.selected_item_name = ""
@@ -84,19 +84,19 @@ func _on_iventory_item_button_mouse_exited(panel: Panel) -> void:
 func _on_iventory_item_button_pressed(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
 	var child = panel.get_child(0)
-	if selected_panel.has(panel.get_meta("name")):
-		selected_panel.erase(panel.get_meta("name"))
-		parent.sell_item.erase(panel.get_meta("name"))
+	if selected_panel.has(panel.get_meta("item_name")):
+		selected_panel.erase(panel.get_meta("item_name"))
+		parent.sell_item.erase(panel.get_meta("item_name"))
 		_set_panel_style(panel, false)
-		parent._remove_item(panel.get_meta("name"))
+		parent._remove_item(panel.get_meta("item_name"))
 	else:
-		selected_panel.append(panel.get_meta("name"))
-		parent.sell_item[panel.get_meta("name")] = {}
-		parent.sell_item[panel.get_meta("name")]["name"] = panel.get_meta("name")
-		parent.sell_item[panel.get_meta("name")]["item_type"] = panel.get_meta("type")
-		parent.sell_item[panel.get_meta("name")]["type"] = "weapon"
+		selected_panel.append(panel.get_meta("item_name"))
+		parent.sell_item[panel.get_meta("item_name")] = {}
+		parent.sell_item[panel.get_meta("item_name")]["item_name"] = panel.get_meta("item_name")
+		parent.sell_item[panel.get_meta("item_name")]["item_type"] = panel.get_meta("item_type")
+		parent.sell_item[panel.get_meta("item_name")]["type"] = "weapon"
 		_set_panel_style(panel, true)
-		parent._create_item(panel.get_meta("name"), panel.get_meta("type"), "weapon")
+		parent._create_item(panel.get_meta("item_name"), panel.get_meta("item_type"), "weapon")
 
 func _remove_right_panel(panel: Panel):
 	_on_iventory_item_button_pressed(panel)

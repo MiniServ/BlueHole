@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://0dawsj42hbnb"]
+[gd_scene format=3 uid="uid://ctrdbhfrhr4ws"]
 
-[ext_resource type="Script" uid="uid://dv3qv02ennuj7" path="res://Maintenance/maintenance.gd" id="1_6btyb"]
+[ext_resource type="Script" uid="uid://b1iepk0v52pkd" path="res://Maintenance/maintenance.gd" id="1_6btyb"]
 [ext_resource type="Texture2D" uid="uid://drp54yxgabd2p" path="res://Art/ui/Strore_ui_ex_2.png" id="2_4btjc"]
 [ext_resource type="Texture2D" uid="uid://ceha715dpl6d4" path="res://Art/ui/Strore_ui_box.png" id="3_6kxi0"]
 [ext_resource type="Texture2D" uid="uid://fmwkfn02ak03" path="res://Art/item/soul_coin.png" id="4_cmbbc"]
@@ -184,7 +184,7 @@ vertical_alignment = 1
 [node name="Player_Upgrade" parent="MarginContainer/Panel" unique_id=629512587 instance=ExtResource("6_02nj3")]
 layout_mode = 1
 
-[node name="Store_Buy" parent="MarginContainer/Panel" unique_id=479564103 instance=ExtResource("7_rmtw6")]
+[node name="Store_Buy" parent="MarginContainer/Panel" unique_id=1974663687 instance=ExtResource("7_rmtw6")]
 visible = false
 layout_mode = 0
 
@@ -196,11 +196,11 @@ layout_mode = 0
 visible = false
 layout_mode = 0
 
-[node name="Store_Sell" parent="MarginContainer/Panel" unique_id=970076827 instance=ExtResource("10_y5cgj")]
-visible = false
+[node name="Store_Sell" parent="MarginContainer/Panel" unique_id=148657625 instance=ExtResource("10_y5cgj")]
 layout_mode = 0
 
 [node name="Blocker" type="Control" parent="." unique_id=1651530512]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2.0

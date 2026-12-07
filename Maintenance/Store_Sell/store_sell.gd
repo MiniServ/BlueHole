@@ -159,7 +159,7 @@ func _on_store_sell_apply_button_mouse_exited() -> void:
 
 func _on_store_sell_apply_button_pressed() -> void:
 	for a in sell_item.values():
-		Game.maintenance._sell_item(a["name"], a["item_type"], a["type"])
+		Game.maintenance._sell_item(a["item_name"], a["item_type"], a["type"])
 		if a["type"] == "weapon":
 			storesell_weapon._after_sell()
 		if a["type"] == "accessory":
