@@ -721,7 +721,7 @@ custom_minimum_size = Vector2(163, 37)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5o5bn")
 theme_override_font_sizes/font_size = 26
-text = "지구력"
+text = "스태미나"
 vertical_alignment = 1
 
 [node name="UP_Speed_Text" type="Label" parent="Change_Text" unique_id=733665229]

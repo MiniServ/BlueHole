@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cuwbpghhqry1m"]
 
-[ext_resource type="Script" uid="uid://c2whk5wex2ab1" path="res://ui/menu/equip_talisman_inventory.gd" id="1_wyoh4"]
+[ext_resource type="Script" uid="uid://dlnkm12b1drkk" path="res://Player/Equipment/equip_syncro_inventory.gd" id="1_wyoh4"]
 
-[node name="Equip_Talisman_Inventory" type="GridContainer" unique_id=433938281]
+[node name="Equip_Syncro_Inventory" type="GridContainer" unique_id=433938281]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/h_separation = 45

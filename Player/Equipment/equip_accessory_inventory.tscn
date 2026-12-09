@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfnqsuuhscr4c"]
 
-[ext_resource type="Script" uid="uid://36wqndgoh4bt" path="res://ui/menu/equip_accessory_inventory.gd" id="1_2jq33"]
+[ext_resource type="Script" uid="uid://dea4nolsa4w1h" path="res://Player/Equipment/equip_accessory_inventory.gd" id="1_2jq33"]
 
 [node name="Equip_Accessory_Inventory" type="GridContainer" unique_id=433938281]
 size_flags_horizontal = 3

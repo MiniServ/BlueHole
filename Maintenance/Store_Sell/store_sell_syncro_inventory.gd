@@ -68,7 +68,6 @@ func _on_iventory_item_button_mouse_exited(panel: Panel) -> void:
 		parent._set_left_item_name(true, "syncro")
 		return
 	elif selected_panel.size() > 0:
-		print(selected_panel.back())
 		var panel_name = NodePath(selected_panel.back())
 		parent.selected_item_name = get_node(panel_name).get_meta("item_name")
 		parent._set_left_item_name(true, "syncro")

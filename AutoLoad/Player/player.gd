@@ -4,6 +4,7 @@ var stat = preload("res://AutoLoad/Player/stat.gd").new()
 var currency = preload("res://AutoLoad/Player/currency.gd").new()
 var potion = preload("res://AutoLoad/Player/potion.gd").new()
 var inventory = preload("res://AutoLoad/Player/inventory.gd").new()
+var equipment = preload("res://AutoLoad/Player/equipment.gd").new()
 
 var level = 0
 var soulstone = 10000000
@@ -84,4 +85,9 @@ func _sell_item(name, item_type, type, use):
 	
 	Game.save._save_inventory()
 	Game.save._save_player()
+
+#아이쳄 장착
+func _equip_item(item_name:String, type: String, num: int):
+	equipment._equip_item(item_name, type, num)
 	
+	Game.save._save_equipment()

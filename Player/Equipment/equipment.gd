@@ -3,32 +3,34 @@ extends CanvasLayer
 @onready var weapon_name_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/Weapon_Name
 @onready var weapon_skill_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer/Skill_Text
 @onready var weapon_type_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer/Weapon_Type
-@onready var weapon_mpcost_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2/MP_Cost_Text
+@onready var weapon_engcost_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2/Eng_Cost_Text
 @onready var weapon_atk_type_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2/Weapon_Atk_Type
 @onready var weapon_weight_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3/Weight_Text
-@onready var weapon_atk_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/ATK
-@onready var weapon_physical_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/Physical_Text
-@onready var weapon_pscaling_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/PScaling_Text
-@onready var weapon_magic_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2/Magic_Text
-@onready var weapon_mscaling_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer2/MScaling_Text
+@onready var weapon_atk_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/ATK_Text
+@onready var weapon_scale_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/Scale_Text
 @onready var weapon_critical_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3/Critical_Text
-@onready var weapon_special_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/Special
+@onready var weapon_special_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4/VBoxContainer/Special
+@onready var weapon_special_desc1_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4/VBoxContainer/Special_Desc1
+@onready var weapon_special_desc2_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4/VBoxContainer/Special_Desc2
+@onready var weapon_special_desc3_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer4/VBoxContainer/Special_Desc3
 
-@onready var weapon_patk_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/Physical_Value
-@onready var weapon_pscaling_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/PScaling_Value
-@onready var weapon_weight_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3/Label
-@onready var weapon_critical_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3/Label
+@onready var weapon_eng_cost_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2/Eng_Cost_Value
+@onready var weapon_weight_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer3/Weight_Value
+@onready var weapon_atk_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/ATK_Value
+@onready var weapon_scale_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer/Scale_Value
+@onready var weapon_critical_value = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer2/VBoxContainer/HBoxContainer3/Critical_value
 
 @onready var char_data_text = $MarginContainer/Panel/Character_Data
 @onready var level_text = $MarginContainer/Panel/Player_Desc/Level/Label
-@onready var soul_text = $MarginContainer/Panel/Player_Desc/Soul/Label
+@onready var stone_text = $MarginContainer/Panel/Player_Desc/Soul/Label
 @onready var hp_text = $MarginContainer/Panel/Player_Desc/HP/Label
-@onready var mp_text = $MarginContainer/Panel/Player_Desc/MP/Label
+@onready var eng_text = $MarginContainer/Panel/Player_Desc/Energy/Label
+@onready var sp_text = $MarginContainer/Panel/Player_Desc/Stamina/Label
+@onready var ms_text = $MarginContainer/Panel/Player_Desc/Move_Speed/Label
 @onready var defense_text = $MarginContainer/Panel/Player_Desc/Defense/Label
-@onready var patk_text = $MarginContainer/Panel/Player_Desc/PATK/Label
-@onready var matk_text = $MarginContainer/Panel/Player_Desc/MATK/Label
+@onready var atk_text = $MarginContainer/Panel/Player_Desc/ATK/Label
 @onready var absorb_text = $MarginContainer/Panel/Player_Desc/Aborb/Label
-@onready var mastery_text = $MarginContainer/Panel/Player_Desc/Mastery/Label
+@onready var adapt_text = $MarginContainer/Panel/Player_Desc/Adapt/Label
 @onready var luck_text = $MarginContainer/Panel/Player_Desc/Lcuk/Label
 @onready var weight_text = $MarginContainer/Panel/Player_Desc/Weight/Label
 @onready var reroll_text = $MarginContainer/Panel/Player_Desc/Reroll/Label
@@ -39,18 +41,19 @@ extends CanvasLayer
 @onready var frost_text = $MarginContainer/Panel/Player_Desc/Frost/Label
 @onready var dark_text = $MarginContainer/Panel/Player_Desc/Dark/Label
 @onready var confuse_text = $MarginContainer/Panel/Player_Desc/Confuse/Label
+@onready var electric_text = $MarginContainer/Panel/Player_Desc/Electric/Label
 @onready var death_text = $MarginContainer/Panel/Player_Desc/Death/Label
-#@onready var load_level_text = $MarginContainer/Panel/Player_Desc/Load_Level/Label2
 
 @onready var level_value = $MarginContainer/Panel/Player_Desc/Level/Label2
-@onready var soul_value = $MarginContainer/Panel/Player_Desc/Soul/Label2
+@onready var stone_value = $MarginContainer/Panel/Player_Desc/Soul/Label2
 @onready var hp_value = $MarginContainer/Panel/Player_Desc/HP/Label2
-@onready var mp_value = $MarginContainer/Panel/Player_Desc/MP/Label2
+@onready var eng_value = $MarginContainer/Panel/Player_Desc/Energy/Label2
+@onready var sp_value = $MarginContainer/Panel/Player_Desc/Stamina/Label2
+@onready var ms_value = $MarginContainer/Panel/Player_Desc/Move_Speed/Label2
 @onready var defense_value = $MarginContainer/Panel/Player_Desc/Defense/Label2
-@onready var patk_value = $MarginContainer/Panel/Player_Desc/PATK/Label2
-@onready var matk_value = $MarginContainer/Panel/Player_Desc/MATK/Label2
+@onready var atk_value = $MarginContainer/Panel/Player_Desc/ATK/Label2
 @onready var absorb_value = $MarginContainer/Panel/Player_Desc/Aborb/Label2
-@onready var mastery_value = $MarginContainer/Panel/Player_Desc/Mastery/Label2
+@onready var adapt_value = $MarginContainer/Panel/Player_Desc/Adapt/Label2
 @onready var luck_value = $MarginContainer/Panel/Player_Desc/Lcuk/Label2
 @onready var weight_value = $MarginContainer/Panel/Player_Desc/Weight/Label2
 @onready var reroll_value = $MarginContainer/Panel/Player_Desc/Reroll/Label2
@@ -61,6 +64,7 @@ extends CanvasLayer
 @onready var frost_value = $MarginContainer/Panel/Player_Desc/Frost/Label2
 @onready var dark_value = $MarginContainer/Panel/Player_Desc/Dark/Label2
 @onready var confuse_value = $MarginContainer/Panel/Player_Desc/Confuse/Label2
+@onready var electric_value = $MarginContainer/Panel/Player_Desc/Electric/Label2
 @onready var death_value = $MarginContainer/Panel/Player_Desc/Death/Label2
 
 @onready var potion_name_text = $MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/Potion_Name
@@ -100,21 +104,21 @@ extends CanvasLayer
 @onready var accessory4_normal = $MarginContainer/Panel/Accessory4/Accessory4/Accessory4_Normal
 @onready var accessory4_over = $MarginContainer/Panel/Accessory4/Accessory4/Accessory4_Over
 @onready var hp_potion = $MarginContainer/Panel/HP_Potion/HPPotion/AnimatedSprite2D
-@onready var hp_amount = $MarginContainer/Panel/HP_Potion/HPPotion/Label
+@onready var hp_num = $MarginContainer/Panel/HP_Potion/HPPotion/Label
 @onready var hp_panel = $MarginContainer/Panel/HP_Potion
-@onready var mp_potion = $MarginContainer/Panel/MP_Potion/MPPotion/AnimatedSprite2D
-@onready var mp_amount = $MarginContainer/Panel/MP_Potion/MPPotion/Label
-@onready var mp_panel = $MarginContainer/Panel/MP_Potion
-@onready var talisman_panel = $MarginContainer/Panel/Talisman
-@onready var talisman_normal = $MarginContainer/Panel/Talisman/Talisman/Talisman_Normal
-@onready var talisman_over = $MarginContainer/Panel/Talisman/Talisman/Talisman_Over
+@onready var eng_potion = $MarginContainer/Panel/Eng_Potion/EngPotion/AnimatedSprite2D
+@onready var eng_num = $MarginContainer/Panel/Eng_Potion/EngPotion/Label
+@onready var eng_panel = $MarginContainer/Panel/Eng_Potion
+@onready var syncro_panel = $MarginContainer/Panel/Talisman
+@onready var syncro_normal = $MarginContainer/Panel/Talisman/Talisman/Talisman_Normal
+@onready var syncro_over = $MarginContainer/Panel/Talisman/Talisman/Talisman_Over
 
 @onready var weapon_inven = $MarginContainer/Panel/Weapon_Inven
 @onready var weapon_inven_grid = $MarginContainer/Panel/Weapon_Inven/VBoxContainer/ScrollContainer/Equip_Weapon_Inventory
 @onready var accessory_inven = $MarginContainer/Panel/Accessory_Inven
 @onready var accessory_inven_grid = $MarginContainer/Panel/Accessory_Inven/Equip_Accessory_Inventory
-@onready var talisman_inven = $MarginContainer/Panel/Talisman_Inven
-@onready var talisman_inven_grid = $MarginContainer/Panel/Talisman_Inven/Equip_Talisman_Inventory
+@onready var syncro_inven = $MarginContainer/Panel/Syncro_Inven
+@onready var syncro_inven_grid = $MarginContainer/Panel/Syncro_Inven/Equip_Syncro_Inventory
 
 @onready var weapon_apply_normal = $MarginContainer/Panel/Weapon_Inven/Weapon_Apply/Weapon_Apply_Normal
 @onready var weapon_apply_over = $MarginContainer/Panel/Weapon_Inven/Weapon_Apply/Weapon_Apply_Over
@@ -131,23 +135,19 @@ extends CanvasLayer
 @onready var accessory_cancel_normal = $MarginContainer/Panel/Accessory_Inven/Accessory_Cancel/Accessory_Cancel_Normal
 @onready var accessory_cancel_over = $MarginContainer/Panel/Accessory_Inven/Accessory_Cancel/Accessory_Cancel_Over
 @onready var accessory_cancel_text = $MarginContainer/Panel/Accessory_Inven/Accessory_Cancel/Accessory_Cancel_Text
-@onready var talisman_apply_normal = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Normal
-@onready var talisman_apply_over = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Over
-@onready var talisman_apply_text = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Text
-@onready var talisman_cancel_normal = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Normal
-@onready var talisman_cancel_over = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Over
-@onready var talisman_cancel_text = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Text
+@onready var syncro_apply_normal = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Normal
+@onready var syncro_apply_over = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Over
+@onready var syncro_apply_text = $MarginContainer/Panel/Talisman_Inven/Talisman_Apply/Talisman_Apply_Text
+@onready var syncro_cancel_normal = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Normal
+@onready var syncro_cancel_over = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Over
+@onready var syncro_cancel_text = $MarginContainer/Panel/Talisman_Inven/Talisman_Cancel/Talisman_Cancel_Text
 
 @onready var equip_texture = $MarginContainer/Panel/Equip_Desc/Equip_Panel/Equip_Texture
 @onready var equip_potion = $MarginContainer/Panel/Equip_Desc/Equip_Panel/AnimatedSprite2D
 
 @onready var middle_weapons = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon
-@onready var middle_accessories = $MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory
+@onready var middle_accessory = $MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory
 @onready var middle_potion = $MarginContainer/Panel/Equip_Desc/MarginContainer/Potion
-
-@onready var weapon_name_label = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/Weapon_Name
-@onready var weapon_type_label = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer/Weapon_Type
-@onready var weapon_atk_type_label = $MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon/MarginContainer/VBoxContainer/HBoxContainer2/Weapon_Atk_Type
 
 
 @onready var potion_amount_label = $MarginContainer/Panel/Equip_Desc/MarginContainer/Potion/MarginContainer/VBoxContainer/HBoxContainer2/Potion_Amount
@@ -164,8 +164,7 @@ var selected_panel
 
 var selected_inven = 0
 
-var selected_entry_id = ""
-var selected_item_id = ""
+var selected_item_name = ""
 
 var middle_potion_type = ""
 
@@ -182,7 +181,7 @@ func _ready() -> void:
 	_set_middle("no")
 	_set_right()
 	_set_equip()
-	_set_potion()
+	#_set_potion()
 	blocker.visible = false
 	_set_left_item_name(false)
 	
@@ -190,18 +189,16 @@ func _ready() -> void:
 
 func _set_right_language():
 	var lang_stat = LangData.stat.get(LangData.language)
-	#var lang_stat2 = LangData.load_level.get(LangData.language)
 	
 	char_data_text.text = lang_stat.get("data")
 	level_text.text = lang_stat.get("level")
-	soul_text.text = lang_stat.get("soul")
+	stone_text.text = lang_stat.get("stone")
 	hp_text.text = lang_stat.get("hp")
-	mp_text.text = lang_stat.get("mp")
+	eng_text.text = lang_stat.get("eng")
 	defense_text.text = lang_stat.get("def")
-	patk_text.text = lang_stat.get("patk")
-	matk_text.text = lang_stat.get("matk")
+	atk_text.text = lang_stat.get("atk")
 	absorb_text.text = lang_stat.get("absorb")
-	mastery_text.text = lang_stat.get("mastery")
+	adapt_text.text = lang_stat.get("adapt")
 	luck_text.text = lang_stat.get("luck")
 	weight_text.text = lang_stat.get("weight")
 	reroll_text.text = lang_stat.get("reroll")
@@ -213,74 +210,67 @@ func _set_right_language():
 	dark_text.text = lang_stat.get("dark")
 	confuse_text.text = lang_stat.get("confuse")
 	death_text.text = lang_stat.get("death")
-	#load_level_text.text = "(" + lang_stat2.get("overloaded") + ")"
-	#load_level_text.text =  "(" + "겁나 무거움" + ")"
 
 func _set_middle_language():
 	var lang_stat
+	var weapon_lv = Game.player.inventory.weapon[selected_item_name]["lv"]
+	var weapon_type = Game.player.inventory.weapon[selected_item_name]["type"]
+	var weapon_data = WeaponData.weapons[weapon_type].data[selected_item_name]
 	if middle_type == "weapons":
-		var up_val = ""
 		lang_stat = LangData.weapon_detail.get(LangData.language)
 		var lang_stat2 = LangData.weapon_name.get(LangData.language)
 		var lang_stat3 = LangData.weapon_skill.get(LangData.language)
 		var lang_stat4 = LangData.weapon_type.get(LangData.language)
 		var lang_stat5 = LangData.weapon_atk_type.get(LangData.language)
-		var item_stat = ItemData.weapons.get(selected_item_id)
-		
-		for i in FrontGlobal.inventory_resource["items"][middle_type]:
-			if i["item_id"] == selected_item_id:
-				up_val = str(int(i["upgrade"]["level"]))
-		if up_val != "0":
-			weapon_name_text.text = lang_stat2.get(item_stat.get("name")) + " +" + up_val
+		#var item_stat = ItemData.weapons.get(selected_item_name)
+	
+		if weapon_lv != 0:
+			weapon_name_text.text = lang_stat2.get(selected_item_name) + " +" + weapon_lv
 		else:
-			weapon_name_text.text = lang_stat2.get(item_stat.get("name"))
-		weapon_skill_text.text = lang_stat3.get(item_stat.get("skill"))
-		weapon_type_text.text = lang_stat4.get(item_stat.get("type"))
-		weapon_mpcost_text.text = lang_stat.get("mp cost")
-		weapon_atk_type_text.text = lang_stat5.get(item_stat.get("atk type"))
+			weapon_name_text.text = lang_stat2.get(selected_item_name)
+		weapon_skill_text.text = str(weapon_data["skill"])
+		weapon_type_text.text = str(weapon_type)
+		weapon_engcost_text.text = lang_stat.get("eng cost")
+		#weapon_atk_type_text.text = lang_stat5.get(item_stat.get("atk type"))
 		weapon_weight_text.text = lang_stat.get("weight")
 		weapon_atk_text.text = lang_stat.get("atk")
-		weapon_physical_text.text = lang_stat.get("physical")
-		weapon_pscaling_text.text = lang_stat.get("physical scaling")
-		weapon_magic_text.text = lang_stat.get("magic")
-		weapon_mscaling_text.text = lang_stat.get("magic scaling")
-		weapon_critical_text.text = lang_stat.get("critical")
+		weapon_scale_text.text = lang_stat.get("scale")
+		weapon_critical_text.text = lang_stat.get("cri")
 		weapon_special_text.text = lang_stat.get("special")
-	elif middle_type == "accessories":
+	elif middle_type == "accessory":
 		pass
 	else:
 		lang_stat = LangData.potion_equip.get(LangData.language)
 		if middle_potion_type == "HP":
-			potion_name_text.text = lang_stat.get("HP") + " + " + str(FrontGlobal.potion_upgrade)
+			potion_name_text.text = lang_stat.get("HP") + " + " + str(Game.player.potion.potion_stat["lv"])
 		else:
-			potion_name_text.text = lang_stat.get("MP") + " + " + str(FrontGlobal.potion_upgrade)
+			potion_name_text.text = lang_stat.get("ENG") + " + " + str(Game.player.potion.potion_stat["lv"])
 		potion_amount_text.text = lang_stat.get("amount")
 		potion_value_text.text = lang_stat.get("heal")
 		
 func _set_right():
-	#var lang_stat2 = LangData.load_level.get(LangData.language)
+	var player_stat: Dictionary = Game.player.stat._set_final_all_stat()
 	var weight = 0
-	for i in FrontGlobal.equip_weapon_id:
+	for i in Game.player.equipment.weapon:
 		if i != null:
-			var a = Api.weapon.get_weapon_resource(i)
-			var resource = a.get("resource", {})
-			var weapon_weight = resource.get("weight", 0.0)
+			var type = Game.player.inventory.weapon[i]["type"]
+			var data = WeaponData.weapons[type].data[i]
+			var weapon_weight = data["wgt"]
 			weight += weapon_weight
-			#print("weight", weight)
-			#print("weapon_weight", weapon_weight)
 
-	level_value.text = str(FrontGlobal.level)
-	soul_value.text = str(FrontGlobal.soul)
-	hp_value.text = str(float(FrontGlobal.player_stats.get(&"max_hp", 0.0)))
-	mp_value.text = str(float(FrontGlobal.player_stats.get(&"max_mp", 0.0)))
-	defense_value.text = str(float(FrontGlobal.player_stats.get(&"defense", 0.0)))
-	patk_value.text = str(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)))
-	matk_value.text = str(float(FrontGlobal.player_stats.get(&"magic_attack", 0.0)))
-	absorb_value.text = str(float(FrontGlobal.player_stats.get(&"absorption", 0.0)))
-	mastery_value.text = str(float(FrontGlobal.player_stats.get(&"mastery", 0.0)))
-	luck_value.text = str(float(FrontGlobal.player_stats.get(&"luck", 0.0)))
-	weight_value.text = str(weight) + "/" + str(float(FrontGlobal.player_stats.get(&"weight", 0.0)))
-	reroll_value.text = str(Api.choice.get_stage_reroll_preview()["estimated_total"])
+	level_value.text = str(Game.player.level)
+	stone_value.text = str(Game.player.soulstone)
+	hp_value.text = str(player_stat["hp"])
+	eng_value.text = str(player_stat["eng"])
+	defense_value.text = str(player_stat["def"])
+	sp_value.text = str(player_stat["sp"])
+	ms_value.text = str(player_stat["ms"])
+	atk_value.text = str(player_stat["atk"])
+	absorb_value.text = str(player_stat["absb"])
+	adapt_value.text = str(player_stat["adp"])
+	luck_value.text = str(player_stat["luk"])
+	weight_value.text = str(weight) + " / " + str(player_stat["wgt"])
+	reroll_value.text = str(player_stat["reroll"])
 	reduce_rate_value.text = "100%"
 	slow_value.text = "100"
 	poison_value.text = "100"
@@ -288,65 +278,63 @@ func _set_right():
 	frost_value.text = "100"
 	dark_value.text = "100"
 	confuse_value.text = "100"
+	electric_value.text = "100"
 	death_value.text = "100"
-	#load_level_text.text = "(" + lang_stat2.get("overloaded") + ")"
 
 func _set_middle(type):
 	match type:
 		"no":
 			middle_type = type
 			middle_weapons.visible = false
-			middle_accessories.visible = false
+			middle_accessory.visible = false
 			middle_potion.visible = false
 		"weapons":
 			middle_type = type
 			middle_weapons.visible = true
-			middle_accessories.visible = false
+			middle_accessory.visible = false
 			middle_potion.visible = false
-		"accessories":
+		"accessory":
 			middle_type = type
 			middle_weapons.visible = false
-			middle_accessories.visible = true
+			middle_accessory.visible = true
 			middle_potion.visible = false
 		"potion":
 			middle_type = type
 			middle_weapons.visible = false
-			middle_accessories.visible = false
+			middle_accessory.visible = false
 			middle_potion.visible = true
 
 func _set_equip():
-	for i in range(FrontGlobal.equip_weapon_resource.size()):
-		var value = FrontGlobal.equip_weapon_resource[i]
-		var item_id
-		#print(value)
-		if value != null:
-			item_id = FrontGlobal.equip_weapon_id[i]
+	for i in 5:
+		var weapon_name = Game.player.equipment.weapon[i]
+		if weapon_name != null:
+			var weapon_value:Dictionary = Game.player.inventory.weapon[weapon_name]
 			match i:
 				0: 
-					weapon1_texture.texture = FrontGlobal._set_item_texture(item_id)
+					weapon1_texture.texture = WeaponData.weapons[weapon_value["type"]].data[weapon_value["name"]]["texture"]
 					weapon1_normal.visible = false
 					weapon1_over.visible = false
-					equiped_weapon1 = value
+					equiped_weapon1 = weapon_name
 				1: 
-					weapon2_texture.texture = FrontGlobal._set_item_texture(item_id)
+					weapon2_texture.texture = WeaponData.weapons[weapon_value["type"]].data[weapon_value["name"]]["texture"]
 					weapon2_normal.visible = false
 					weapon2_over.visible = false
-					equiped_weapon2 = value
+					equiped_weapon2 = weapon_name
 				2: 
-					weapon3_texture.texture = FrontGlobal._set_item_texture(item_id)
+					weapon3_texture.texture = WeaponData.weapons[weapon_value["type"]].data[weapon_value["name"]]["texture"]
 					weapon3_normal.visible = false
 					weapon3_over.visible = false
-					equiped_weapon3 = value
+					equiped_weapon3 = weapon_name
 				3: 
-					weapon4_texture.texture = FrontGlobal._set_item_texture(item_id)
+					weapon4_texture.texture = WeaponData.weapons[weapon_value["type"]].data[weapon_value["name"]]["texture"]
 					weapon4_normal.visible = false
 					weapon4_over.visible = false
-					equiped_weapon4 = value
+					equiped_weapon4 = weapon_name
 				4: 
-					weapon5_texture.texture = FrontGlobal._set_item_texture(item_id)
+					weapon5_texture.texture = WeaponData.weapons[weapon_value["type"]].data[weapon_value["name"]]["texture"]
 					weapon5_normal.visible = false
 					weapon5_over.visible = false
-					equiped_weapon5 = value
+					equiped_weapon5 = weapon_name
 		else:
 			match i:
 				0: 
@@ -375,35 +363,18 @@ func _set_equip():
 					weapon5_over.visible = false
 					equiped_weapon5 = ""
 
-#func _create_equipment():
-	#if saved:
-		#return
-	#
-	#var create_equipment = Api.data.create_equipment_set(FrontGlobal.equipment_id, "")
-	#var equipment_resource: Dictionary = create_equipment.get("resource", {}) if create_equipment.get("resource", {}) is Dictionary else {}
-	#Api.data.save_equipment_set(equipment_resource)
-	#_load_equipment()
-#
-#func _load_equipment():
-	#var load_result: Dictionary = Api.data.load_equipment_set(FrontGlobal.equipment_id)
-	#var equipment_resource: Dictionary = load_result.get("resource", {}) if load_result.get("resource", {}) is Dictionary else {}
-	#Api.equipment.apply_equipment_set(equipment_resource)
-	#if load_result.get("reason") == "SUCCESS":
-		#saved = true
-
 func _set_potion():
-	FrontGlobal._snapshot_potion()
-	hp_amount.text = str(FrontGlobal.hp_potion_amount)
-	mp_amount.text = str(FrontGlobal.mp_potion_amount)
+	hp_num.text = str(Game.player.potion.potion_stat["hp"])
+	eng_num.text = str(Game.player.potion.potion_stat["eng"])
 	
-	if FrontGlobal.hp_potion_amount == 0:
+	if Game.player.potion.potion_stat["hp"] == 0:
 		hp_potion.animation = "Empty"
 	else:
 		hp_potion.animation = "HP"
-	if FrontGlobal.mp_potion_amount == 0:
-		mp_potion.animation = "Empty"
+	if Game.player.potion.potion_stat["eng"] == 0:
+		eng_potion.animation = "Empty"
 	else:
-		mp_potion.animation = "MP"
+		eng_potion.animation = "Energy"
 
 func _on_weapon_1_mouse_entered() -> void:
 	if equiped_weapon1 == "":
@@ -669,54 +640,52 @@ func _on_hp_potion_mouse_exited() -> void:
 
 func _on_hp_potion_pressed() -> void:
 	if middle_potion_type != "HP":
-		FrontGlobal._snapshot_potion()
 		_set_middle_detail("HP", "potion")
 		hp_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
-		mp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+		eng_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 	else:
 		_set_middle_detail("HP", "no")
 		hp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 
-func _on_mp_potion_mouse_entered() -> void:
-	mp_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
+func _on_eng_potion_mouse_entered() -> void:
+	eng_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
 
 
-func _on_mp_potion_mouse_exited() -> void:
-	if middle_potion_type != "MP":
-		mp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+func _on_eng_potion_mouse_exited() -> void:
+	if middle_potion_type != "ENG":
+		eng_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 	
-func _on_mp_potion_pressed() -> void:
-	if middle_potion_type != "MP":
-		FrontGlobal._snapshot_potion()
-		_set_middle_detail("MP", "potion")
-		mp_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
+func _on_eng_potion_pressed() -> void:
+	if middle_potion_type != "ENG":
+		_set_middle_detail("ENG", "potion")
+		eng_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
 		hp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 	else:
-		_set_middle_detail("MP", "no")
-		mp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+		_set_middle_detail("ENG", "no")
+		eng_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 
-func _on_talisman_mouse_entered() -> void:
-	talisman_normal.visible = false
-	talisman_over.visible = true
+func _on_syncro_mouse_entered() -> void:
+	syncro_normal.visible = false
+	syncro_over.visible = true
 	
-	talisman_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
+	syncro_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
 
 
-func _on_talisman_mouse_exited() -> void:
-	talisman_normal.visible = true
-	talisman_over.visible = false
+func _on_syncro_mouse_exited() -> void:
+	syncro_normal.visible = true
+	syncro_over.visible = false
 		
-	talisman_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+	syncro_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 
-func _on_talisman_pressed() -> void:
-	_move_inven("talisman", 3)
+func _on_syncro_pressed() -> void:
+	_move_inven("syncro", 3)
 
 func _reset_potion_panel_style():
 	hp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
-	mp_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+	eng_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 	
 
 func _reset_equip_panel():
@@ -726,14 +695,14 @@ func _reset_equip_panel():
 		weapon_panel[i].get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 func _move_inven(type, num):
-	if FrontGlobal.play:
-		if type == "weapons":
-			selected_item_id  = FrontGlobal.equip_weapon_id[num-1]
-			if selected_item_id == null:
-				_set_middle_detail("", "no")
-			else:
-				_set_middle_detail(FrontGlobal.equip_weapon_id[num-1], type)
-		return
+	#if FrontGlobal.play:
+		#if type == "weapons":
+			#selected_item_name  = FrontGlobal.equip_weapon_id[num-1]
+			#if selected_item_name == null:
+				#_set_middle_detail("", "no")
+			#else:
+				#_set_middle_detail(FrontGlobal.equip_weapon_id[num-1], type)
+		#return
 
 	selected_inven = num
 	var tween = create_tween()
@@ -745,8 +714,8 @@ func _move_inven(type, num):
 			tween.tween_property(weapon_inven, "position:x", -728, 0.2)
 		elif accessory_inven.position.x > -29:
 			tween.tween_property(accessory_inven, "position:x", -728, 0.2)
-		elif talisman_inven.position.x > -29:
-			tween.tween_property(talisman_inven, "position:x", -728, 0.2)
+		elif syncro_inven.position.x > -29:
+			tween.tween_property(syncro_inven, "position:x", -728, 0.2)
 		weapon_inven_grid._close()
 		_reset_equip_panel()
 	elif type == "weapons":
@@ -759,10 +728,10 @@ func _move_inven(type, num):
 		move_button.visible = true
 		blocker.visible = true
 		tween.tween_property(accessory_inven, "position:x", -28, 0.2)
-	elif type == "talisman":
+	elif type == "syncro":
 		move_button.visible = true
 		blocker.visible = true
-		tween.tween_property(talisman_inven, "position:x", -28, 0.2)
+		tween.tween_property(syncro_inven, "position:x", -28, 0.2)
 	await tween.finished
 	blocker.visible = false
 
@@ -780,44 +749,54 @@ func _on_weapon_apply_mouse_exited() -> void:
 
 
 func _on_weapon_apply_pressed() -> void:
+	var index = Game.player.equipment.weapon.find(selected_item_name)
 	match selected_inven:
 		1:
-			if equiped_weapon1 == "":
-				Api.equipment.equip_item_to_slot(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
-			else:
-				if equiped_weapon1 == selected_entry_id:
-					return
-				else:
-					Api.equipment.replace_item(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
+			if equiped_weapon1 == selected_item_name:
+				return
+			
+			Game.player._equip_item(selected_item_name, "weapon", 1)
+			
+			if index != -1:
+				Game.player._equip_item(equiped_weapon1, "weapon", index+1)
 		2:
-			if equiped_weapon2 == "":
-				Api.equipment.equip_item_to_slot(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
-			else:
-				Api.equipment.replace_item(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
+			if equiped_weapon2 == selected_item_name:
+				return
+			
+			Game.player._equip_item(selected_item_name, "weapon", 2)
+			
+			if index != -1:
+				Game.player._equip_item(equiped_weapon2, "weapon", index+1)
 		3:
-			if equiped_weapon3 == "":
-				Api.equipment.equip_item_to_slot(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
-			else:
-				Api.equipment.replace_item(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
+			if equiped_weapon3 == selected_item_name:
+				return
+			
+			Game.player._equip_item(selected_item_name, "weapon", 3)
+			
+			if index != -1:
+				Game.player._equip_item(equiped_weapon3, "weapon", index+1)
 		4:
-			if equiped_weapon4 == "":
-				Api.equipment.equip_item_to_slot(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
-			else:
-				Api.equipment.replace_item(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
+			if equiped_weapon4 == selected_item_name:
+				return
+			
+			Game.player._equip_item(selected_item_name, "weapon", 4)
+			
+			if index != -1:
+				Game.player._equip_item(equiped_weapon4, "weapon", index+1)
 		5:
-			if equiped_weapon5 == "":
-				Api.equipment.equip_item_to_slot(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
-			else:
-				if equiped_weapon5 == selected_entry_id:
-					return
-				else:
-					Api.equipment.replace_item(selected_entry_id, "weapon", selected_inven-1, FrontGlobal.player_id)
+			if equiped_weapon5 == selected_item_name:
+				return
+			
+			Game.player._equip_item(selected_item_name, "weapon", 5)
+			
+			if index != -1:
+				Game.player._equip_item(equiped_weapon5, "weapon", index+1)
 	
 	_move_inven("close", 0)
-	FrontGlobal._snapshot_equipment()
-	FrontGlobal._get_equip_item_id()
+	#FrontGlobal._snapshot_equipment()
+	#FrontGlobal._get_equip_item_id()
 	_set_equip()
-	_equip_after()
+	#_equip_after()
 	
 	
 
@@ -851,20 +830,16 @@ func _on_weapon_unequip_mouse_exited() -> void:
 
 
 func _on_weapon_unequip_pressed() -> void:
-	var result
 	match selected_inven:
-		1: result = Api.equipment.unequip_slot("weapon", 0, FrontGlobal.player_id)
-		2: result = Api.equipment.unequip_slot("weapon", 1, FrontGlobal.player_id)
-		3: result = Api.equipment.unequip_slot("weapon", 2, FrontGlobal.player_id)
-		4: result = Api.equipment.unequip_slot("weapon", 3, FrontGlobal.player_id)
-		5: result = Api.equipment.unequip_slot("weapon", 4, FrontGlobal.player_id)
+		1: Game.player._equip_item("", "weapon", 1)
+		2: Game.player._equip_item("", "weapon", 2)
+		3: Game.player._equip_item("", "weapon", 3)
+		4: Game.player._equip_item("", "weapon", 4)
+		5: Game.player._equip_item("", "weapon", 5)
 	
-	if result.get("ok"):
-		_move_inven("close", 0)
-		FrontGlobal._snapshot_equipment()
-		FrontGlobal._get_equip_item_id()
-		_set_equip()
-		_equip_after()
+	_move_inven("close", 0)
+	_set_equip()
+	#_equip_after()
 
 func _equip_after():
 	var sell = get_parent().get_node("Store")
@@ -902,35 +877,35 @@ func _on_accessory_cancel_pressed() -> void:
 	_move_inven("close", 0)
 
 
-func _on_talisman_apply_mouse_entered() -> void:
-	talisman_apply_normal.visible = false
-	talisman_apply_over.visible = true
-	talisman_apply_text.add_theme_color_override("font_color", Color("#8C734B"))
+func _on_syncro_apply_mouse_entered() -> void:
+	syncro_apply_normal.visible = false
+	syncro_apply_over.visible = true
+	syncro_apply_text.add_theme_color_override("font_color", Color("#8C734B"))
 
 
-func _on_talisman_apply_mouse_exited() -> void:
-	talisman_apply_normal.visible = true
-	talisman_apply_over.visible = false
-	talisman_apply_text.add_theme_color_override("font_color", Color.WHITE)
+func _on_syncro_apply_mouse_exited() -> void:
+	syncro_apply_normal.visible = true
+	syncro_apply_over.visible = false
+	syncro_apply_text.add_theme_color_override("font_color", Color.WHITE)
 
 
-func _on_talisman_apply_pressed() -> void:
+func _on_syncro_apply_pressed() -> void:
 	pass # Replace with function body.
 
 
-func _on_talisman_cancel_mouse_entered() -> void:
-	talisman_cancel_normal.visible = false
-	talisman_cancel_over.visible = true
-	talisman_cancel_text.add_theme_color_override("font_color", Color("#8C734B"))
+func _on_syncro_cancel_mouse_entered() -> void:
+	syncro_cancel_normal.visible = false
+	syncro_cancel_over.visible = true
+	syncro_cancel_text.add_theme_color_override("font_color", Color("#8C734B"))
 
 
-func _on_talisman_cancel_mouse_exited() -> void:
-	talisman_cancel_normal.visible = true
-	talisman_cancel_over.visible = false
-	talisman_cancel_text.add_theme_color_override("font_color", Color.WHITE)
+func _on_syncro_cancel_mouse_exited() -> void:
+	syncro_cancel_normal.visible = true
+	syncro_cancel_over.visible = false
+	syncro_cancel_text.add_theme_color_override("font_color", Color.WHITE)
 
 
-func _on_talisman_cancel_pressed() -> void:
+func _on_syncro_cancel_pressed() -> void:
 	_move_inven("close", 0)
 
 
@@ -940,7 +915,7 @@ func _on_move_button_pressed() -> void:
 func _bg_off():
 	_move_inven("close", 0)
 
-func _set_middle_detail(item_id, item_type):
+func _set_middle_detail(item_name, item_type):
 	_set_middle(item_type)
 	if item_type == "no":
 		middle_potion_type = ""
@@ -950,49 +925,46 @@ func _set_middle_detail(item_id, item_type):
 		return
 		
 	if item_type == "potion":
-		middle_potion_type = item_id
+		middle_potion_type = item_name
 		_set_middle_language()
-		match item_id:
+		match item_name:
 			"HP":
 				equip_texture.visible = false
 				equip_potion.visible = true
 				equip_potion.animation = "HP"
-				potion_amount_label.text = str(FrontGlobal.hp_potion_amount)
-				potion_value_label.text = str(FrontGlobal.hp_potion_value)
-			"MP":
+			"ENG":
 				equip_texture.visible = false
 				equip_potion.visible = true
-				equip_potion.animation = "MP"
-				potion_amount_label.text = str(FrontGlobal.mp_potion_amount)
-				potion_value_label.text = str(FrontGlobal.mp_potion_value)
+				equip_potion.animation = "ENG"
 	else:
 		equip_texture.visible = true
 		equip_potion.visible = false
-		equip_texture.texture = FrontGlobal._set_item_texture(item_id)
+		var type = Game.player.inventory.weapon[item_name]["type"]
+		var data = WeaponData.weapons[type].data[item_name]
+		equip_texture.texture = data["texture"]
 		if item_type == "weapons":
 			_set_middle_language()
-			_set_middle_weapon_detail(item_id)
+			_set_middle_weapon_detail(item_name)
 			_set_left_item_name(true)
-		elif item_type == "accessories":
+		elif item_type == "accessory":
 			pass
 
-func _set_middle_weapon_detail(item_id):
-	var load_result = Api.weapon.get_weapon_resource(item_id)
-	var weapon_resource: Dictionary = load_result.get("resource", {}) if load_result.get("resource", {}) is Dictionary else {}
-	var data = weapon_resource.get("attack", {}) if weapon_resource.get("attack", {}) is Dictionary else {}
-	
-	weapon_patk_value.text = str(data["weapon_attack"])
-	weapon_pscaling_value.text = str(data["grade_percent"])
-	weapon_weight_value.text = str(weapon_resource["weight"])
-	weapon_critical_value.text = str(int(data["critical_rate"] * 100))
+func _set_middle_weapon_detail(item_name):
+	var type = Game.player.inventory.weapon[item_name]["type"]
+	var data = WeaponData.weapons[type].data[item_name]
+	weapon_eng_cost_value.text = str(data["skill_eng"])
+	weapon_weight_value.text = str(data["wgt"])
+	weapon_atk_value.text = str(data["atk"])
+	weapon_scale_value.text = str(data["scale"])
+	weapon_critical_value.text = str(int(data["cri"] * 100))
 
 func _set_left_item_name(selected):
 	var lang_stat = LangData.weapon_name.get(LangData.language)
 	if selected:
-		if lang_stat.get(selected_item_id) == null:
+		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"
 		else:
-			item_name_text.text = lang_stat.get(selected_item_id)
+			item_name_text.text = lang_stat.get(selected_item_name)
 	else:
 		item_name_text.text = ""
 

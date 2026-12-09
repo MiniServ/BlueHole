@@ -10,21 +10,20 @@ static var stat = {
 	0: {
 		"data": "캐릭터 데이터",
 		"hp": "최대체력",
-		"eng": "최대마력",
+		"eng": "에너지",
 		"def": "방어력",
 		"stamina": "지구력",
 		"speed": "이동속도",
 		"weight": "중량",
-		"patk": "물리공격력",
-		"matk": "마법공격력",
+		"atk": "공격력",
 		"absorb": "흡수",
-		"mastery": "숙련도",
+		"adapt": "적응",
 		"luck": "행운",
 		"watk": "무기공격력",
 		"reduce": "데미지경감",
 		"resist": "상태이상저항",
 		"level": "레벨",
-		"soul": "소지 소울",
+		"stone": "소지 성혼석",
 		"reduce rate": "데미지 경감률",
 		"slow": "둔화 저항",
 		"poison": "독 저항",
@@ -424,15 +423,18 @@ static var weapon_skill = {
 #무기 상세
 static var weapon_detail = {
 	0: {
-		"eng cost": "소비MP",
+		"eng cost": "소비 에너지",
 		"weight": "중량",
 		"atk": "공격력",
+		"scale": "보정",
+		"cri": "치명타",
+		"special": "특수",
+		
 		"physical": "물리",
 		"magic": "마법",
 		"physical scaling": "물리보정",
 		"magic scaling": "마법보정",
 		"critical": "치명타",
-		"special": "특수",
 	},
 	1: {
 		"eng cost": "MP Cost",
@@ -483,8 +485,8 @@ static var weapon_detail = {
 #포션 장비
 static var potion_equip = {
 	0: {
-		"HP": "HP 회복물약",
-		"MP": "MP 회복물약",
+		"HP": "체력 회복물약",
+		"ENG": "에너지 회복물약",
 		"amount": "개수",
 		"heal": "회복량",
 	},

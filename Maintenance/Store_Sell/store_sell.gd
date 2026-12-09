@@ -75,7 +75,6 @@ func _sell_inventory_control(show):
 
 
 func _create_item(item_name: String, item_type: String, type: String) -> void:
-	#print(item_id)
 	var panel := Panel.new()
 	panel.name = item_name
 	panel.custom_minimum_size = Vector2(130, 130)
@@ -136,7 +135,6 @@ func _on_sell_right_item_button_pressed(panel: Panel) -> void:
 	elif sell_item[name]["type"] == "syncro":
 		var target = storesell_syncro.get_node(name)
 		storesell_syncro._remove_right_panel(target)
-	#print(entry_id)
 
 
 func _remove_item(target_name: String):

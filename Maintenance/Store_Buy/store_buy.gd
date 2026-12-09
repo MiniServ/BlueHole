@@ -72,7 +72,6 @@ func _after_sell():
 	
 	_set_item()
 	
-	#print("인벤토리",inventory_item)
 
 func _get_need_coin(selected):
 	used_coin = Game.player.soulstone
