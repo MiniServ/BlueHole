@@ -91,3 +91,13 @@ func _equip_item(item_name:String, type: String, num: int):
 	equipment._equip_item(item_name, type, num)
 	
 	Game.save._save_equipment()
+
+func _set_syncro_rate(rate):
+	equipment.syncro_rate = rate
+	
+	Game.save._save_equipment()
+
+func _set_equipmetn_theme(theme):
+	equipment.theme = theme
+	
+	Game.save._save_equipment()

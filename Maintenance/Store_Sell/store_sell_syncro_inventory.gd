@@ -9,7 +9,8 @@ func _ready() -> void:
 
 func _get_inventory_weapon():
 	for syncro in Game.player.inventory.synchro.values():
-		_create_item(syncro["name"])
+		if syncro["name"] != "human":
+			_create_item(syncro["name"])
 
 func _after_sell():
 	selected_panel.clear()

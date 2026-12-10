@@ -8,8 +8,20 @@
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="6_qblh2"]
 [ext_resource type="Theme" uid="uid://bkmmg6ftncnjr" path="res://Theme/scroll_theme.tres" id="7_0r6qe"]
 [ext_resource type="PackedScene" uid="uid://bfnqsuuhscr4c" path="res://Player/Equipment/equip_accessory_inventory.tscn" id="7_dx1kn"]
+[ext_resource type="Texture2D" uid="uid://ctu1cng568s4x" path="res://Art/ui/inven/sync/inven_sync_background.png" id="7_k0mrl"]
 [ext_resource type="PackedScene" uid="uid://cuwbpghhqry1m" path="res://Player/Equipment/equip_syncro_inventory.tscn" id="8_qblh2"]
 [ext_resource type="Texture2D" uid="uid://3bkplboh8428" path="res://Art/ui/player_ui_box.png" id="11_gwdjw"]
+[ext_resource type="Texture2D" uid="uid://opr0dn8440tb" path="res://Art/ui/inven/sync/inven_sync_ex_0.png" id="12_0o5w4"]
+[ext_resource type="Texture2D" uid="uid://w3a4otxmevf4" path="res://Art/ui/inven/sync/inven_sync_showBox.png" id="12_7lew8"]
+[ext_resource type="Texture2D" uid="uid://b8v1wy15nayh" path="res://Art/ui/inven/sync/inven_sync_cursor.png" id="12_nq4hf"]
+[ext_resource type="Texture2D" uid="uid://t3cbp0ljcgph" path="res://Art/ui/inven/sync/inven_sync_btn_showBoxChg_0.png" id="13_7iymw"]
+[ext_resource type="Texture2D" uid="uid://q6jdiotskk56" path="res://Art/ui/inven/sync/inven_sync_btn_showBoxChg_1.png" id="14_0hrae"]
+[ext_resource type="Texture2D" uid="uid://oo0p73678hrg" path="res://Art/ui/inven/sync/inven_sync_btn_showBoxChg_2.png" id="15_5t7nk"]
+[ext_resource type="Texture2D" uid="uid://dpvp6he6mncms" path="res://Art/ui/inven/sync/inven_sync_btn_showBoxChg_3.png" id="16_4kw8t"]
+[ext_resource type="Texture2D" uid="uid://cpxigh53bf6ug" path="res://Art/player/shark/player_shark_md_1.png" id="17_4kw8t"]
+[ext_resource type="Texture2D" uid="uid://bibius8pgalhy" path="res://Art/player/shark/player_shark_md_2.png" id="18_m2ud4"]
+[ext_resource type="Texture2D" uid="uid://ddr2si2kp3wmd" path="res://Art/player/shark/player_shark_md_3.png" id="18_thapr"]
+[ext_resource type="Texture2D" uid="uid://bqvicevw4x4fh" path="res://Art/player/human/player_human_md.png" id="18_wshy0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlc7g"]
 texture = ExtResource("11_gwdjw")
@@ -191,6 +203,185 @@ region_rect = Rect2(1188, 160, 263, 263)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sd7w8"]
 texture = ExtResource("11_gwdjw")
 region_rect = Rect2(3200, 54, 1354, 1709)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0mrl"]
+texture = ExtResource("7_k0mrl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8aw1e"]
+texture = ExtResource("12_7lew8")
+region_rect = Rect2(0, 0, 1232, 1673)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sivb0"]
+color = Color(0.5647059, 0.5647059, 0.5647059, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8aw1e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7lew8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wshy0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0u5v"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_xq2b3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjyhe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5spyb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nlq3j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65p5f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yh7fd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_apqe0"]
+
+[sub_resource type="FontVariation" id="FontVariation_8aw1e"]
+base_font = ExtResource("6_qblh2")
+spacing_top = -3
+spacing_bottom = -4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nq4hf"]
+
+[sub_resource type="FontVariation" id="FontVariation_olryk"]
+base_font = ExtResource("6_qblh2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sivb0"]
+texture = ExtResource("13_7iymw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7iymw"]
+texture = ExtResource("14_0hrae")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0hrae"]
+texture = ExtResource("14_0hrae")
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_2dd1r"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7lew8"]
+texture = ExtResource("15_5t7nk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thapr"]
+texture = ExtResource("16_4kw8t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m2ud4"]
+texture = ExtResource("16_4kw8t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfgy5"]
+atlas = ExtResource("18_wshy0")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw6rk"]
+atlas = ExtResource("18_wshy0")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsn1x"]
+atlas = ExtResource("18_wshy0")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2ud4"]
+atlas = ExtResource("17_4kw8t")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thapr"]
+atlas = ExtResource("17_4kw8t")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lew8"]
+atlas = ExtResource("17_4kw8t")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlq3j"]
+atlas = ExtResource("18_thapr")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65p5f"]
+atlas = ExtResource("18_thapr")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh7fd"]
+atlas = ExtResource("18_thapr")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apqe0"]
+atlas = ExtResource("18_thapr")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0u5v"]
+atlas = ExtResource("18_m2ud4")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjyhe"]
+atlas = ExtResource("18_m2ud4")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5spyb"]
+atlas = ExtResource("18_m2ud4")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2dd1r"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_kfgy5")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_cw6rk")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_tsn1x")
+}],
+"loop": 1,
+"name": &"human",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_m2ud4")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_thapr")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_7lew8")
+}],
+"loop": 1,
+"name": &"shark_syncro_0",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_nlq3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65p5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh7fd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apqe0")
+}],
+"loop": 1,
+"name": &"shark_syncro_100",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_u0u5v")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_qjyhe")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_5spyb")
+}],
+"loop": 1,
+"name": &"shark_syncro_50",
+"speed": 10.0
+}]
 
 [node name="Equipment" type="CanvasLayer" unique_id=231607376]
 script = ExtResource("1_vlc7g")
@@ -780,20 +971,29 @@ layout_mode = 0
 offset_right = 132.0
 offset_bottom = 132.0
 
-[node name="Syncro_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro/Syncro" unique_id=1114472948]
-position = Vector2(68.00001, 70.50006)
-scale = Vector2(0.49689412, 0.50000006)
-texture = ExtResource("11_gwdjw")
-region_enabled = true
-region_rect = Rect2(639, 690, 161, 190)
+[node name="Syncro_Texture" type="TextureRect" parent="MarginContainer/Panel/Syncro/Syncro" unique_id=1585340572]
+custom_maximum_size = Vector2(126, 126)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Syncro_Over" type="Sprite2D" parent="MarginContainer/Panel/Syncro/Syncro" unique_id=566677411]
-visible = false
-position = Vector2(67.99997, 70.50001)
-scale = Vector2(0.5442174, 0.5459769)
+[node name="Line1" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1365989298]
+position = Vector2(666, 430.99997)
+scale = Vector2(0.5, 0.49969077)
 texture = ExtResource("11_gwdjw")
 region_enabled = true
-region_rect = Rect2(553, 262, 147, 174)
+region_rect = Rect2(1069, 101, 7, 1617)
 
 [node name="Equip_Desc" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=1974376707]
 layout_mode = 0
@@ -1566,7 +1766,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Weapon_Inven" unique_id=458307545]
 layout_mode = 0
 offset_left = 27.0
-offset_top = 50.0
+offset_top = 24.0
 offset_right = 662.0
 offset_bottom = 741.0
 size_flags_horizontal = 3
@@ -1690,7 +1890,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1943834814]
 layout_mode = 0
 offset_left = 27.0
-offset_top = 50.0
+offset_top = 24.0
 offset_right = 662.0
 offset_bottom = 741.0
 size_flags_horizontal = 3
@@ -1806,16 +2006,16 @@ vertical_alignment = 1
 
 [node name="Syncro_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=649039980]
 layout_mode = 0
-offset_left = -728.0
+offset_left = -1170.0
 offset_right = -32.0
 offset_bottom = 856.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0mrl")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Syncro_Inven" unique_id=641686800]
 layout_mode = 0
 offset_left = 27.0
-offset_top = 50.0
-offset_right = 662.0
+offset_top = 24.0
+offset_right = 469.0
 offset_bottom = 741.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -1837,10 +2037,10 @@ layout_mode = 2
 
 [node name="Syncro_Apply" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1475468671]
 layout_mode = 0
-offset_left = 82.0
-offset_top = 776.0
-offset_right = 202.0
-offset_bottom = 822.0
+offset_left = 42.0
+offset_top = 774.0
+offset_right = 162.0
+offset_bottom = 820.0
 
 [node name="Syncro_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" unique_id=202732364]
 position = Vector2(60, 23)
@@ -1868,9 +2068,9 @@ vertical_alignment = 1
 
 [node name="Syncro_Cancel" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=714152307]
 layout_mode = 0
-offset_left = 283.0
+offset_left = 205.0
 offset_top = 776.0
-offset_right = 403.0
+offset_right = 325.0
 offset_bottom = 822.0
 
 [node name="Syncro_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" unique_id=1276168572]
@@ -1899,9 +2099,9 @@ vertical_alignment = 1
 
 [node name="Syncro_Unequip" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1970952660]
 layout_mode = 0
-offset_left = 484.0
+offset_left = 367.0
 offset_top = 776.0
-offset_right = 604.0
+offset_right = 487.0
 offset_bottom = 822.0
 
 [node name="Syncro_Unequip_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" unique_id=1300095266]
@@ -1928,12 +2128,167 @@ text = "해제"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Line1" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1365989298]
-position = Vector2(666, 430.99997)
-scale = Vector2(0.5, 0.49969077)
-texture = ExtResource("11_gwdjw")
-region_enabled = true
-region_rect = Rect2(1069, 101, 7, 1617)
+[node name="Syncro_Show_Back" type="Panel" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1146935464]
+layout_mode = 0
+offset_left = 513.0
+offset_top = 9.0
+offset_right = 1129.0
+offset_bottom = 847.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8aw1e")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1674184227]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 798.0
+offset_right = 968.0
+offset_bottom = 803.0
+theme_override_styles/separator = SubResource("StyleBoxLine_sivb0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1944790128]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 788.0
+offset_right = 968.0
+offset_bottom = 814.0
+theme_override_constants/separation = 0
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer" unique_id=2000108205]
+visible = false
+custom_maximum_size = Vector2(2, -1)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8aw1e")
+
+[node name="Syncro_0" type="Button" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer" unique_id=1122090848]
+custom_minimum_size = Vector2(89, 16)
+layout_mode = 2
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_constants/icon_max_width = 5
+theme_override_icons/icon = ExtResource("12_nq4hf")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7lew8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wshy0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_u0u5v")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_xq2b3")
+
+[node name="Syncro_50" type="Button" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer" unique_id=1733209701]
+custom_minimum_size = Vector2(89, 16)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_constants/icon_max_width = 5
+theme_override_icons/icon = ExtResource("12_nq4hf")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qjyhe")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5spyb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nlq3j")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_xq2b3")
+icon_alignment = 1
+
+[node name="Syncro_100" type="Button" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer" unique_id=1406797646]
+custom_minimum_size = Vector2(89, 16)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_constants/icon_max_width = 5
+theme_override_icons/icon = ExtResource("12_nq4hf")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_65p5f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yh7fd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_apqe0")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_xq2b3")
+icon_alignment = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Syncro_Inven" unique_id=401254316]
+layout_mode = 0
+offset_left = 699.0
+offset_top = 813.0
+offset_right = 969.0
+offset_bottom = 828.0
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer2" unique_id=676640090]
+custom_maximum_size = Vector2(-1, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_8aw1e")
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer2" unique_id=897617136]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nq4hf")
+
+[node name="Label2" type="Label" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer2" unique_id=1772803003]
+custom_maximum_size = Vector2(-1, 22)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_8aw1e")
+theme_override_font_sizes/font_size = 18
+text = "50"
+
+[node name="Label3" type="Label" parent="MarginContainer/Panel/Syncro_Inven/HBoxContainer2" unique_id=438736024]
+custom_maximum_size = Vector2(-1, 22)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_8aw1e")
+theme_override_font_sizes/font_size = 18
+text = "100"
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Syncro_Inven" unique_id=672227134]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 791.0
+offset_right = 672.0
+offset_bottom = 814.0
+theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_fonts/font = SubResource("FontVariation_olryk")
+theme_override_font_sizes/font_size = 18
+text = "동기화율"
+
+[node name="Dark_Mode" type="Button" parent="MarginContainer/Panel/Syncro_Inven" unique_id=82278494]
+layout_mode = 0
+offset_left = 1083.0
+offset_top = 752.0
+offset_right = 1113.0
+offset_bottom = 788.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_sivb0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7iymw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0hrae")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_2dd1r")
+
+[node name="White_Mode" type="Button" parent="MarginContainer/Panel/Syncro_Inven" unique_id=438770360]
+layout_mode = 0
+offset_left = 1083.0
+offset_top = 794.0
+offset_right = 1113.0
+offset_bottom = 830.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7lew8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_thapr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_m2ud4")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_2dd1r")
+
+[node name="Syncro_Animation" type="AnimatedSprite2D" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1612045130]
+position = Vector2(821, 401)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_2dd1r")
+animation = &"human"
+autoplay = "human"
+
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1672875505]
+visible = false
+modulate = Color(1, 1, 1, 0.47843137)
+position = Vector2(541, 428.00003)
+scale = Vector2(0.4997804, 0.5008777)
+texture = ExtResource("12_0o5w4")
 
 [node name="Line2" type="Sprite2D" parent="MarginContainer/Panel" unique_id=1480812509]
 position = Vector2(1104, 431)
@@ -1991,9 +2346,9 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="MarginContainer/Panel/Eng_Potion/EngPotion" to="." method="_on_eng_potion_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Eng_Potion/EngPotion" to="." method="_on_eng_potion_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Eng_Potion/EngPotion" to="." method="_on_eng_potion_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_talisman_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_talisman_mouse_exited"]
-[connection signal="pressed" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_talisman_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_syncro_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_syncro_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Syncro/Syncro" to="." method="_on_syncro_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/MoveButton" to="." method="_on_move_button_pressed"]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" to="." method="_on_weapon_apply_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon_Inven/Weapon_Apply" to="." method="_on_weapon_apply_mouse_exited"]
@@ -2013,12 +2368,16 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_mouse_exited"]
-[connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_mouse_exited"]
-[connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_syncro_apply_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_syncro_apply_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_syncro_apply_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_syncro_cancel_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_syncro_cancel_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_syncro_cancel_pressed"]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_pressed"]
+[connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_0" to="." method="_on_syncro_0_toggled"]
+[connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_50" to="." method="_on_syncro_50_toggled"]
+[connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_100" to="." method="_on_syncro_100_toggled"]
+[connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/Dark_Mode" to="." method="_on_dark_mode_toggled"]

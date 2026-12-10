@@ -120,15 +120,20 @@ extends CanvasLayer
 @onready var eng_num = $MarginContainer/Panel/Eng_Potion/EngPotion/Label
 @onready var eng_panel = $MarginContainer/Panel/Eng_Potion
 @onready var syncro_panel = $MarginContainer/Panel/Syncro
-@onready var syncro_normal = $MarginContainer/Panel/Syncro/Syncro/Syncro_Normal
-@onready var syncro_over = $MarginContainer/Panel/Syncro/Syncro/Syncro_Over
+@onready var syncro_texture = $MarginContainer/Panel/Syncro/Syncro/Syncro_Texture
 
 @onready var weapon_inven = $MarginContainer/Panel/Weapon_Inven
 @onready var weapon_inven_grid = $MarginContainer/Panel/Weapon_Inven/VBoxContainer/ScrollContainer/Equip_Weapon_Inventory
 @onready var accessory_inven = $MarginContainer/Panel/Accessory_Inven
 @onready var accessory_inven_grid = $MarginContainer/Panel/Accessory_Inven/VBoxContainer/ScrollContainer/Equip_Accessory_Inventory
 @onready var syncro_inven = $MarginContainer/Panel/Syncro_Inven
-@onready var syncro_inven_grid = $MarginContainer/Panel/Syncro_Inven/Equip_Syncro_Inventory
+@onready var syncro_inven_grid = $MarginContainer/Panel/Syncro_Inven/VBoxContainer/ScrollContainer/Equip_Syncro_Inventory
+@onready var syncro_show_back = $MarginContainer/Panel/Syncro_Inven/Syncro_Show_Back
+@onready var syncro_0_button = $MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_0
+@onready var syncro_50_button = $MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_50
+@onready var syncro_100_button = $MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_100
+
+@onready var  syncro_ani = $MarginContainer/Panel/Syncro_Inven/Syncro_Animation
 
 @onready var weapon_apply_normal = $MarginContainer/Panel/Weapon_Inven/Weapon_Apply/Weapon_Apply_Normal
 @onready var weapon_apply_over = $MarginContainer/Panel/Weapon_Inven/Weapon_Apply/Weapon_Apply_Over
@@ -230,6 +235,11 @@ func _ready() -> void:
 	#_set_potion()
 	blocker.visible = false
 	_set_left_item_name(false, "")
+	if Game.player.equipment.theme == 0:
+		_on_dark_mode_toggled(true)
+	else:
+		_on_dark_mode_toggled(false)
+		
 	
 	weapon_panel.append_array([weapon1_panel, weapon2_panel, weapon3_panel, weapon4_panel, weapon5_panel])
 	accessory_panel.append_array([accessory1_panel, accessory2_panel, accessory3_panel, accessory4_panel])
@@ -379,6 +389,12 @@ func _set_equip():
 			accessory_textures[i].texture = null
 			accessory_normals[i].visible = true
 			equiped_accessories[i] = ""
+	
+	var syncro_name = Game.player.equipment.syncro
+	
+	syncro_texture.texture = SyncData.data[syncro_name]["texture"]
+	equiped_syncro = syncro_name
+		
 
 func _set_potion():
 	hp_num.text = str(Game.player.potion.potion_stat["hp"])
@@ -629,16 +645,10 @@ func _on_eng_potion_pressed() -> void:
 
 
 func _on_syncro_mouse_entered() -> void:
-	syncro_normal.visible = false
-	syncro_over.visible = true
-	
 	syncro_panel.get_theme_stylebox("panel").border_color = Color("#8C734B")
 
 
 func _on_syncro_mouse_exited() -> void:
-	syncro_normal.visible = true
-	syncro_over.visible = false
-		
 	syncro_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 
@@ -656,6 +666,7 @@ func _reset_equip_panel():
 		weapon_panel[i].get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 	for i in accessory_panel.size():
 		accessory_panel[i].get_theme_stylebox("panel").border_color = Color("#2b2b2f")
+	syncro_panel.get_theme_stylebox("panel").border_color = Color("#2b2b2f")
 
 func _move_inven(type, num):
 	#if FrontGlobal.play:
@@ -678,7 +689,7 @@ func _move_inven(type, num):
 		elif accessory_inven.position.x > -29:
 			tween.tween_property(accessory_inven, "position:x", -728, 0.2)
 		elif syncro_inven.position.x > -29:
-			tween.tween_property(syncro_inven, "position:x", -728, 0.2)
+			tween.tween_property(syncro_inven, "position:x", -1170, 0.2)
 		weapon_inven_grid._close()
 		_reset_equip_panel()
 	elif type == "weapon":
@@ -697,6 +708,8 @@ func _move_inven(type, num):
 		move_button.visible = true
 		blocker.visible = true
 		tween.tween_property(syncro_inven, "position:x", -28, 0.2)
+		syncro_inven_grid._reset_inven()
+		syncro_inven_grid._set_equiped_item(equiped_syncro)
 	await tween.finished
 	blocker.visible = false
 
@@ -938,6 +951,10 @@ func _set_middle_detail(item_name, item_type):
 			_set_middle_language()
 			_set_middle_accessory_detail(item_name)
 			_set_left_item_name(true, "accessory")
+		elif item_type == "syncro":
+			data = SyncData.data[item_name]
+			_set_middle_syncro_detail()
+			_set_left_item_name(true, "syncro")
 			
 		equip_texture.texture = data["texture"]
 
@@ -955,6 +972,19 @@ func _set_middle_accessory_detail(item_name):
 	
 	accessory_desc_text.text = str(data["desc"])
 	accessory_wgt_value.text = str(data["wgt"])
+
+func _set_middle_syncro_detail():
+	print(Game.player.equipment.syncro_rate)
+	match Game.player.equipment.syncro_rate:
+		0: 
+			syncro_0_button.button_pressed = true
+			_on_syncro_0_toggled(true)
+		50: 
+			syncro_50_button.button_pressed = true
+			_on_syncro_50_toggled(true)
+		100: 
+			syncro_100_button.button_pressed = true
+			_on_syncro_100_toggled(true)
 
 func _set_left_item_name(selected, type):
 	var lang_stat
@@ -978,7 +1008,7 @@ func _set_left_item_name(selected, type):
 				lang_stat = LangData.weapon_name.get(LangData.language)
 				
 				if lang_stat.get(selected_item_name) == null:
-					selected_syncro_text.text = "테스트 용 아이템"
+					selected_syncro_text.text = SyncData.data[selected_item_name]["name"]
 				else:
 					selected_syncro_text.text = lang_stat.get(selected_item_name)
 	else:
@@ -1005,3 +1035,41 @@ func _on_accessory_gui_input(event: InputEvent, extra_arg_0: int) -> void:
 			if equiped_accessories[extra_arg_0-1] != "":
 				selected_inven = extra_arg_0
 				_on_accessory_unequip_pressed()
+
+
+func _on_dark_mode_toggled(toggled_on: bool) -> void:
+	var style = syncro_show_back.get_theme_stylebox("panel")
+	if toggled_on:
+		Game.player._set_equipmetn_theme(0)
+		style.region_rect = Rect2(0, 0, 1232, 1673)
+	else:
+		Game.player._set_equipmetn_theme(1)
+		style.region_rect = Rect2(1232, 0, 1232, 1673)
+		
+
+
+func _on_syncro_0_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Game.player._set_syncro_rate(0)
+		if selected_item_name == "human":
+			syncro_ani.animation = selected_item_name
+		else:
+			syncro_ani.animation = selected_item_name + "_syncro_0"
+
+
+func _on_syncro_50_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Game.player._set_syncro_rate(50)
+		if selected_item_name == "human":
+			syncro_ani.animation = selected_item_name
+		else:
+			syncro_ani.animation = selected_item_name + "_syncro_50"
+
+
+func _on_syncro_100_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Game.player._set_syncro_rate(100)
+		if selected_item_name == "human":
+			syncro_ani.animation = selected_item_name
+		else:
+			syncro_ani.animation = selected_item_name + "_syncro_100"

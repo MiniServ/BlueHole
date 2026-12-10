@@ -5,7 +5,7 @@
 [node name="Equip_Syncro_Inventory" type="GridContainer" unique_id=433938281]
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/h_separation = 45
-theme_override_constants/v_separation = 45
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 26
 columns = 3
 script = ExtResource("1_wyoh4")
