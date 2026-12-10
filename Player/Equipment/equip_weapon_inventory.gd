@@ -19,7 +19,6 @@ func _reset_inven():
 		remove_child(child)
 		child.queue_free()
 		
-	#_load_inventory()
 	_get_inventory_weapon()
 
 func _set_equiped_item(item_name1, item_name2, item_name3, item_name4, item_name5, num):
@@ -34,7 +33,7 @@ func _set_equiped_item(item_name1, item_name2, item_name3, item_name4, item_name
 				_set_panel_style(selected_panel, true)
 				_set_label(selected_panel, i)
 				parent.selected_item_name = selected_panel.get_meta("item_name")
-				parent._set_middle_detail(selected_panel.get_meta("item_name"), "weapons")
+				parent._set_middle_detail(selected_panel.get_meta("item_name"), "weapon")
 			else:
 				parent._set_middle_detail("", "no")
 		else:
@@ -156,7 +155,7 @@ func _set_label(panel: Panel, num: int):
 func _button_mouse_entered(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent().get_parent()
 	parent.selected_item_name = panel.get_meta("item_name")
-	parent._set_left_item_name(true)
+	parent._set_left_item_name(true, "weapon")
 	_set_panel_style(panel, true)
 
 
@@ -166,9 +165,9 @@ func _button_mouse_exited(panel: Panel) -> void:
 		return
 	elif selected_panel != null:
 		parent.selected_item_name = selected_panel.get_meta("item_name")
-		parent._set_left_item_name(true)
+		parent._set_left_item_name(true, "weapon")
 	else:
-		parent._set_left_item_name(false)
+		parent._set_left_item_name(false, "")
 	
 	
 	_set_panel_style(panel, false)
@@ -190,6 +189,6 @@ func _button_pressed(panel: Panel) -> void:
 	
 	
 	parent.selected_item_name = panel.get_meta("item_name")
-	parent._set_middle_detail(panel.get_meta("item_name"), "weapons")
+	parent._set_middle_detail(panel.get_meta("item_name"), "weapon")
 	selected_panel = panel
 	_set_panel_style(panel, true)

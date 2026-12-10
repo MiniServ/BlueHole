@@ -523,6 +523,23 @@ texture = ExtResource("11_gwdjw")
 region_enabled = true
 region_rect = Rect2(297, 287, 123, 146)
 
+[node name="Accessory1_Texture" type="TextureRect" parent="MarginContainer/Panel/Accessory1/Accessory1" unique_id=1063349759]
+custom_maximum_size = Vector2(126, 126)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Accessory2" type="Panel" parent="MarginContainer/Panel" unique_id=1864849155]
 layout_mode = 0
 offset_left = 189.0
@@ -560,6 +577,23 @@ scale = Vector2(0.71544725, 0.71917814)
 texture = ExtResource("11_gwdjw")
 region_enabled = true
 region_rect = Rect2(297, 287, 123, 146)
+
+[node name="Accessory2_Texture" type="TextureRect" parent="MarginContainer/Panel/Accessory2/Accessory2" unique_id=313301886]
+custom_maximum_size = Vector2(126, 126)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Accessory3" type="Panel" parent="MarginContainer/Panel" unique_id=1295353684]
 layout_mode = 0
@@ -599,6 +633,23 @@ texture = ExtResource("11_gwdjw")
 region_enabled = true
 region_rect = Rect2(297, 287, 123, 146)
 
+[node name="Accessory3_Texture" type="TextureRect" parent="MarginContainer/Panel/Accessory3/Accessory3" unique_id=292211648]
+custom_maximum_size = Vector2(126, 126)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Accessory4" type="Panel" parent="MarginContainer/Panel" unique_id=542737645]
 layout_mode = 0
 offset_left = 511.0
@@ -636,6 +687,23 @@ scale = Vector2(0.71544725, 0.71917814)
 texture = ExtResource("11_gwdjw")
 region_enabled = true
 region_rect = Rect2(297, 287, 123, 146)
+
+[node name="Accessory4_Texture" type="TextureRect" parent="MarginContainer/Panel/Accessory4/Accessory4" unique_id=1345507560]
+custom_maximum_size = Vector2(126, 126)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="HP_Potion" type="Panel" parent="MarginContainer/Panel" unique_id=694945622]
 layout_mode = 0
@@ -767,6 +835,7 @@ layout_mode = 2
 theme_override_constants/margin_top = 25
 
 [node name="Weapon" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=654629713]
+visible = false
 layout_mode = 2
 
 [node name="Weapon_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Weapon" unique_id=441892008]
@@ -964,10 +1033,9 @@ theme_override_font_sizes/font_size = 22
 text = "- 없음"
 
 [node name="Accessory" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=180958055]
-visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1331976022]
+[node name="Accessory_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1331976022]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qblh2")
 theme_override_font_sizes/font_size = 30
@@ -981,7 +1049,7 @@ theme_override_fonts/font = ExtResource("6_qblh2")
 layout_mode = 2
 theme_override_constants/margin_left = 20
 
-[node name="Label2" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer2" unique_id=1038200607]
+[node name="Description" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer2" unique_id=1038200607]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qblh2")
 theme_override_font_sizes/font_size = 22
@@ -1003,13 +1071,13 @@ theme_override_constants/margin_left = 20
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer" unique_id=193657337]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=740559870]
+[node name="Weight_Text" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=740559870]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qblh2")
 theme_override_font_sizes/font_size = 22
 text = "중량"
 
-[node name="Label" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=1169320061]
+[node name="Weight_Value" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory/MarginContainer/HBoxContainer2" unique_id=1169320061]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_fonts/font = ExtResource("6_qblh2")
@@ -1613,22 +1681,42 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Accessory_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=1242584106]
-visible = false
 layout_mode = 0
 offset_left = -728.0
 offset_right = -32.0
 offset_bottom = 856.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
 
-[node name="Equip_Accessory_Inventory" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1303806430 instance=ExtResource("7_dx1kn")]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1943834814]
 layout_mode = 0
+offset_left = 27.0
+offset_top = 50.0
+offset_right = 662.0
+offset_bottom = 741.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Item_Name" type="Label" parent="MarginContainer/Panel/Accessory_Inven/VBoxContainer" unique_id=1062924896]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 26
+text = "창"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/Accessory_Inven/VBoxContainer" unique_id=1130629111]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("7_0r6qe")
+
+[node name="Equip_Accessory_Inventory" parent="MarginContainer/Panel/Accessory_Inven/VBoxContainer/ScrollContainer" unique_id=1303806430 instance=ExtResource("7_dx1kn")]
+layout_mode = 2
 
 [node name="Accessory_Apply" type="TextureButton" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1038108853]
 layout_mode = 0
-offset_left = 162.0
-offset_top = 775.0
-offset_right = 282.0
-offset_bottom = 821.0
+offset_left = 82.0
+offset_top = 776.0
+offset_right = 202.0
+offset_bottom = 822.0
 
 [node name="Accessory_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Apply" unique_id=187236618]
 position = Vector2(60, 23)
@@ -1656,9 +1744,9 @@ vertical_alignment = 1
 
 [node name="Accessory_Cancel" type="TextureButton" parent="MarginContainer/Panel/Accessory_Inven" unique_id=920204956]
 layout_mode = 0
-offset_left = 362.0
+offset_left = 283.0
 offset_top = 776.0
-offset_right = 482.0
+offset_right = 403.0
 offset_bottom = 822.0
 
 [node name="Accessory_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" unique_id=2023351704]
@@ -1685,23 +1773,74 @@ text = "취소"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Syncro_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=649039980]
+[node name="Accessory_Unequip" type="TextureButton" parent="MarginContainer/Panel/Accessory_Inven" unique_id=1364829970]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 776.0
+offset_right = 604.0
+offset_bottom = 822.0
+
+[node name="Accessory_Unequip_Normal" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" unique_id=292111130]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_gwdjw")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Accessory_Unequip_Over" type="Sprite2D" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" unique_id=2016154335]
 visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_gwdjw")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Accessory_Unequip_Text" type="Label" parent="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" unique_id=813165144]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "해제"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Syncro_Inven" type="Panel" parent="MarginContainer/Panel" unique_id=649039980]
 layout_mode = 0
 offset_left = -728.0
 offset_right = -32.0
 offset_bottom = 856.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_sd7w8")
 
-[node name="Equip_Syncro_Inventory" parent="MarginContainer/Panel/Syncro_Inven" unique_id=551979289 instance=ExtResource("8_qblh2")]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/Syncro_Inven" unique_id=641686800]
 layout_mode = 0
+offset_left = 27.0
+offset_top = 50.0
+offset_right = 662.0
+offset_bottom = 741.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Item_Name" type="Label" parent="MarginContainer/Panel/Syncro_Inven/VBoxContainer" unique_id=726023524]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_qblh2")
+theme_override_font_sizes/font_size = 26
+text = "창"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/Syncro_Inven/VBoxContainer" unique_id=88423689]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("7_0r6qe")
+
+[node name="Equip_Syncro_Inventory" parent="MarginContainer/Panel/Syncro_Inven/VBoxContainer/ScrollContainer" unique_id=551979289 instance=ExtResource("8_qblh2")]
+layout_mode = 2
 
 [node name="Syncro_Apply" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1475468671]
 layout_mode = 0
-offset_left = 162.0
-offset_top = 775.0
-offset_right = 282.0
-offset_bottom = 821.0
+offset_left = 82.0
+offset_top = 776.0
+offset_right = 202.0
+offset_bottom = 822.0
 
 [node name="Syncro_Apply_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" unique_id=202732364]
 position = Vector2(60, 23)
@@ -1729,9 +1868,9 @@ vertical_alignment = 1
 
 [node name="Syncro_Cancel" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=714152307]
 layout_mode = 0
-offset_left = 362.0
+offset_left = 283.0
 offset_top = 776.0
-offset_right = 482.0
+offset_right = 403.0
 offset_bottom = 822.0
 
 [node name="Syncro_Cancel_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" unique_id=1276168572]
@@ -1755,6 +1894,37 @@ offset_right = 120.0
 offset_bottom = 46.0
 theme_override_fonts/font = ExtResource("6_qblh2")
 text = "취소"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Syncro_Unequip" type="TextureButton" parent="MarginContainer/Panel/Syncro_Inven" unique_id=1970952660]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 776.0
+offset_right = 604.0
+offset_bottom = 822.0
+
+[node name="Syncro_Unequip_Normal" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" unique_id=1300095266]
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_gwdjw")
+region_enabled = true
+region_rect = Rect2(324, 1605, 239, 89)
+
+[node name="Syncro_Unequip_Over" type="Sprite2D" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" unique_id=1204871230]
+visible = false
+position = Vector2(60, 23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_gwdjw")
+region_enabled = true
+region_rect = Rect2(724, 1605, 239, 89)
+
+[node name="Syncro_Unequip_Text" type="Label" parent="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" unique_id=1741904951]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_qblh2")
+text = "해제"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1799,15 +1969,19 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_gui_input" binds= [1]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_gui_input" binds= [2]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_gui_input" binds= [3]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_pressed"]
+[connection signal="gui_input" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_gui_input" binds= [4]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_pressed"]
@@ -1836,9 +2010,15 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory_Inven/Accessory_Cancel" to="." method="_on_accessory_cancel_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Accessory_Inven/Accessory_Unequip" to="." method="_on_accessory_unequip_pressed"]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Apply" to="." method="_on_talisman_apply_pressed"]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Cancel" to="." method="_on_talisman_cancel_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/Syncro_Inven/Syncro_Unequip" to="." method="_on_syncro_unequip_pressed"]
