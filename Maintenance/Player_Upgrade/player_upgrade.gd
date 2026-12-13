@@ -31,10 +31,10 @@ var player_id = "simul_player_test01"
 @onready var change_reroll_text = $Change_Text/UP_Reroll_Text
 
 #재화
-@onready var coin_after = $Coin_After
-@onready var coin_need = $Coin_Level_Container/Coin_Container/Coin_Need
+@onready var stone_after = $Stone_After
+@onready var stone_need = $Stone_Level_Container/Stone_Container/Stone_Need
 
-@onready var level = $Coin_Level_Container/Level_Container/Level
+@onready var level = $Stone_Level_Container/Level_Container/Level
 
 #버튼
 @onready var playerapply_normal = $PlayerApplyButton/PlayerApply_Normal
@@ -144,8 +144,8 @@ var start = false
 var pointed = 0
 var current_point = 0
 
-var after_coin = 1000
-var need_coin = 100
+var after_stone = 1000
+var need_stone = 100
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -155,11 +155,11 @@ func _set_initial():
 	_set_pointed(true)
 	_set_stat()
 	_set_after_stat()
-	_get_need_coin()
-	#_set_language()
+	_get_need_stone()
+	_set_language()
 
 func _process(delta: float) -> void:
-	if after_coin < need_coin:
+	if after_stone < need_stone:
 		hp_up_button.disabled = true
 		eng_up_button.disabled = true
 		def_up_button.disabled = true
@@ -219,7 +219,7 @@ func _process(delta: float) -> void:
 
 #언어 세팅
 func _set_language():
-	var lang_stat = LangData.stat.get(LangData.language)
+	var lang_stat = LangData.player.stat.get(LangData.language)
 	
 	up_hp_text.text = lang_stat.get("hp")
 	up_eng_text.text = lang_stat.get("eng")
@@ -324,84 +324,94 @@ func _set_stat():
 	absb_before.text = str(origin_stat["absb"])
 	adp_before.text = str(origin_stat["adp"])
 	luk_before.text = str(origin_stat["luk"])
-	#var weapon_resource
-	#if FrontGlobal.equip_weapon_id[0] == null:
-		#wattack1_before.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[0])["resource"]["attack"]
-		#wattack1_before.text = str(Api.combat.attack_formula_damage(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[1] == null:
-		#wattack2_before.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[1])["resource"]["attack"]
-		#wattack2_before.text = str(Api.combat.attack_formula_damage(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[2] == null:
-		#wattack3_before.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[2])["resource"]["attack"]
-		#wattack3_before.text = str(Api.combat.attack_formula_damage(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[3] == null:
-		#wattack4_before.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[3])["resource"]["attack"]
-		#wattack4_before.text = str(Api.combat.attack_formula_damage(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[4] == null:
-		#wattack5_before.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[4])["resource"]["attack"]
-		#wattack5_before.text = str(Api.combat.attack_formula_damage(float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
+	var weapon_type
+	var weapon_data
+	if Game.player.equipment.weapon[0] == null:
+		wattack1_before.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[0]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[0]]
+		wattack1_before.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], origin_stat["atk"]))
+		
+	if Game.player.equipment.weapon[1] == null:
+		wattack2_before.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[1]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[1]]
+		wattack2_before.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], origin_stat["atk"]))
+		
+	if Game.player.equipment.weapon[2] == null:
+		wattack3_before.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[2]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[2]]
+		wattack3_before.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], origin_stat["atk"]))
+		
+	if Game.player.equipment.weapon[3] == null:
+		wattack4_before.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[3]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[3]]
+		wattack4_before.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], origin_stat["atk"]))
+		
+	if Game.player.equipment.weapon[4] == null:
+		wattack5_before.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[4]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[4]]
+		wattack5_before.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], origin_stat["atk"]))
 		
 	reroll_before.text = str(origin_stat["reroll"])
 	
 
 func _set_after_stat() -> void:
-	var eng_calc = 0
+	var final_atk = Game.player.stat._set_final_one_stat("atk", up_atk - up_atk_min)
 	hp_after.text = str(Game.player.stat._set_final_one_stat("hp", up_hp - up_hp_min))
 	eng_after.text = str(Game.player.stat._set_final_one_stat("eng", up_eng - up_eng_min))
 	def_after.text = str(Game.player.stat._set_final_one_stat("def", up_def - up_def_min))
 	sp_after.text = str(Game.player.stat._set_final_one_stat("sp", up_sp - up_sp_min))
 	speed_after.text = str(Game.player.stat._set_final_one_stat("ms", up_sp - up_sp_min))
 	wgt_after.text = str(Game.player.stat._set_final_one_stat("wgt", up_wgt - up_wgt_min))
-	atk_after.text = str(Game.player.stat._set_final_one_stat("atk", up_atk - up_atk_min))
+	atk_after.text = str(final_atk)
 	absb_after.text = str(Game.player.stat._set_final_one_stat("absb", up_absb - up_absb_min))
 	adp_after.text = str(Game.player.stat._set_final_one_stat("adp", up_adp - up_adp_min))
 	luk_after.text = str(Game.player.stat._set_final_one_stat("luk", up_luk - up_luk_min))
-	#var weapon_resource
-	#var atk_value = float(FrontGlobal.player_stats.get(&"physical_attack", 0.0)) + ((up_atk - up_atk_min) * float(FrontGlobal.growth_stats.get(&"physical_attack", 0.0)))
-	#if FrontGlobal.equip_weapon_id[0] == null:
-		#wattack1_after.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[0])["resource"]["attack"]
-		#wattack1_after.text = str(Api.combat.attack_formula_damage(float(atk_value), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[1] == null:
-		#wattack2_after.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[1])["resource"]["attack"]
-		#wattack2_after.text = str(Api.combat.attack_formula_damage(float(atk_value), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[2] == null:
-		#wattack3_after.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[2])["resource"]["attack"]
-		#wattack3_after.text = str(Api.combat.attack_formula_damage(float(atk_value), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[3] == null:
-		#wattack4_after.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[3])["resource"]["attack"]
-		#wattack4_after.text = str(Api.combat.attack_formula_damage(float(atk_value), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-		#
-	#if FrontGlobal.equip_weapon_id[4] == null:
-		#wattack5_after.text = str(0)
-	#else:
-		#weapon_resource = Api.weapon.get_weapon_resource(FrontGlobal.equip_weapon_id[4])["resource"]["attack"]
-		#wattack5_after.text = str(Api.combat.attack_formula_damage(float(atk_value), weapon_resource["weapon_attack"], weapon_resource["grade_percent"], 1.0, 0.0))
-	#var plus_reroll = int((up_luk - up_luk_min) / 5)
+	var weapon_type
+	var weapon_data
+	if Game.player.equipment.weapon[0] == null:
+		wattack1_after.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[0]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[0]]
+		wattack1_after.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], final_atk))
+		
+	if Game.player.equipment.weapon[1] == null:
+		wattack2_after.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[1]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[1]]
+		wattack2_after.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], final_atk))
+		
+	if Game.player.equipment.weapon[2] == null:
+		wattack3_after.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[2]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[2]]
+		wattack3_after.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], final_atk))
+		
+	if Game.player.equipment.weapon[3] == null:
+		wattack4_after.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[3]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[3]]
+		wattack4_after.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], final_atk))
+		
+	if Game.player.equipment.weapon[4] == null:
+		wattack5_after.text = str(0)
+	else:
+		weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[4]]["type"]
+		weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[4]]
+		wattack5_after.text = str(Game.player.combat._get_final_watk(weapon_data["atk"], weapon_data["scale"], final_atk))
 	reroll_after.text = str(Game.player.stat._set_final_one_stat("reroll", up_luk - up_luk_min))
 	
 	if hp_after.text != hp_before.text:
@@ -513,7 +523,7 @@ func _on_player_reset_button_pressed() -> void:
 	_set_pointed(true)
 	_set_stat()
 	_set_after_stat()
-	_get_need_coin()
+	_get_need_stone()
 	
 func _apply_stat():
 	var data = {
@@ -534,30 +544,30 @@ func _apply_stat():
 	_set_pointed(true)
 	_set_stat()
 	_set_after_stat()
-	#get_parent().get_parent().get_parent()._get_coin()
-	_get_need_coin()
+	get_parent().get_parent().get_parent()._get_stone()
+	_get_need_stone()
 
-func _get_need_coin():
+func _get_need_stone():
 	var cost = 0
 	if current_point > 0:
 		for i in current_point:
 			cost += Game.player.currency._player_upgrade_cost(false, Game.player.level + i)
 	
-	after_coin = Game.player.soulstone - cost
-	need_coin = Game.player.currency._player_upgrade_cost(false, Game.player.level + current_point)
+	after_stone = Game.player.soulstone - cost
+	need_stone = Game.player.currency._player_upgrade_cost(false, Game.player.level + current_point)
 	
-	coin_after.text = str(after_coin)
-	coin_need.text = str(need_coin)
+	stone_after.text = str(after_stone)
+	stone_need.text = str(need_stone)
 
 
 func _on_hp_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_hp += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		
 		point_hp_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
@@ -571,19 +581,19 @@ func _on_hp_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_energy_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_eng += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_eng_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -595,19 +605,19 @@ func _on_energy_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_defense_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_def += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_def_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -620,19 +630,19 @@ func _on_defense_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_stamina_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_sp += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_sp_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -645,19 +655,19 @@ func _on_stamina_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_weight_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_wgt += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_wgt_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -670,19 +680,19 @@ func _on_weight_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_attack_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_atk += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_atk_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -695,19 +705,19 @@ func _on_attack_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_absorb_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_absb += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_absb_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -720,19 +730,19 @@ func _on_absorb_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_adapt_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_adp += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_adp_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -745,19 +755,19 @@ func _on_adapt_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 	else:
 		pass
 
 
 func _on_luck_up_button_pressed() -> void:
-	if after_coin > need_coin:
+	if after_stone > need_stone:
 		up_luk += 1
 		current_point += 1
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 		point_luk_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
 	else:
 		pass
@@ -770,7 +780,7 @@ func _on_luck_down_button_pressed() -> void:
 	
 		_set_pointed(false)
 		_set_after_stat()
-		_get_need_coin()
+		_get_need_stone()
 
 
 func _on_button_pressed() -> void:
@@ -784,8 +794,8 @@ func _on_reset_yes_pressed() -> void:
 	_set_pointed(true)
 	_set_stat()
 	_set_after_stat()
-	#get_parent().get_parent().get_parent()._get_coin()
-	_get_need_coin()
+	get_parent().get_parent().get_parent()._get_stone()
+	_get_need_stone()
 	reset_text.visible = false
 
 

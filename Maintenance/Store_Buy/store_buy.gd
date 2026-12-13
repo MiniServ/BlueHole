@@ -104,7 +104,7 @@ func _on_store_buy_apply_button_pressed() -> void:
 	selected_panel.queue_free()
 	_create_store_item(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), "selled")
 	storebuyapply.disabled = true
-	get_parent().get_parent().get_parent()._get_coin()
+	get_parent().get_parent().get_parent()._get_stone()
 	_get_need_coin(false)
 
 
@@ -232,9 +232,9 @@ func _set_panel_style_locked(panel: Panel) -> void:
 func _set_left_item_name(selected, selected_item_name, type):
 	var lang_stat
 	match type:
-		"weapon": lang_stat = LangData.weapon_name.get(LangData.language)
-		"accessory": lang_stat = LangData.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro_name.get(LangData.language)
+		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
+		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
+		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

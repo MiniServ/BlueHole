@@ -30,3 +30,17 @@ func _equip_item(item_name:String, type: String, num: int):
 			else:
 				syncro = item_name
 	
+func _set_weapon_scale(scale):
+	if scale >= 1.4:
+		return "S"
+	elif scale >= 1.0:
+		return "A"
+	elif scale >= 0.75:
+		return "B"
+	elif scale >= 0.45:
+		return "C"
+	elif scale >= 0.25:
+		return "D"
+	else:
+		return "E"
+	

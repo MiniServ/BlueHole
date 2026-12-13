@@ -357,9 +357,9 @@ func _lock_item():
 func _set_left_item_name(selected, type):
 	var lang_stat
 	match type:
-		"weapon": lang_stat = LangData.weapon_name.get(LangData.language)
-		"accessory": lang_stat = LangData.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro_name.get(LangData.language)
+		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
+		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
+		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

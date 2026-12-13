@@ -1233,6 +1233,7 @@ theme_override_font_sizes/font_size = 22
 text = "- 없음"
 
 [node name="Accessory" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=180958055]
+visible = false
 layout_mode = 2
 
 [node name="Accessory_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Accessory" unique_id=1331976022]
@@ -1290,7 +1291,6 @@ layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_2dd1r")
 
 [node name="Potion" type="VBoxContainer" parent="MarginContainer/Panel/Equip_Desc/MarginContainer" unique_id=481980217]
-visible = false
 layout_mode = 2
 
 [node name="Potion_Name" type="Label" parent="MarginContainer/Panel/Equip_Desc/MarginContainer/Potion" unique_id=1714424639]
@@ -1392,7 +1392,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qblh2")
 theme_override_font_sizes/font_size = 22
-text = "소지 소울"
+text = "소지 성혼석"
 
 [node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Soul" unique_id=1822166383]
 layout_mode = 2
@@ -1611,7 +1611,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qblh2")
 theme_override_font_sizes/font_size = 22
-text = "데미지 경감률"
+text = "데미지 경감"
 
 [node name="Label2" type="Label" parent="MarginContainer/Panel/Player_Desc/Reduce_Rate" unique_id=2147061598]
 layout_mode = 2
@@ -2304,39 +2304,30 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[connection signal="gui_input" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_gui_input" binds= [1]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_gui_input" binds= [2]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon2/Weapon2" to="." method="_on_weapon_2_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_gui_input" binds= [3]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon3/Weapon3" to="." method="_on_weapon_3_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_gui_input" binds= [4]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon4/Weapon4" to="." method="_on_weapon_4_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_gui_input" binds= [5]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon5/Weapon5" to="." method="_on_weapon_5_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_gui_input" binds= [1]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory1/Accessory1" to="." method="_on_accessory_1_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_gui_input" binds= [2]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory2/Accessory2" to="." method="_on_accessory_2_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_gui_input" binds= [3]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory3/Accessory3" to="." method="_on_accessory_3_pressed"]
-[connection signal="gui_input" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_gui_input" binds= [4]]
 [connection signal="mouse_entered" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Accessory4/Accessory4" to="." method="_on_accessory_4_pressed"]

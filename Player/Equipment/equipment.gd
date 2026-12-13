@@ -232,7 +232,7 @@ func _ready() -> void:
 	_set_middle("no")
 	_set_right()
 	_set_equip()
-	#_set_potion()
+	_set_potion()
 	blocker.visible = false
 	_set_left_item_name(false, "")
 	if Game.player.equipment.theme == 0:
@@ -245,7 +245,7 @@ func _ready() -> void:
 	accessory_panel.append_array([accessory1_panel, accessory2_panel, accessory3_panel, accessory4_panel])
 
 func _set_right_language():
-	var lang_stat = LangData.stat.get(LangData.language)
+	var lang_stat = LangData.player.stat.get(LangData.language)
 	
 	char_data_text.text = lang_stat.get("data")
 	level_text.text = lang_stat.get("level")
@@ -254,10 +254,10 @@ func _set_right_language():
 	eng_text.text = lang_stat.get("eng")
 	defense_text.text = lang_stat.get("def")
 	atk_text.text = lang_stat.get("atk")
-	absorb_text.text = lang_stat.get("absorb")
-	adapt_text.text = lang_stat.get("adapt")
-	luck_text.text = lang_stat.get("luck")
-	weight_text.text = lang_stat.get("weight")
+	absorb_text.text = lang_stat.get("absb")
+	adapt_text.text = lang_stat.get("adp")
+	luck_text.text = lang_stat.get("luk")
+	weight_text.text = lang_stat.get("wgt")
 	reroll_text.text = lang_stat.get("reroll")
 	reduce_rate_text.text = lang_stat.get("reduce rate")
 	slow_text.text = lang_stat.get("slow")
@@ -274,21 +274,19 @@ func _set_middle_language():
 		var weapon_lv = Game.player.inventory.weapon[selected_item_name]["lv"]
 		var weapon_type = Game.player.inventory.weapon[selected_item_name]["type"]
 		var weapon_data = WeaponData.weapons[weapon_type].data[selected_item_name]
-		lang_stat = LangData.weapon_detail.get(LangData.language)
-		var lang_stat2 = LangData.weapon_name.get(LangData.language)
-		var lang_stat3 = LangData.weapon_skill.get(LangData.language)
-		var lang_stat4 = LangData.weapon_type.get(LangData.language)
-		var lang_stat5 = LangData.weapon_atk_type.get(LangData.language)
-		#var item_stat = ItemData.weapons.get(selected_item_name)
+		lang_stat = LangData.weapon.weapon_detail.get(LangData.language)
+		var lang_stat2 = LangData.weapon.weapon_name.get(LangData.language)
+		var lang_stat3 = LangData.weapon.weapon_skill.get(LangData.language)
+		var lang_stat4 = LangData.weapon.weapon_atk_type.get(LangData.language)
 	
 		if weapon_lv != 0:
 			weapon_name_text.text = lang_stat2.get(selected_item_name) + " +" + weapon_lv
 		else:
 			weapon_name_text.text = lang_stat2.get(selected_item_name)
-		weapon_skill_text.text = str(weapon_data["skill"])
-		weapon_type_text.text = str(weapon_type)
+		weapon_skill_text.text = lang_stat3.get(weapon_data["skill"])
+		weapon_type_text.text = lang_stat4.get(weapon_data["type"])
 		weapon_engcost_text.text = lang_stat.get("eng cost")
-		#weapon_atk_type_text.text = lang_stat5.get(item_stat.get("atk type"))
+		#weapon_atk_type_text.text = lang_stat4.get(weapon_data["type"])
 		weapon_weight_text.text = lang_stat.get("weight")
 		weapon_atk_text.text = lang_stat.get("atk")
 		weapon_scale_text.text = lang_stat.get("scale")
@@ -299,11 +297,17 @@ func _set_middle_language():
 		accessory_name_text.text = data["name"]
 		accessory_wgt_text.text = "중량"
 	else:
-		lang_stat = LangData.potion_equip.get(LangData.language)
+		lang_stat = LangData.potion.potion_equip.get(LangData.language)
 		if middle_potion_type == "HP":
-			potion_name_text.text = lang_stat.get("HP") + " + " + str(Game.player.potion.potion_stat["lv"])
+			if Game.player.potion.potion_stat["lv"] > 0:
+				potion_name_text.text = lang_stat.get("hp") + " + " + str(Game.player.potion.potion_stat["lv"])
+			else:
+				potion_name_text.text = lang_stat.get("hp")
 		else:
-			potion_name_text.text = lang_stat.get("ENG") + " + " + str(Game.player.potion.potion_stat["lv"])
+			if Game.player.potion.potion_stat["lv"] > 0:
+				potion_name_text.text = lang_stat.get("eng") + " + " + str(Game.player.potion.potion_stat["lv"])
+			else:
+				potion_name_text.text = lang_stat.get("eng")
 		potion_amount_text.text = lang_stat.get("amount")
 		potion_value_text.text = lang_stat.get("heal")
 		
@@ -932,10 +936,14 @@ func _set_middle_detail(item_name, item_type):
 				equip_texture.visible = false
 				equip_potion.visible = true
 				equip_potion.animation = "HP"
+				potion_amount_label.text = str(Game.player.potion.potion_stat["hp"])
+				potion_value_label.text = str(Game.player.potion.potion_stat["hp_heal"])
 			"ENG":
 				equip_texture.visible = false
 				equip_potion.visible = true
 				equip_potion.animation = "ENG"
+				potion_amount_label.text = str(Game.player.potion.potion_stat["eng"])
+				potion_value_label.text = str(Game.player.potion.potion_stat["eng_heal"])
 	else:
 		equip_texture.visible = true
 		equip_potion.visible = false
@@ -964,7 +972,7 @@ func _set_middle_weapon_detail(item_name):
 	weapon_eng_cost_value.text = str(data["skill_eng"])
 	weapon_weight_value.text = str(data["wgt"])
 	weapon_atk_value.text = str(data["atk"])
-	weapon_scale_value.text = str(data["scale"])
+	weapon_scale_value.text = str(Game.player.equipment._set_weapon_scale(data["scale"]))
 	weapon_critical_value.text = str(int(data["cri"] * 100))
 
 func _set_middle_accessory_detail(item_name):
@@ -991,24 +999,24 @@ func _set_left_item_name(selected, type):
 	if selected:
 		match type:
 			"weapon": 
-				lang_stat = LangData.weapon_name.get(LangData.language)
+				lang_stat = LangData.weapon.weapon_name.get(LangData.language)
 				
 				if lang_stat.get(selected_item_name) == null:
 					selected_weapon_text.text = "테스트 용 아이템"
 				else:
 					selected_weapon_text.text = lang_stat.get(selected_item_name)
 			"accessory": 
-				lang_stat = LangData.weapon_name.get(LangData.language)
+				lang_stat = LangData.accessory.accessory_name.get(LangData.language)
 				
 				if lang_stat.get(selected_item_name) == null:
-					selected_accessory_text.text = AccData.data[selected_item_name]["name"]
+					selected_accessory_text.text = "테스트 용 아이템"
 				else:
 					selected_accessory_text.text = lang_stat.get(selected_item_name)
 			"syncro": 
-				lang_stat = LangData.weapon_name.get(LangData.language)
+				lang_stat = LangData.syncro.syncro_name.get(LangData.language)
 				
 				if lang_stat.get(selected_item_name) == null:
-					selected_syncro_text.text = SyncData.data[selected_item_name]["name"]
+					selected_syncro_text.text = "테스트 용 아이템"
 				else:
 					selected_syncro_text.text = lang_stat.get(selected_item_name)
 	else:

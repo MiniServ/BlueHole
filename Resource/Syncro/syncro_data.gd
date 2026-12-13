@@ -7,9 +7,12 @@ static var data: Dictionary ={
 	"human": {
 		"name": "human",
 		"texture": preload("res://Art/item/synchro/동기화_휴먼.png"),
-		"desc": "공격력 6 증가",
-		"effect_stat": "atk",
-		"effect_value": 5,
+		"desc": "인간형은 옛날 유명한 수영선수가 모델이라고 한다. 박사가 그 선수의 팬이였다.",
+		"effect_stat": {
+			"hp": 5,
+			"eng": 5,
+			"ms": 5
+		},
 		"weight": 1,
 		"cost": 1000,
 	},
@@ -17,9 +20,10 @@ static var data: Dictionary ={
 	"shark": {
 		"name": "shark",
 		"texture": preload("res://Art/item/synchro/동기화_상어.png"),
-		"desc": "공격력 6 증가",
-		"effect_stat": "atk",
-		"effect_value": 5,
+		"desc": "상어 어쩌고 저쩌고",
+		"effect_stat": {
+			"atk": 5,
+		},
 		"weight": 1,
 		"cost": 1000,
 	},

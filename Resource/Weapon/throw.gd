@@ -11,7 +11,7 @@ var data: Dictionary ={
 		"atk": 8,
 		"cri": 0.05,
 		"cri_dmg": 1.25,
-		"scale": "A",
+		"scale": 0.01,
 		"skill": "boost",
 		"skill_eng": 10,
 		"wgt": 1,
