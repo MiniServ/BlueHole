@@ -99,7 +99,7 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_pje3p")
 
-[node name="Coin_Need_Text" type="Label" parent="." unique_id=160775211]
+[node name="Stone_Need_Text" type="Label" parent="." unique_id=160775211]
 layout_mode = 0
 offset_left = 46.0
 offset_top = 79.0
@@ -109,7 +109,7 @@ theme_override_fonts/font = ExtResource("2_aak2p")
 theme_override_font_sizes/font_size = 22
 text = "필요소울 : "
 
-[node name="Coin_Need" type="Label" parent="." unique_id=1376232443]
+[node name="Stone_Need" type="Label" parent="." unique_id=1376232443]
 layout_mode = 0
 offset_left = 152.00006
 offset_top = 79.0

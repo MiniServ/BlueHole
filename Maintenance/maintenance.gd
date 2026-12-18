@@ -19,6 +19,8 @@ extends CanvasLayer
 @onready var potion = $MarginContainer/Panel/Potion
 @onready var Store_Sell = $MarginContainer/Panel/Store_Sell
 
+@onready var exit_btn = $Button
+
 @onready var blocker = $Blocker
 
 var snapshot: Dictionary
@@ -37,14 +39,18 @@ func _ready() -> void:
 	#self.visible = false
 	#_on_player_button_pressed()
 	#_on_weapon_sell_button_pressed()
-	_get_coin()
+	_get_stone()
+	_set_language()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+func _set_language():
+	exit_btn.text = LangData.system.system[LangData.language]["exit"]
+
 #상점 기본
-func _get_coin():
+func _get_stone():
 	#snapshot = Api.stat.get_snapshot()
 	#coin.text = str(snapshot.get("growth_currency", 0))
 	soulstone.text = str(Game.player.soulstone)
@@ -268,7 +274,6 @@ func _on_store_right_item_button_pressed(panel: Panel) -> void:
 	selected_panel  = panel
 	_set_panel_style(panel, true)
 
-	#print(selected_panel)
 	
 func _on_store_left_item_button_pressed(panel: Panel) -> void:
 	if click_store_left.has(panel.name):
@@ -276,14 +281,12 @@ func _on_store_left_item_button_pressed(panel: Panel) -> void:
 		_set_panel_style(panel, false)
 		var store_sell_grid = $MarginContainer/Panel/StoreSellLayer/ScrollContainer/MarginContainer/GridContainer
 		var target = store_sell_grid.get_node(panel.name + "_1")
-		#print(target)
 		target.queue_free()
 	else:
 		click_store_left.append(panel.name)
 		_set_panel_style(panel, true)
 		create_store_item(panel.name + "_1", "sell")
 
-	#print(click_store_left)
 	
 func _on_store_left_up_item_button_pressed(panel: Panel) -> void:
 	pass

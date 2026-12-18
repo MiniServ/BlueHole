@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lsfqlpxugofm"]
 
-[ext_resource type="Script" uid="uid://b2nv3mcfco3p2" path="res://Maintenance/store_sell_accessory_inventory.gd" id="1_n6lgq"]
+[ext_resource type="Script" uid="uid://b2nv3mcfco3p2" path="res://Maintenance/Store_Sell/store_sell_accessory_inventory.gd" id="1_n6lgq"]
 
 [node name="Store_Sell_Accessory_Inventory" type="GridContainer" unique_id=433938281]
 size_flags_horizontal = 3

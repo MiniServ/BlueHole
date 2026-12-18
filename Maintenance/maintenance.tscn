@@ -197,6 +197,7 @@ visible = false
 layout_mode = 0
 
 [node name="Store_Sell" parent="MarginContainer/Panel" unique_id=148657625 instance=ExtResource("10_y5cgj")]
+visible = false
 layout_mode = 0
 
 [node name="Blocker" type="Control" parent="." unique_id=1651530512]

@@ -62,8 +62,8 @@ func _set_stone(use):
 	stone_after.text = str(after_stone)
 	
 func _set_language():
-	var lang_stat = LangData.weapon_up.get(LangData.language)
-	var lang_stat2 = LangData.weapon_name.get(LangData.language)
+	var lang_stat = LangData.weapon.weapon_up.get(LangData.language)
+	var lang_stat2 = LangData.weapon.weapon_name.get(LangData.language)
 	
 	before_name_text.text = lang_stat2.get(selected_item_name) + " +"
 	before_atk_text.text = lang_stat.get("watk") + " : "
@@ -74,7 +74,7 @@ func _set_language():
 	
 
 func _set_right_under(selected):
-	var lang_stat = LangData.weapon_up.get(LangData.language)
+	var lang_stat = LangData.weapon.weapon_up.get(LangData.language)
 	if selected:
 		right_under_upgrade_after_panel.visible = false
 		right_under_upgrade_max_text.visible = true
@@ -137,7 +137,7 @@ func _on_weapon_up_button_pressed() -> void:
 		return
 		
 	Game.maintenance._weapon_upgrade(selected_item_name)
-	get_parent().get_parent().get_parent()._get_coin()
+	get_parent().get_parent().get_parent()._get_stone()
 	_upgrade_preview()
 	_set_stone(true)
 
@@ -192,7 +192,7 @@ func _remove_up_item():
 	weaponup_texture.texture = null
 
 func _set_left_item_name(selected):
-	var lang_stat = LangData.weapon_name.get(LangData.language)
+	var lang_stat = LangData.weapon.weapon_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"
@@ -208,5 +208,5 @@ func _on_button_pressed() -> void:
 		return
 		
 	Game.maintenance._reset_weapon_upgrade(selected_item_name)
-	get_parent().get_parent().get_parent()._get_coin()
+	get_parent().get_parent().get_parent()._get_stone()
 	storeup_weapon._on_iventory_right_item_button_pressed(storeup_weapon.selected_panel)

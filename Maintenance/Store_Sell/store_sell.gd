@@ -75,7 +75,6 @@ func _sell_inventory_control(show):
 
 
 func _create_item(item_name: String, item_type: String, type: String) -> void:
-	#print(item_id)
 	var panel := Panel.new()
 	panel.name = item_name
 	panel.custom_minimum_size = Vector2(130, 130)
@@ -126,17 +125,16 @@ func _on_sell_item_button_mouse_exited(panel: Panel) -> void:
 
 func _on_sell_right_item_button_pressed(panel: Panel) -> void:
 	panel.queue_free()
-	var name = str(panel.name)
-	if sell_item[name]["type"] == "weapon":
-		var target = storesell_weapon.get_node(name)
+	var panel_name = str(panel.name)
+	if sell_item[panel_name]["type"] == "weapon":
+		var target = storesell_weapon.get_node(panel_name)
 		storesell_weapon._remove_right_panel(target)
-	elif sell_item[name]["type"] == "accessory":
-		var target = storesell_accessory.get_node(name)
+	elif sell_item[panel_name]["type"] == "accessory":
+		var target = storesell_accessory.get_node(panel_name)
 		storesell_accessory._remove_right_panel(target)
-	elif sell_item[name]["type"] == "syncro":
-		var target = storesell_syncro.get_node(name)
+	elif sell_item[panel_name]["type"] == "syncro":
+		var target = storesell_syncro.get_node(panel_name)
 		storesell_syncro._remove_right_panel(target)
-	#print(entry_id)
 
 
 func _remove_item(target_name: String):
@@ -270,9 +268,9 @@ func _click_left_reset():
 func _set_left_item_name(selected, type):
 	var lang_stat
 	match type:
-		"weapon": lang_stat = LangData.weapon_name.get(LangData.language)
-		"accessory": lang_stat = LangData.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro_name.get(LangData.language)
+		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
+		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
+		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

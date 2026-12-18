@@ -3,7 +3,7 @@ extends Control
 @onready var hp_potion = $Panel2/AnimatedSprite2D
 @onready var eng_potion = $Panel3/AnimatedSprite2D
 
-@onready var coin_need_text = $Coin_Need_Text
+@onready var stone_need_text = $Stone_Need_Text
 @onready var before_up_text = $HBoxContainer/VBoxContainer/Before_Upgrade_Text
 @onready var before_amount_text = $HBoxContainer/VBoxContainer/Before_Amount_Text
 @onready var before_hp_text = $HBoxContainer/VBoxContainer/Before_HP_Text
@@ -20,7 +20,7 @@ extends Control
 
 @onready var potion_up_btn = $PotionUpButton
 
-@onready var coin_need = $Coin_Need
+@onready var stone_need = $Stone_Need
 
 @onready var before_up = $HBoxContainer/VBoxContainer2/Before_Upgrade
 @onready var before_amount = $HBoxContainer/VBoxContainer2/Before_Amount
@@ -82,9 +82,9 @@ func _set_potion():
 
 #텍스트
 func _set_language():
-	var lang_stat = LangData.potion_up.get(LangData.language)
+	var lang_stat = LangData.potion.potion_up.get(LangData.language)
 	
-	coin_need_text.text = lang_stat.get("coin_need") + " : "
+	stone_need_text.text = lang_stat.get("stone_need") + " : "
 	before_up_text.text = lang_stat.get("current_up") + " : "
 	before_amount_text.text = lang_stat.get("amount") + " : "
 	before_hp_text.text = lang_stat.get("hp") + " : "
@@ -98,7 +98,7 @@ func _set_language():
 #preview 불러오기
 func _upgrade_preview():
 	up_preview = Game.player.potion._potion_upgrade(false)
-	coin_need.text = str(Game.player.currency._potion_upgrade_cost(false))
+	stone_need.text = str(Game.player.currency._potion_upgrade_cost(false))
 	_before_upgrade_text()
 	_after_upgrade_text()
 
@@ -126,7 +126,7 @@ func _after_upgrade_text():
 func _on_potion_up_button_pressed() -> void:
 	Game.player._potion_upgrade()
 	_upgrade_preview()
-	#get_parent().get_parent().get_parent()._get_coin()
+	#get_parent().get_parent().get_parent()._get_stone()
 	_set_potion()
 
 
@@ -154,5 +154,5 @@ func _on_energy_down_button_pressed() -> void:
 func _reset_potion_up():
 	Game.player._reset_potion_upgrade()
 	_upgrade_preview()
-	#get_parent().get_parent().get_parent()._get_coin()
+	#get_parent().get_parent().get_parent()._get_stone()
 	_set_potion()

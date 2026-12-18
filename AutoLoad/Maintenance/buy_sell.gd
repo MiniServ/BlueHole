@@ -27,7 +27,7 @@ func _set_item():
 					
 	for i in SyncData.data.values():
 		if not i.values().is_empty():
-			if !selled.has(i["name"]) and !lodcked.has(i["name"]):
+			if !selled.has(i["name"]) and !lodcked.has(i["name"]) and i["name"] != "human":
 				var item_dic: Dictionary
 				item_dic["name"] = i["name"]
 				item_dic["item_type"] = ""

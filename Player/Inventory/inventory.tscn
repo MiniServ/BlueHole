@@ -1,0 +1,420 @@
+[gd_scene format=3 uid="uid://cpuvxwn4ss1sf"]
+
+[ext_resource type="Script" uid="uid://dk2lb220qragh" path="res://Player/Inventory/inventory.gd" id="1_pu8ov"]
+[ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="3_04l28"]
+[ext_resource type="Texture2D" uid="uid://3bkplboh8428" path="res://Art/ui/player_ui_box.png" id="8_r5efx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5mqg0"]
+texture = ExtResource("8_r5efx")
+region_rect = Rect2(6454, 54, 3078, 1709)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nsnfo"]
+texture = ExtResource("8_r5efx")
+texture_margin_top = 2.0
+texture_margin_bottom = 2.0
+expand_margin_left = 1.0
+expand_margin_right = 20.0
+region_rect = Rect2(2044, 180, 52, 110)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ic727"]
+texture = ExtResource("8_r5efx")
+texture_margin_top = 2.0
+texture_margin_bottom = 2.0
+expand_margin_left = 1.0
+expand_margin_right = 20.0
+region_rect = Rect2(2044, 180, 52, 110)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wq181"]
+texture = ExtResource("8_r5efx")
+texture_margin_top = 2.0
+texture_margin_bottom = 2.0
+expand_margin_left = 1.0
+expand_margin_right = 20.0
+region_rect = Rect2(2044, 180, 52, 110)
+modulate_color = Color(1, 1, 1, 0.7529412)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_75spu"]
+texture = ExtResource("8_r5efx")
+region_rect = Rect2(2154, 148, 36, 1560)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tggfb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_fy4kb"]
+VScrollBar/constants/padding_right = 19
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_nsnfo")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_ic727")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_wq181")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_75spu")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_tggfb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ck4gr"]
+texture = ExtResource("8_r5efx")
+region_rect = Rect2(2303, 147, 745, 502)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fy4kb"]
+texture = ExtResource("8_r5efx")
+region_rect = Rect2(2303, 731, 745, 882)
+
+[node name="Inventory" type="CanvasLayer" unique_id=1515613363]
+script = ExtResource("1_pu8ov")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2061659429]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 10
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1118611354]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5mqg0")
+
+[node name="WeaponButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1306156399]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 82.0
+offset_right = 137.0
+offset_bottom = 208.0
+
+[node name="Weapon_Normal" type="Sprite2D" parent="MarginContainer/Panel/WeaponButton" unique_id=521390337]
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(73, 47, 72, 205)
+
+[node name="Weapon_Over" type="Sprite2D" parent="MarginContainer/Panel/WeaponButton" unique_id=1472254480]
+visible = false
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(73, 299, 72, 205)
+
+[node name="AccessoryButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1592303226]
+z_index = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 276.0
+offset_right = 136.0
+offset_bottom = 402.0
+
+[node name="Accessory_Normal" type="Sprite2D" parent="MarginContainer/Panel/AccessoryButton" unique_id=1346977350]
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(297, 62, 123, 146)
+
+[node name="Accessory_Over" type="Sprite2D" parent="MarginContainer/Panel/AccessoryButton" unique_id=2010904700]
+visible = false
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(297, 287, 123, 146)
+
+[node name="SyncroButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1708746538]
+z_index = 1
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 458.0
+offset_right = 135.0
+offset_bottom = 584.0
+
+[node name="Syncro_Normal" type="Sprite2D" parent="MarginContainer/Panel/SyncroButton" unique_id=134273998]
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(553, 46, 147, 174)
+
+[node name="Syncro_Over" type="Sprite2D" parent="MarginContainer/Panel/SyncroButton" unique_id=1245066810]
+visible = false
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(553, 262, 147, 174)
+
+[node name="KeyButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=268675963]
+z_index = 1
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 640.0
+offset_right = 135.0
+offset_bottom = 766.0
+
+[node name="Key_Normal" type="Sprite2D" parent="MarginContainer/Panel/KeyButton" unique_id=1304613583]
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(819, 78, 179, 72)
+
+[node name="Key_Over" type="Sprite2D" parent="MarginContainer/Panel/KeyButton" unique_id=1225631911]
+visible = false
+position = Vector2(58, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(819, 309, 179, 72)
+
+[node name="Line1" type="Sprite2D" parent="MarginContainer/Panel" unique_id=420500198]
+position = Vector2(151.00002, 429.49997)
+scale = Vector2(0.52, 0.5003092)
+texture = ExtResource("8_r5efx")
+region_enabled = true
+region_rect = Rect2(1069, 101, 7, 1617)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=255977570]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 23.0
+offset_right = 1063.0
+offset_bottom = 825.5
+theme_override_constants/separation = 27
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=1948131775]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Item_Name" type="Label" parent="MarginContainer/Panel/VBoxContainer/MarginContainer" unique_id=1014873058]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_04l28")
+theme_override_font_sizes/font_size = 26
+text = "창"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=1625317817]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_fy4kb")
+horizontal_scroll_mode = 0
+
+[node name="WeaponContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=1730386809]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 65
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer" unique_id=134836711]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Aura" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=1170728786]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Autonomous" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=671166897]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="Directional" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=980626828]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="Fall" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=1635630775]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="Homing" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=138417014]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Orbit" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=711001630]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Random" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=1370391542]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Targeted" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=1509945025]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="Throw" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer" unique_id=532353084]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="AccessoryContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=302222818]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 65
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/AccessoryContainer" unique_id=676961532]
+layout_mode = 2
+theme_override_constants/separation = 55
+
+[node name="Accessory" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/AccessoryContainer/VBoxContainer" unique_id=1228467239]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="SyncroContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=2005991759]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 65
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer" unique_id=1128737791]
+layout_mode = 2
+theme_override_constants/separation = 55
+
+[node name="Syncro" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer/VBoxContainer" unique_id=864310796]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="KeyContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=1749448278]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 65
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/KeyContainer" unique_id=221925970]
+layout_mode = 2
+theme_override_constants/separation = 55
+
+[node name="Key" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/KeyContainer/VBoxContainer" unique_id=1282398339]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 5
+
+[node name="Panel" type="Panel" parent="MarginContainer/Panel" unique_id=1452588591]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -415.0
+offset_top = 46.0
+offset_right = -41.0
+offset_bottom = 297.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ck4gr")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Panel/Panel" unique_id=1188775656]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel2" type="Panel" parent="MarginContainer/Panel" unique_id=554157434]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -415.0
+offset_top = -516.0
+offset_right = -43.0
+offset_bottom = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_fy4kb")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/Panel2" unique_id=1943017346]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 362.0
+offset_bottom = 432.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=360952292]
+visible = false
+self_modulate = Color(1, 1, 1, 0.39215687)
+position = Vector2(800, 450)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_r5efx")
+hframes = 4
+
+[node name="Blocker" type="Control" parent="." unique_id=1598449653]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="mouse_entered" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_pressed"]

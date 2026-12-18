@@ -4,7 +4,12 @@ var weapon: Dictionary
 
 var accessory: Dictionary
 
-var synchro: Dictionary
+var synchro: Dictionary = {
+	"human":{
+		"name": "human",
+		"lock": false,
+		},
+	}
 
 #무기 인벤토리 추가
 func _add_weapon(name, type):

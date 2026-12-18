@@ -43,7 +43,6 @@ func _weapon_upgrade_cost(use, name):
 		cost += ceili(cost * 0.2)
 	if use:
 		Game.player.soulstone -= cost
-		print(cost)
 	else:
 		return cost
 
