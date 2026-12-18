@@ -208,7 +208,7 @@ offset_left = 2.0
 offset_right = 1602.0
 offset_bottom = 900.0
 
-[node name="Button" type="Button" parent="." unique_id=856749231]
+[node name="Close_Button" type="Button" parent="." unique_id=856749231]
 offset_left = 1497.0
 offset_top = 3.0
 offset_right = 1596.0
@@ -230,4 +230,4 @@ text = "나가기"
 [connection signal="mouse_entered" from="MarginContainer/Panel/StoreSellButton" to="." method="_on_store_sell_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/StoreSellButton" to="." method="_on_store_sell_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/StoreSellButton" to="." method="_on_store_sell_button_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Close_Button" to="." method="_on_close_button_pressed"]

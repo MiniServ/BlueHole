@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://cwnndou01x1t3"]
+
+[ext_resource type="Script" uid="uid://bc1h1eivvvygl" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://7l0tasr5kgoo" path="res://Art/background/main/board.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://1d4pv3x5nooq" path="res://Art/background/main/cloud.png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dhm4djsr1jrss" path="res://Art/background/main/hole.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b8vfpip0g2wxy" path="res://Art/background/main/wave.png" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bpr2xkoo53pqe" path="res://Art/background/main/메인화면_ex 2.png" id="6_7mycd"]
+[ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="6_272bh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig7tw"]
+texture = ExtResource("1_h2yge")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(0, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(744, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(1488, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(2232, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(2976, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(3720, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(4464, 0, 744, 588)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("2_lquwl")
+region = Rect2(5208, 0, 744, 588)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w48qg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c57u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efxa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg77c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}],
+"loop": 1,
+"name": &"hole",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(0, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(1600, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(3200, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(4800, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaehf"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(6400, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_074og"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(8000, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cegan"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(9600, 0, 1600, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82xsv"]
+atlas = ExtResource("3_lquwl")
+region = Rect2(11200, 0, 1600, 900)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ryguw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lquwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaehf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_074og")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cegan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82xsv")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 5.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_272bh"]
+base_font = ExtResource("6_272bh")
+variation_embolden = 0.5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_272bh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kek77"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
+
+[node name="Main" type="Control" unique_id=195101346]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7mycd")
+
+[node name="Back" type="Panel" parent="." unique_id=802044620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(800, 450)
+theme_override_styles/panel = SubResource("StyleBoxTexture_ig7tw")
+
+[node name="Hole" type="AnimatedSprite2D" parent="Back" unique_id=1344591913]
+position = Vector2(794, 439)
+sprite_frames = SubResource("SpriteFrames_w48qg")
+animation = &"hole"
+autoplay = "hole"
+frame_progress = 0.86384
+
+[node name="Wave" type="AnimatedSprite2D" parent="Back" unique_id=1029732692]
+position = Vector2(800.72253, 449.42523)
+scale = Vector2(0.9990969, 1.0012773)
+sprite_frames = SubResource("SpriteFrames_ryguw")
+animation = &"wave"
+autoplay = "wave"
+frame_progress = 0.44328883
+
+[node name="Cloud" type="TextureRect" parent="Back" unique_id=1997763904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -700.0
+offset_right = 700.0
+offset_bottom = 700.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+pivot_offset = Vector2(700, 700)
+texture = ExtResource("2_1bvp3")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1891710055]
+visible = false
+layout_mode = 0
+offset_left = 648.0
+offset_top = 254.0
+offset_right = 998.0
+offset_bottom = 544.0
+theme_override_constants/separation = 70
+
+[node name="Start" type="Button" parent="ButtonContainer" unique_id=1396932451]
+custom_minimum_size = Vector2(0, 91)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_hover_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_fonts/font = SubResource("FontVariation_272bh")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_272bh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kek77")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_efxa6")
+text = "시작"
+
+[node name="Setting" type="Button" parent="ButtonContainer" unique_id=652764866]
+custom_minimum_size = Vector2(0, 91)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_hover_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_fonts/font = SubResource("FontVariation_272bh")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_272bh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kek77")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_efxa6")
+text = "설정"
+
+[node name="Exit" type="Button" parent="ButtonContainer" unique_id=2084309469]
+custom_minimum_size = Vector2(0, 91)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_hover_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_fonts/font = SubResource("FontVariation_272bh")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_272bh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kek77")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_efxa6")
+text = "종료"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1041762248]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(800, 450)
+texture = ExtResource("6_7mycd")
+
+[connection signal="mouse_entered" from="ButtonContainer/Start" to="." method="_on_start_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonContainer/Start" to="." method="_on_start_mouse_exited"]
+[connection signal="pressed" from="ButtonContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/Setting" to="." method="_on_setting_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonContainer/Setting" to="." method="_on_setting_mouse_exited"]
+[connection signal="mouse_entered" from="ButtonContainer/Exit" to="." method="_on_exit_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonContainer/Exit" to="." method="_on_exit_mouse_exited"]
+[connection signal="pressed" from="ButtonContainer/Exit" to="." method="_on_exit_pressed"]

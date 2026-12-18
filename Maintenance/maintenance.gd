@@ -19,7 +19,7 @@ extends CanvasLayer
 @onready var potion = $MarginContainer/Panel/Potion
 @onready var Store_Sell = $MarginContainer/Panel/Store_Sell
 
-@onready var exit_btn = $Button
+@onready var close_btn = $Close_Button
 
 @onready var blocker = $Blocker
 
@@ -41,13 +41,14 @@ func _ready() -> void:
 	#_on_weapon_sell_button_pressed()
 	_get_stone()
 	_set_language()
+	_on_player_button_pressed()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func _set_language():
-	exit_btn.text = LangData.system.system[LangData.language]["exit"]
+	close_btn.text = LangData.system.system[LangData.language]["close"]
 
 #상점 기본
 func _get_stone():
@@ -308,19 +309,13 @@ func _on_texture_button_pressed1(extra_arg_0: int) -> void:
 		3: create_store_item("item001", "left_helmet")
 		4: create_store_item("item001", "left_weaponup")
 
-
-func _on_button_pressed() -> void:
-	self.visible = false
-	player_upgrade.visible = false
-	potion.visible = false
-	weapon_upgrade.visible = false
-	Store_Buy.visible = false
-	Store_Sell.visible = false
-
-
 #func _on_weapon_up_texture_button_mouse_entered() -> void:
 	#weaponup_panel.visible = true
 #
 #
 #func _on_weapon_up_texture_button_mouse_exited() -> void:
 	#weaponup_panel.visible = false
+
+func _on_close_button_pressed() -> void:
+	self.visible = false
+	_on_player_button_pressed()

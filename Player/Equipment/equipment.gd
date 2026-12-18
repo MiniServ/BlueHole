@@ -180,6 +180,8 @@ extends CanvasLayer
 @onready var selected_accessory_text = $MarginContainer/Panel/Accessory_Inven/VBoxContainer/Item_Name
 @onready var selected_syncro_text = $MarginContainer/Panel/Syncro_Inven/VBoxContainer/Item_Name
 
+@onready var close_btn = $Close_Button
+
 @onready var blocker = $Blocker
 
 @onready var weapon_textures = [
@@ -235,6 +237,7 @@ func _ready() -> void:
 	_set_potion()
 	blocker.visible = false
 	_set_left_item_name(false, "")
+	_set_right_language()
 	if Game.player.equipment.theme == 0:
 		_on_dark_mode_toggled(true)
 	else:
@@ -247,12 +250,16 @@ func _ready() -> void:
 func _set_right_language():
 	var lang_stat = LangData.player.stat.get(LangData.language)
 	
+	close_btn.text = LangData.system.system[LangData.language]["close"]
+	
 	char_data_text.text = lang_stat.get("data")
 	level_text.text = lang_stat.get("level")
 	stone_text.text = lang_stat.get("stone")
 	hp_text.text = lang_stat.get("hp")
 	eng_text.text = lang_stat.get("eng")
 	defense_text.text = lang_stat.get("def")
+	sp_text.text= lang_stat.get("sp")
+	ms_text.text= lang_stat.get("speed")
 	atk_text.text = lang_stat.get("atk")
 	absorb_text.text = lang_stat.get("absb")
 	adapt_text.text = lang_stat.get("adp")
@@ -266,6 +273,7 @@ func _set_right_language():
 	frost_text.text = lang_stat.get("frost")
 	dark_text.text = lang_stat.get("dark")
 	confuse_text.text = lang_stat.get("confuse")
+	electric_text.text = lang_stat.get("electric")
 	death_text.text = lang_stat.get("death")
 
 func _set_middle_language():
@@ -1081,3 +1089,10 @@ func _on_syncro_100_toggled(toggled_on: bool) -> void:
 			syncro_ani.animation = selected_item_name
 		else:
 			syncro_ani.animation = selected_item_name + "_syncro_100"
+
+
+func _on_close_button_pressed() -> void:
+	self.visible = false
+	_set_middle("no")
+	_move_inven("close", 0)
+	_set_left_item_name(false, "")

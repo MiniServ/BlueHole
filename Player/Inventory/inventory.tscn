@@ -406,6 +406,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Close_Button" type="Button" parent="." unique_id=761295360]
+offset_left = 1497.0
+offset_top = 3.0
+offset_right = 1596.0
+offset_bottom = 34.0
+text = "나가기"
+
 [connection signal="mouse_entered" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_pressed"]
@@ -418,3 +425,4 @@ grow_vertical = 2
 [connection signal="mouse_entered" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_pressed"]
+[connection signal="pressed" from="Close_Button" to="." method="_on_close_button_pressed"]

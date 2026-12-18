@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://bxvaxhnly1gng"]
+
+[ext_resource type="Script" uid="uid://ct38fkarkvhwy" path="res://Map/map.gd" id="1_lymsy"]
+[ext_resource type="Texture2D" uid="uid://ddicfq8ghyb4e" path="res://Art/ui/map/map.png" id="1_ro55w"]
+[ext_resource type="Texture2D" uid="uid://bpunrjrakjihw" path="res://Art/ui/map/map_0_object_oceanCurrents.png" id="2_6yc6o"]
+[ext_resource type="Texture2D" uid="uid://53l0oqwue3it" path="res://Art/ui/map/ex/map_ex.png" id="2_njngi"]
+[ext_resource type="Texture2D" uid="uid://bj7bpxlftra65" path="res://Art/ui/map/map_1_object_fishes.png" id="3_d1580"]
+[ext_resource type="Texture2D" uid="uid://ciqycrtk7tcvc" path="res://Art/ui/map/player_view/compass/기본.png" id="3_vhrv6"]
+[ext_resource type="Texture2D" uid="uid://bquc2tgj5o0yh" path="res://Art/ui/map/map_1_object_shark.png" id="4_5ej7w"]
+[ext_resource type="Texture2D" uid="uid://b7cgmicd7krp6" path="res://Art/ui/map/map_1_object_seeweedHydra.png" id="5_lymsy"]
+[ext_resource type="Texture2D" uid="uid://cr1xmt4ff77ig" path="res://Art/ui/map/map_1_object_sandCloud.png" id="6_5cbny"]
+[ext_resource type="PackedScene" uid="uid://csy75cv1g0maj" path="res://Map/stage_button.tscn" id="7_5ej7w"]
+[ext_resource type="PackedScene" uid="uid://b3n0tj7cgrom2" path="res://Map/map_player.tscn" id="9_5cbny"]
+[ext_resource type="PackedScene" uid="uid://ctrdbhfrhr4ws" path="res://Maintenance/maintenance.tscn" id="10_ptuj4"]
+[ext_resource type="PackedScene" uid="uid://goww6w3113by" path="res://Player/Equipment/equipment.tscn" id="11_a0x20"]
+[ext_resource type="PackedScene" uid="uid://cpuvxwn4ss1sf" path="res://Player/Inventory/inventory.tscn" id="12_vhrv6"]
+
+[node name="Map" type="Control" unique_id=239219245]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lymsy")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1093538207]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 3800.0
+texture = ExtResource("1_ro55w")
+
+[node name="Object" type="Control" parent="Background" unique_id=1539018046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2900.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Map1" type="Control" parent="Background/Object" unique_id=1920166310]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Arrow1" type="TextureRect" parent="Background/Object/Map1" unique_id=1848744426]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 45.999996
+offset_right = 1592.2961
+offset_bottom = 71.08772
+rotation = 0.23646785
+texture = ExtResource("2_6yc6o")
+
+[node name="Arrow2" type="TextureRect" parent="Background/Object/Map1" unique_id=871491783]
+layout_mode = 0
+offset_left = 3.0000496
+offset_top = 438.00006
+offset_right = 1509.0
+offset_bottom = 463.08804
+rotation = -0.23288085
+pivot_offset = Vector2(1506, 0)
+texture = ExtResource("2_6yc6o")
+flip_h = true
+
+[node name="Fishes" type="TextureRect" parent="Background/Object/Map1" unique_id=160334300]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 196.0
+offset_right = 499.0
+offset_bottom = 324.0
+texture = ExtResource("3_d1580")
+
+[node name="Shark" type="TextureRect" parent="Background/Object/Map1" unique_id=1210584011]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 348.0
+offset_right = 845.0
+offset_bottom = 472.0
+texture = ExtResource("4_5ej7w")
+
+[node name="Hydra" type="TextureRect" parent="Background/Object/Map1" unique_id=710803646]
+layout_mode = 0
+offset_left = 1118.0
+offset_top = 259.0
+offset_right = 1338.0
+offset_bottom = 467.0
+texture = ExtResource("5_lymsy")
+
+[node name="SandCloud" type="TextureRect" parent="Background/Object/Map1" unique_id=1476725368]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 440.0
+offset_right = 999.0
+offset_bottom = 952.0
+texture = ExtResource("6_5cbny")
+
+[node name="TextureButton" type="TextureButton" parent="Background" unique_id=1512647604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2900.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stage" type="Control" parent="Background" unique_id=1407687452]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="Map1" type="Control" parent="Background/Stage" unique_id=2143214084]
+anchors_preset = 0
+
+[node name="Stage1" parent="Background/Stage/Map1" unique_id=343219455 instance=ExtResource("7_5ej7w")]
+layout_mode = 0
+offset_left = -436.0
+offset_top = 102.0
+offset_right = -413.0
+offset_bottom = 125.0
+
+[node name="Stage2" parent="Background/Stage/Map1" unique_id=1246102387 instance=ExtResource("7_5ej7w")]
+z_index = 2
+layout_mode = 0
+offset_left = -233.0
+offset_top = 149.0
+offset_right = -210.0
+offset_bottom = 172.0
+
+[node name="Compass" type="CanvasLayer" parent="." unique_id=2021740588]
+
+[node name="Compass" type="TextureRect" parent="Compass" unique_id=1778280186]
+offset_left = 67.0
+offset_top = 59.0
+offset_right = 329.0
+offset_bottom = 313.0
+texture = ExtResource("3_vhrv6")
+
+[node name="Map_Player" parent="." unique_id=188290615 instance=ExtResource("9_5cbny")]
+
+[node name="Maintenance" parent="." unique_id=1371315722 instance=ExtResource("10_ptuj4")]
+visible = false
+
+[node name="Equipment" parent="." unique_id=231607376 instance=ExtResource("11_a0x20")]
+visible = false
+
+[node name="Inventory" parent="." unique_id=1515613363 instance=ExtResource("12_vhrv6")]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=694857322]
+visible = false
+modulate = Color(1, 1, 1, 0.47843137)
+position = Vector2(800, 1900)
+scale = Vector2(4, 4)
+texture = ExtResource("2_njngi")
+
+[connection signal="gui_input" from="Background/TextureButton" to="." method="_on_texture_button_gui_input"]
+[connection signal="pressed" from="Background/TextureButton" to="." method="_on_texture_button_pressed"]

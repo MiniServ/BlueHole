@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://csy75cv1g0maj"]
+
+[ext_resource type="Texture2D" uid="uid://da6w6ae2ja2gb" path="res://Art/ui/map/map_0_marker_ready.png" id="1_mvqvf"]
+[ext_resource type="Script" uid="uid://c4708i8jmjd32" path="res://Map/stage_button.gd" id="2_gwfd0"]
+[ext_resource type="Texture2D" uid="uid://4gl1vgjolf3q" path="res://Art/ui/map/map_0_marker_clear.png" id="2_q8uet"]
+[ext_resource type="Texture2D" uid="uid://dsh1rsvkl5hrj" path="res://Art/ui/map/map_0_marker_focus.png" id="3_gwfd0"]
+[ext_resource type="Texture2D" uid="uid://bb43mid3yfvns" path="res://Art/ui/map/map_0_infoBox.png" id="5_gwfd0"]
+[ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="6_117qf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4pue1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_osvev"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4b0j5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptuj4"]
+atlas = ExtResource("2_q8uet")
+region = Rect2(0, 0, 17, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rr5ff"]
+atlas = ExtResource("2_q8uet")
+region = Rect2(17, 0, 17, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0x20"]
+atlas = ExtResource("2_q8uet")
+region = Rect2(34, 0, 17, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhrv6"]
+atlas = ExtResource("2_q8uet")
+region = Rect2(51, 0, 17, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ry46t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptuj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rr5ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0x20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhrv6")
+}],
+"loop": 1,
+"name": &"clear",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g1qk"]
+atlas = ExtResource("3_gwfd0")
+region = Rect2(0, 0, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1580"]
+atlas = ExtResource("3_gwfd0")
+region = Rect2(23, 0, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ej7w"]
+atlas = ExtResource("3_gwfd0")
+region = Rect2(46, 0, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lymsy"]
+atlas = ExtResource("3_gwfd0")
+region = Rect2(69, 0, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cbny"]
+atlas = ExtResource("3_gwfd0")
+region = Rect2(92, 0, 23, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8svjd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g1qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1580")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ej7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lymsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cbny")
+}],
+"loop": 1,
+"name": &"focus",
+"speed": 5.0
+}]
+
+[sub_resource type="FontVariation" id="FontVariation_gwfd0"]
+base_font = ExtResource("6_117qf")
+variation_embolden = 0.5
+
+[node name="Stage_Button" type="Button" unique_id=343219455 groups=["stage_button"]]
+offset_right = 23.0
+offset_bottom = 23.0
+scale = Vector2(3, 3)
+theme_override_icons/icon = ExtResource("1_mvqvf")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4pue1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_osvev")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4b0j5")
+icon_alignment = 1
+script = ExtResource("2_gwfd0")
+
+[node name="Clear" type="AnimatedSprite2D" parent="." unique_id=978686302 groups=["stage_button"]]
+visible = false
+position = Vector2(14.333333, 4.6666665)
+sprite_frames = SubResource("SpriteFrames_ry46t")
+animation = &"clear"
+frame_progress = 0.06439514
+
+[node name="Focus" type="AnimatedSprite2D" parent="." unique_id=598146765 groups=["stage_button"]]
+visible = false
+position = Vector2(11.5, 11.5)
+sprite_frames = SubResource("SpriteFrames_8svjd")
+animation = &"focus"
+frame_progress = 0.34832948
+
+[node name="Stage_Info" type="TextureRect" parent="." unique_id=786057940]
+visible = false
+z_index = 99
+layout_mode = 0
+offset_left = 16.666666
+offset_top = 3.0
+offset_right = 139.66667
+offset_bottom = 50.0
+texture = ExtResource("5_gwfd0")
+
+[node name="Stage_Info_Text" type="Label" parent="Stage_Info" unique_id=1140222781]
+layout_mode = 0
+offset_left = 14.5
+offset_top = 3.0
+offset_right = 120.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_fonts/font = SubResource("FontVariation_gwfd0")
+theme_override_font_sizes/font_size = 12
+text = "스테이지1
+존나 쉬운 스테이지"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

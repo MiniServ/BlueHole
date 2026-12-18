@@ -32,6 +32,8 @@ extends CanvasLayer
 
 @onready var item_name_text = $MarginContainer/Panel/VBoxContainer/MarginContainer/Item_Name
 
+@onready var close_btn = $Close_Button
+
 @onready var blocker = $Blocker
 
 var click = ""
@@ -51,6 +53,7 @@ func _ready() -> void:
 	blocker.visible = false
 	_get_inventory_item()
 	_on_weapon_button_pressed()
+	_set_language()
 	_set_left_item_name(false, "")
 		
 func _process(delta: float) -> void:
@@ -62,6 +65,9 @@ func _process(delta: float) -> void:
 			is_holding = false
 			if holding_type == "lock":
 				_lock_item()
+
+func _set_language():
+	close_btn.text = LangData.system.system[LangData.language]["close"]
 
 func _get_inventory_item():
 	for weapon in Game.player.inventory.weapon.values():
@@ -367,3 +373,8 @@ func _set_left_item_name(selected, type):
 			item_name_text.text = lang_stat.get(selected_item_name)
 	else:
 		item_name_text.text = ""
+
+
+func _on_close_button_pressed() -> void:
+	self.visible = false
+	_on_weapon_button_pressed()

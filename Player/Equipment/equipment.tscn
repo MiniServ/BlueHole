@@ -2304,6 +2304,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="Close_Button" type="Button" parent="." unique_id=1631374566]
+offset_left = 1497.0
+offset_top = 3.0
+offset_right = 1596.0
+offset_bottom = 34.0
+text = "나가기"
+
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_pressed"]
@@ -2372,3 +2379,4 @@ offset_bottom = 40.0
 [connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_50" to="." method="_on_syncro_50_toggled"]
 [connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/HBoxContainer/Syncro_100" to="." method="_on_syncro_100_toggled"]
 [connection signal="toggled" from="MarginContainer/Panel/Syncro_Inven/Dark_Mode" to="." method="_on_dark_mode_toggled"]
+[connection signal="pressed" from="Close_Button" to="." method="_on_close_button_pressed"]

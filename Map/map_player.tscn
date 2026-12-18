@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://b3n0tj7cgrom2"]
+
+[ext_resource type="Script" uid="uid://xgvv3yn7p6mu" path="res://Map/map_player.gd" id="1_wnk4f"]
+[ext_resource type="Texture2D" uid="uid://bhbd0xa3hwse8" path="res://Art/ui/map/player_view/menu/menu_btn_history_0.png" id="2_4b0j5"]
+[ext_resource type="Texture2D" uid="uid://bfu65cyo4fnqg" path="res://Art/ui/map/player_view/menu/menu_btn_history_1.png" id="3_rapjw"]
+[ext_resource type="Texture2D" uid="uid://oaipy2pe7xp6" path="res://Art/ui/map/player_view/menu/menu_btn_shop_0.png" id="4_xilr3"]
+[ext_resource type="Texture2D" uid="uid://bepxinkd2665y" path="res://Art/ui/map/player_view/menu/menu_btn_inven_0.png" id="4_yd63o"]
+[ext_resource type="Texture2D" uid="uid://crm2k0pcm8gqh" path="res://Art/ui/map/player_view/menu/menu_btn_shop_1.png" id="5_d4gss"]
+[ext_resource type="Texture2D" uid="uid://cakbxi47dadud" path="res://Art/ui/map/player_view/menu/menu_btn_inven_1.png" id="5_ij4xo"]
+[ext_resource type="Texture2D" uid="uid://c080gb5tjljhm" path="res://Art/ui/map/player_view/menu/menu_btn_setting_0.png" id="6_akdsa"]
+[ext_resource type="Texture2D" uid="uid://b0h7df556lxur" path="res://Art/ui/map/player_view/menu/menu_btn_power_0.png" id="6_isehy"]
+[ext_resource type="Texture2D" uid="uid://cqpd2dvdx8nue" path="res://Art/ui/map/player_view/menu/menu_btn_power_1.png" id="7_nf6b7"]
+[ext_resource type="Texture2D" uid="uid://chrhg5jik8ojs" path="res://Art/ui/map/player_view/menu/menu_btn_setting_1.png" id="7_t47s2"]
+[ext_resource type="Texture2D" uid="uid://cuqhy3o4k0yxv" path="res://Art/ui/map/player_view/menu/menu_btn_equipment_0.png" id="8_7ubqp"]
+[ext_resource type="Texture2D" uid="uid://bvhuy6ydg6goq" path="res://Art/ui/map/player_view/menu/menu_btn_equipment_1.png" id="9_fwlq2"]
+[ext_resource type="Texture2D" uid="uid://dks1ls04bvlcb" path="res://Art/ui/map/ex/player_frame ex.png" id="16_wnk4f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wnk4f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4pue1"]
+texture = ExtResource("2_4b0j5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rapjw"]
+texture = ExtResource("3_rapjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4b0j5"]
+texture = ExtResource("3_rapjw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2elmi"]
+texture = ExtResource("4_xilr3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wnk4f"]
+texture = ExtResource("5_d4gss")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fwlq2"]
+texture = ExtResource("5_d4gss")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yd63o"]
+texture = ExtResource("4_yd63o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ij4xo"]
+texture = ExtResource("5_ij4xo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_isehy"]
+texture = ExtResource("5_ij4xo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ih5i"]
+texture = ExtResource("8_7ubqp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u5188"]
+texture = ExtResource("9_fwlq2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfjsm"]
+texture = ExtResource("9_fwlq2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ubqp"]
+texture = ExtResource("6_akdsa")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4gss"]
+texture = ExtResource("7_t47s2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xilr3"]
+texture = ExtResource("7_t47s2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nf6b7"]
+texture = ExtResource("6_isehy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t47s2"]
+texture = ExtResource("7_nf6b7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_akdsa"]
+texture = ExtResource("7_nf6b7")
+
+[node name="Map_Player" type="CanvasLayer" unique_id=188290615]
+script = ExtResource("1_wnk4f")
+
+[node name="Panel" type="Panel" parent="." unique_id=1336415111]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wnk4f")
+
+[node name="History" type="Button" parent="Panel" unique_id=1085631585]
+layout_mode = 0
+offset_left = 1445.0
+offset_top = 57.0
+offset_right = 1540.0
+offset_bottom = 159.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_4pue1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rapjw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4b0j5")
+
+[node name="Shop" type="Button" parent="Panel" unique_id=1528966158]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 704.0
+offset_right = 286.0
+offset_bottom = 821.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2elmi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wnk4f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fwlq2")
+
+[node name="Inventory" type="Button" parent="Panel" unique_id=933674124]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 711.0
+offset_right = 569.0
+offset_bottom = 821.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_yd63o")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ij4xo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_isehy")
+
+[node name="Equipment" type="Button" parent="Panel" unique_id=1485400257]
+layout_mode = 0
+offset_left = 779.0
+offset_top = 696.0
+offset_right = 837.0
+offset_bottom = 840.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ih5i")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u5188")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sfjsm")
+
+[node name="Setting" type="Button" parent="Panel" unique_id=1325361176]
+layout_mode = 0
+offset_left = 1043.0
+offset_top = 704.0
+offset_right = 1166.0
+offset_bottom = 825.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7ubqp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d4gss")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xilr3")
+
+[node name="Exit" type="Button" parent="Panel" unique_id=2093964181]
+layout_mode = 0
+offset_left = 1338.0
+offset_top = 703.0
+offset_right = 1445.0
+offset_bottom = 817.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nf6b7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t47s2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_akdsa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1868258818]
+visible = false
+position = Vector2(800, 450)
+scale = Vector2(4, 4)
+texture = ExtResource("16_wnk4f")
+
+[connection signal="pressed" from="Panel/Shop" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="Panel/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="Panel/Equipment" to="." method="_on_equipment_pressed"]
+[connection signal="pressed" from="Panel/Exit" to="." method="_on_exit_pressed"]
