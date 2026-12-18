@@ -23,6 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://ddr2si2kp3wmd" path="res://Art/player/shark/player_shark_md_3.png" id="18_thapr"]
 [ext_resource type="Texture2D" uid="uid://bqvicevw4x4fh" path="res://Art/player/human/player_human_md.png" id="18_wshy0"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wshy0"]
+bg_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlc7g"]
 texture = ExtResource("11_gwdjw")
 region_rect = Rect2(6454, 54, 3078, 1709)
@@ -383,8 +386,23 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_byxlf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxjb1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_awrep"]
+
 [node name="Equipment" type="CanvasLayer" unique_id=231607376]
 script = ExtResource("1_vlc7g")
+
+[node name="BackPanel" type="Panel" parent="." unique_id=1956600435]
+modulate = Color(1, 1, 1, 0.9019608)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wshy0")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1121468950]
 anchors_preset = 15
@@ -2309,6 +2327,12 @@ offset_left = 1497.0
 offset_top = 3.0
 offset_right = 1596.0
 offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_pressed_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_colors/font_hover_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_byxlf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bxjb1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_awrep")
 text = "나가기"
 
 [connection signal="mouse_entered" from="MarginContainer/Panel/Weapon1/Weapon1" to="." method="_on_weapon_1_mouse_entered"]

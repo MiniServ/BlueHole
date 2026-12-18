@@ -11,12 +11,30 @@
 [ext_resource type="PackedScene" uid="uid://8fd7278sroa1" path="res://Maintenance/Potion/potion.tscn" id="9_7eien"]
 [ext_resource type="PackedScene" uid="uid://frhkhfbpsgmd" path="res://Maintenance/Store_Sell/store_sell.tscn" id="10_y5cgj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6btyb"]
+bg_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgjno"]
 texture = ExtResource("3_6kxi0")
 region_rect = Rect2(7858, 54, 1685, 1709)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wshy0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0u5v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qjyhe"]
+
 [node name="Maintenance" type="CanvasLayer" unique_id=1371315722]
 script = ExtResource("1_6btyb")
+
+[node name="BackPanel" type="Panel" parent="." unique_id=704560164]
+modulate = Color(1, 1, 1, 0.9019608)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6btyb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=924255996]
 visible = false
@@ -213,6 +231,12 @@ offset_left = 1497.0
 offset_top = 3.0
 offset_right = 1596.0
 offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_pressed_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_colors/font_hover_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wshy0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_u0u5v")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qjyhe")
 text = "나가기"
 
 [connection signal="mouse_entered" from="MarginContainer/Panel/PlayerButton" to="." method="_on_player_button_mouse_entered"]

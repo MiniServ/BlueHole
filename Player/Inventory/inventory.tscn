@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="3_04l28"]
 [ext_resource type="Texture2D" uid="uid://3bkplboh8428" path="res://Art/ui/player_ui_box.png" id="8_r5efx"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxf3m"]
+bg_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5mqg0"]
 texture = ExtResource("8_r5efx")
 region_rect = Rect2(6454, 54, 3078, 1709)
@@ -74,8 +77,23 @@ region_rect = Rect2(2303, 147, 745, 502)
 texture = ExtResource("8_r5efx")
 region_rect = Rect2(2303, 731, 745, 882)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6btyb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4btjc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6kxi0"]
+
 [node name="Inventory" type="CanvasLayer" unique_id=1515613363]
 script = ExtResource("1_pu8ov")
+
+[node name="BackPanel" type="Panel" parent="." unique_id=346225301]
+modulate = Color(1, 1, 1, 0.9019608)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fxf3m")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2061659429]
 anchors_preset = 15
@@ -411,6 +429,12 @@ offset_left = 1497.0
 offset_top = 3.0
 offset_right = 1596.0
 offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.62352943, 0.62352943, 0.62352943, 1)
+theme_override_colors/font_pressed_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_colors/font_hover_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6btyb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4btjc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6kxi0")
 text = "나가기"
 
 [connection signal="mouse_entered" from="MarginContainer/Panel/WeaponButton" to="." method="_on_weapon_button_mouse_entered"]

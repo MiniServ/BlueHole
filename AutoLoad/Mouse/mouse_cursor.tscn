@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://duo3er7bsxe5w"]
+
+[ext_resource type="Script" uid="uid://cis31j6g1xon3" path="res://AutoLoad/Mouse/mouse_cursor.gd" id="1_byxlf"]
+[ext_resource type="Texture2D" uid="uid://g6ewmwyn54sr" path="res://Art/ui/mouse/mouse_cursor.png" id="2_bxjb1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byxlf"]
+atlas = ExtResource("2_bxjb1")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyl5w"]
+atlas = ExtResource("2_bxjb1")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f6dv8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byxlf")
+}],
+"loop": 1,
+"name": &"click",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyl5w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Mouse_Cursor" type="CanvasLayer" unique_id=930062969]
+layer = 99
+script = ExtResource("1_byxlf")
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=932539387]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f6dv8")
+animation = &"click"
