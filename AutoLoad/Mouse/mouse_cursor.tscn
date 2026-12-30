@@ -2,20 +2,78 @@
 
 [ext_resource type="Script" uid="uid://cis31j6g1xon3" path="res://AutoLoad/Mouse/mouse_cursor.gd" id="1_byxlf"]
 [ext_resource type="Texture2D" uid="uid://g6ewmwyn54sr" path="res://Art/ui/mouse/mouse_cursor.png" id="2_bxjb1"]
+[ext_resource type="Texture2D" uid="uid://ddub0rh0sh0fs" path="res://Art/ui/mouse/mouse_lock.png" id="3_bxjb1"]
+[ext_resource type="Texture2D" uid="uid://fk51v6552i7d" path="res://Art/ui/mouse/mouse_unlock.png" id="4_awrep"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_byxlf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgp76"]
 atlas = ExtResource("2_bxjb1")
-region = Rect2(72, 0, 72, 72)
+region = Rect2(23, 0, 23, 23)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kyl5w"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y2mk"]
 atlas = ExtResource("2_bxjb1")
-region = Rect2(0, 0, 72, 72)
+region = Rect2(0, 0, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awrep"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0s02"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jd1y"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcbbt"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfyw4"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u82kk"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bftb"]
+atlas = ExtResource("3_bxjb1")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jsh5"]
+atlas = ExtResource("4_awrep")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sjw6"]
+atlas = ExtResource("4_awrep")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8wnt"]
+atlas = ExtResource("4_awrep")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oc3w"]
+atlas = ExtResource("4_awrep")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q72v"]
+atlas = ExtResource("4_awrep")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltuk2"]
+atlas = ExtResource("4_awrep")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqfrc"]
+atlas = ExtResource("4_awrep")
+region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_f6dv8"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_byxlf")
+"texture": SubResource("AtlasTexture_bgp76")
 }],
 "loop": 1,
 "name": &"click",
@@ -23,10 +81,62 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kyl5w")
+"texture": SubResource("AtlasTexture_7y2mk")
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awrep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0s02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jd1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcbbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfyw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u82kk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bftb")
+}],
+"loop": 1,
+"name": &"lock",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jsh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sjw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8wnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oc3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q72v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltuk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqfrc")
+}],
+"loop": 1,
+"name": &"unlock",
 "speed": 5.0
 }]
 
@@ -35,6 +145,6 @@ layer = 99
 script = ExtResource("1_byxlf")
 
 [node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=932539387]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_f6dv8")
 animation = &"click"

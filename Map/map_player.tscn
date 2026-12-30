@@ -85,10 +85,10 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_wnk4f")
 
 [node name="History" type="Button" parent="Panel" unique_id=1085631585]
 layout_mode = 0
-offset_left = 1445.0
+offset_left = 1476.0
 offset_top = 57.0
-offset_right = 1540.0
-offset_bottom = 159.0
+offset_right = 1543.0
+offset_bottom = 129.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_4pue1")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_rapjw")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4b0j5")

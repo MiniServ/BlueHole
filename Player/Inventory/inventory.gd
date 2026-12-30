@@ -4,14 +4,14 @@ extends CanvasLayer
 @onready var weapon_over = $MarginContainer/Panel/WeaponButton/Weapon_Over
 @onready var accessory_normal = $MarginContainer/Panel/AccessoryButton/Accessory_Normal
 @onready var accessory_over = $MarginContainer/Panel/AccessoryButton/Accessory_Over
-@onready var syncro_normal = $MarginContainer/Panel/SyncroButton/Syncro_Normal
-@onready var syncro_over = $MarginContainer/Panel/SyncroButton/Syncro_Over
+@onready var synchro_normal = $MarginContainer/Panel/SynchroButton/Synchro_Normal
+@onready var synchro_over = $MarginContainer/Panel/SynchroButton/Synchro_Over
 @onready var key_normal = $MarginContainer/Panel/KeyButton/Key_Normal
 @onready var key_over = $MarginContainer/Panel/KeyButton/Key_Over
 
 @onready var weapon_cont = $MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer
 @onready var accessory_cont = $MarginContainer/Panel/VBoxContainer/ScrollContainer/AccessoryContainer
-@onready var syncro_cont = $MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer
+@onready var synchro_cont = $MarginContainer/Panel/VBoxContainer/ScrollContainer/SynchroContainer
 @onready var key_cont = $MarginContainer/Panel/VBoxContainer/ScrollContainer/KeyContainer
 
 @onready var grid_aura = $MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer/Aura
@@ -24,7 +24,7 @@ extends CanvasLayer
 @onready var grid_target = $MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer/Targeted
 @onready var grid_throw = $MarginContainer/Panel/VBoxContainer/ScrollContainer/WeaponContainer/VBoxContainer/Throw
 @onready var grid_accessory = $MarginContainer/Panel/VBoxContainer/ScrollContainer/AccessoryContainer/VBoxContainer/Accessory
-@onready var grid_syncro = $MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer/VBoxContainer/Syncro
+@onready var grid_synchro = $MarginContainer/Panel/VBoxContainer/ScrollContainer/SynchroContainer/VBoxContainer/Synchro
 @onready var grid_talisman = $MarginContainer/Panel/VBoxContainer/ScrollContainer/KeyContainer/VBoxContainer/Talisman
 
 @onready var focus_texture = $MarginContainer/Panel/Panel/TextureRect
@@ -76,9 +76,19 @@ func _get_inventory_item():
 	for accessory in Game.player.inventory.accessory.values():
 		_create_item(accessory["name"], "", accessory["lock"], "accessory")
 		
-	for syncro in Game.player.inventory.synchro.values():
-		_create_item(syncro["name"], "", syncro["lock"], "syncro")
+	for synchro in Game.player.inventory.synchro.values():
+		_create_item(synchro["name"], "", synchro["lock"], "synchro")
 	
+	for grid in find_children("*", "GridContainer", true, false):
+		grid.visible = grid.get_child_count() > 0
+
+func _reset_item():
+	for grid in find_children("*", "GridContainer", true, false):
+		for child in grid.get_children():
+			grid.remove_child(child)
+			child.queue_free()
+		
+	_get_inventory_item()
 
 func _on_weapon_button_mouse_entered() -> void:
 	weapon_normal.visible = false
@@ -102,7 +112,7 @@ func _on_weapon_button_pressed() -> void:
 	
 	weapon_cont.visible = true
 	accessory_cont.visible = false
-	syncro_cont.visible = false
+	synchro_cont.visible = false
 	key_cont.visible = false
 	if selected_panel != null:
 		_on_inventory_item_button_pressed(selected_panel)
@@ -130,35 +140,35 @@ func _on_accessory_button_pressed() -> void:
 	
 	weapon_cont.visible = false
 	accessory_cont.visible = true
-	syncro_cont.visible = false
+	synchro_cont.visible = false
 	key_cont.visible = false
 	if selected_panel != null:
 		_on_inventory_item_button_pressed(selected_panel)
 
 
-func _on_syncro_button_mouse_entered() -> void:
-	syncro_normal.visible = false
-	syncro_over.visible = true
+func _on_synchro_button_mouse_entered() -> void:
+	synchro_normal.visible = false
+	synchro_over.visible = true
 
 
-func _on_syncro_button_mouse_exited() -> void:
-	if click == "syncro":
+func _on_synchro_button_mouse_exited() -> void:
+	if click == "synchro":
 		pass
 	else:
-		syncro_normal.visible = true
-		syncro_over.visible = false
+		synchro_normal.visible = true
+		synchro_over.visible = false
 
 
-func _on_syncro_button_pressed() -> void:
-	syncro_normal.visible = false
-	syncro_over.visible = true
+func _on_synchro_button_pressed() -> void:
+	synchro_normal.visible = false
+	synchro_over.visible = true
 	
-	click = "syncro"
+	click = "synchro"
 	_click_reset()
 	
 	weapon_cont.visible = false
 	accessory_cont.visible = false
-	syncro_cont.visible = true
+	synchro_cont.visible = true
 	key_cont.visible = false
 	if selected_panel != null:
 		_on_inventory_item_button_pressed(selected_panel)
@@ -185,7 +195,7 @@ func _on_key_button_pressed() -> void:
 	
 	weapon_cont.visible = false
 	accessory_cont.visible = false
-	syncro_cont.visible = false
+	synchro_cont.visible = false
 	key_cont.visible = true
 	if selected_panel != null:
 		_on_inventory_item_button_pressed(selected_panel)
@@ -193,7 +203,7 @@ func _on_key_button_pressed() -> void:
 func _click_reset():
 	_on_weapon_button_mouse_exited()
 	_on_accessory_button_mouse_exited()
-	_on_syncro_button_mouse_exited()
+	_on_synchro_button_mouse_exited()
 	_on_key_button_mouse_exited()
 
 func _bg_off():
@@ -202,7 +212,7 @@ func _bg_off():
 
 func _create_item(item_name: String, item_type: String, state: bool, type: String) -> void:
 	var panel := Panel.new()
-	panel.name = item_name
+	panel.name = "item"
 	panel.custom_minimum_size = Vector2(130, 130)
 	panel.set_meta("item_name", item_name)
 	panel.set_meta("item_type", item_type)
@@ -212,7 +222,7 @@ func _create_item(item_name: String, item_type: String, state: bool, type: Strin
 	match type:
 		"weapon": button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
 		"accessory": button.texture_normal = AccData.data[item_name]["texture"]
-		"syncro": button.texture_normal = SyncData.data[item_name]["texture"]
+		"synchro": button.texture_normal = SyncData.data[item_name]["texture"]
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	button.custom_minimum_size = Vector2(122, 122)
@@ -258,7 +268,7 @@ func _create_item(item_name: String, item_type: String, state: bool, type: Strin
 				grid_throw.add_child(panel)
 				grid_throw.visible = true
 		"accessory": grid_accessory.add_child(panel)
-		"syncro": grid_syncro.add_child(panel)
+		"synchro": grid_synchro.add_child(panel)
 	
 	button.set_anchors_and_offsets_preset(
 		Control.PRESET_CENTER,
@@ -299,14 +309,18 @@ func _on_inventory_item_gui_input(event: InputEvent, panel: Panel) -> void:
 				blocker.visible = true
 				_set_panel_style(panel, true)
 				holding_type = "lock"
-				#MouseCursor._mouse_cursor_lock()
+				var target = panel.get_node("state")
+				if target.visible:
+					Mouse._mouse_cursor_unlock()
+				else:
+					Mouse._mouse_cursor_lock()
 				is_holding = true
 				hold_time = 0.0
 				#print("우클릭 누름: ", panel.name)
 			else:
 				blocker.visible = false
 				holding_type = ""
-				#MouseCursor._mouse_cursor_default()
+				Mouse._mouse_cursor_default()
 				is_holding = false
 				hold_time = 0.0
 				await get_tree().create_timer(0.05).timeout
@@ -350,13 +364,19 @@ func _on_inventory_item_button_pressed(panel: Panel) -> void:
 
 func _lock_item():
 	holding_type = ""
-	#MouseCursor._mouse_cursor_default()
+	Mouse._mouse_cursor_default()
 	var target = selected_panel.get_node("state")
+	var item_name = selected_panel.get_meta("item_name")
+	var type = selected_panel.get_meta("type")
 	if target.visible:
 		_set_item_state(selected_panel, false)
+		Game.player._change_item_lock(item_name, type, false)
 	else:
 		_set_item_state(selected_panel, true)
+		print("이름 :", item_name, "\n",  "타입 :", type)
+		Game.player._change_item_lock(item_name, type, true)
 	
+
 	blocker.visible = false
 
 
@@ -365,7 +385,7 @@ func _set_left_item_name(selected, type):
 	match type:
 		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
 		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
+		"synchro": lang_stat = LangData.synchro.synchro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

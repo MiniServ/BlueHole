@@ -7,6 +7,7 @@ func _save_dict() -> Dictionary:
 	return{
 	"level": Game.player.level,
 	"soulstone": Game.player.soulstone,
+	"map_ui": Game.player.map_ui,
 	}
 	
 func _load_dict(data: Dictionary):
@@ -14,6 +15,8 @@ func _load_dict(data: Dictionary):
 		Game.player.level = int(data["level"])
 	if data.has("soulstone"):
 		Game.player.soulstone = int(data["soulstone"])
+	if data.has("map_ui"):
+		Game.player.map_ui = int(data["map_ui"])
 	
 func get_save_path(file_name: String) -> String:
 	var exe_dir := OS.get_executable_path().get_base_dir()

@@ -8,9 +8,9 @@ func _ready() -> void:
 	_get_inventory_weapon()
 
 func _get_inventory_weapon():
-	for syncro in Game.player.inventory.synchro.values():
-		if syncro["name"] != "human":
-			_create_item(syncro["name"])
+	for synchro in Game.player.inventory.synchro.values():
+		if synchro["name"] != "human":
+			_create_item(synchro["name"])
 
 func _after_sell():
 	selected_panel.clear()
@@ -58,7 +58,7 @@ func _set_panel_style(panel: Panel, selected: bool) -> void:
 func _on_iventory_item_button_mouse_entered(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
 	parent.selected_item_name = panel.get_meta("item_name")
-	parent._set_left_item_name(true, "syncro")
+	parent._set_left_item_name(true, "synchro")
 	_set_panel_style(panel, true)
 
 
@@ -66,12 +66,12 @@ func _on_iventory_item_button_mouse_exited(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent()
 	if selected_panel.has(panel.name):
 		parent.selected_item_name = panel.get_meta("item_name")
-		parent._set_left_item_name(true, "syncro")
+		parent._set_left_item_name(true, "synchro")
 		return
 	elif selected_panel.size() > 0:
 		var panel_name = NodePath(selected_panel.back())
 		parent.selected_item_name = get_node(panel_name).get_meta("item_name")
-		parent._set_left_item_name(true, "syncro")
+		parent._set_left_item_name(true, "synchro")
 	else:
 		parent.selected_item_name = ""
 		parent._set_left_item_name(false, "")
@@ -93,9 +93,9 @@ func _on_iventory_item_button_pressed(panel: Panel) -> void:
 		parent.sell_item[panel.get_meta("item_name")] = {}
 		parent.sell_item[panel.get_meta("item_name")]["item_name"] = panel.get_meta("item_name")
 		parent.sell_item[panel.get_meta("item_name")]["item_type"] = ""
-		parent.sell_item[panel.get_meta("item_name")]["type"] = "syncro"
+		parent.sell_item[panel.get_meta("item_name")]["type"] = "synchro"
 		_set_panel_style(panel, true)
-		parent._create_item(panel.get_meta("item_name"), "", "syncro")
+		parent._create_item(panel.get_meta("item_name"), "", "synchro")
 
 func _remove_right_panel(panel: Panel):
 	_on_iventory_item_button_pressed(panel)

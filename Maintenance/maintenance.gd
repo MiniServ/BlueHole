@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var synchro_ani = $MarginContainer/Synchro_Animation
+
 @onready var player_normal = $MarginContainer/Panel/PlayerButton/Player_Normal
 @onready var player_over = $MarginContainer/Panel/PlayerButton/Player_Over
 @onready var buy_normal = $MarginContainer/Panel/StoreBuyButton/Buy_Normal
@@ -42,19 +44,42 @@ func _ready() -> void:
 	_get_stone()
 	_set_language()
 	_on_player_button_pressed()
+	_set_synchro()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _set_synchro():
+	var synchro = Game.player.equipment.synchro
+	var synchro_rate = Game.player.equipment.synchro_rate
+	var ani_name
+	if synchro == "human":
+		ani_name = synchro
+		synchro_ani.play(ani_name)
+	else:
+		if synchro_rate == 0 or synchro_rate == 100:
+			ani_name = str(synchro, "_synchro_", synchro_rate)
+			synchro_ani.play(ani_name)
+		else:
+			if synchro == "shark":
+				while Game.player.equipment.synchro_rate == 50 and self.visible:
+					synchro_ani.play(synchro + "_synchro_50_1")
+					
+					await get_tree().create_timer(5.0).timeout
+					
+					if Game.player.equipment.synchro_rate == 50:
+						synchro_ani.play([synchro + "_synchro_50_2", synchro + "_synchro_50_2"].pick_random())
+					await synchro_ani.animation_finished
 
 func _set_language():
 	close_btn.text = LangData.system.system[LangData.language]["close"]
 
 #상점 기본
 func _get_stone():
-	#snapshot = Api.stat.get_snapshot()
-	#coin.text = str(snapshot.get("growth_currency", 0))
 	soulstone.text = str(Game.player.soulstone)
+	player_upgrade._get_need_stone()
+	Store_Buy._get_need_stone(false)
 
 func _on_player_button_mouse_entered() -> void:
 	player_normal.visible = false
@@ -77,6 +102,7 @@ func _on_player_button_pressed() -> void:
 	_click_reset()
 	
 	player_upgrade.visible = true
+	player_upgrade._set_initial()
 	Store_Buy.visible = false
 	potion.visible = false
 	Store_Sell._other_button_pressed()
@@ -106,6 +132,7 @@ func _on_store_buy_button_pressed() -> void:
 	
 	player_upgrade.visible = false
 	Store_Buy.visible = true
+	Store_Buy._set_initial()
 	potion.visible = false
 	Store_Sell._other_button_pressed()
 	weapon_upgrade._other_button_pressed()

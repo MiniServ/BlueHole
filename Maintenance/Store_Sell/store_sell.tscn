@@ -242,21 +242,26 @@ offset_right = -729.0
 offset_bottom = 858.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_co45t")
 
-[node name="WeaponSellButton" type="TextureButton" parent="Left_Panel" unique_id=569484264]
+[node name="HBoxContainer" type="HBoxContainer" parent="Left_Panel" unique_id=2100264810]
 layout_mode = 0
 offset_left = 88.0
 offset_top = 21.0
-offset_right = 160.0
+offset_right = 561.0
 offset_bottom = 93.0
 
-[node name="WeaponSell_Normal" type="Sprite2D" parent="Left_Panel/WeaponSellButton" unique_id=1198276184]
+[node name="WeaponSellButton" type="TextureButton" parent="Left_Panel/HBoxContainer" unique_id=569484264]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="WeaponSell_Normal" type="Sprite2D" parent="Left_Panel/HBoxContainer/WeaponSellButton" unique_id=1198276184]
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(107, 96, 51, 144)
 
-[node name="WeaponSell_Over" type="Sprite2D" parent="Left_Panel/WeaponSellButton" unique_id=799447097]
+[node name="WeaponSell_Over" type="Sprite2D" parent="Left_Panel/HBoxContainer/WeaponSellButton" unique_id=799447097]
 visible = false
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
@@ -264,21 +269,20 @@ texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(107, 344, 51, 144)
 
-[node name="AccessorySellButton" type="TextureButton" parent="Left_Panel" unique_id=1397819891]
-layout_mode = 0
-offset_left = 281.0
-offset_top = 21.0
-offset_right = 353.0
-offset_bottom = 93.0
+[node name="AccessorySellButton" type="TextureButton" parent="Left_Panel/HBoxContainer" unique_id=1397819891]
+visible = false
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 6
 
-[node name="AccessorySell_Normal" type="Sprite2D" parent="Left_Panel/AccessorySellButton" unique_id=1935963641]
+[node name="AccessorySell_Normal" type="Sprite2D" parent="Left_Panel/HBoxContainer/AccessorySellButton" unique_id=1935963641]
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(307, 126, 74, 88)
 
-[node name="AccessorySell_Over" type="Sprite2D" parent="Left_Panel/AccessorySellButton" unique_id=838942775]
+[node name="AccessorySell_Over" type="Sprite2D" parent="Left_Panel/HBoxContainer/AccessorySellButton" unique_id=838942775]
 visible = false
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
@@ -286,21 +290,20 @@ texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(307, 374, 74, 88)
 
-[node name="SyncroSellButton" type="TextureButton" parent="Left_Panel" unique_id=620404440]
-layout_mode = 0
-offset_left = 489.0
-offset_top = 19.0
-offset_right = 561.0
-offset_bottom = 91.0
+[node name="SynchroSellButton" type="TextureButton" parent="Left_Panel/HBoxContainer" unique_id=620404440]
+visible = false
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 6
 
-[node name="SyncroSell_Normal" type="Sprite2D" parent="Left_Panel/SyncroSellButton" unique_id=608850603]
+[node name="SynchroSell_Normal" type="Sprite2D" parent="Left_Panel/HBoxContainer/SynchroSellButton" unique_id=608850603]
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_adcte")
 region_enabled = true
 region_rect = Rect2(538, 103, 103, 121)
 
-[node name="SyncroSell_Over" type="Sprite2D" parent="Left_Panel/SyncroSellButton" unique_id=1251619782]
+[node name="SynchroSell_Over" type="Sprite2D" parent="Left_Panel/HBoxContainer/SynchroSellButton" unique_id=1251619782]
 visible = false
 position = Vector2(36, 36)
 scale = Vector2(0.5, 0.5)
@@ -353,7 +356,7 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[node name="Store_Sell_Syncro_Inventory" parent="Left_Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1503696425 instance=ExtResource("6_21myi")]
+[node name="Store_Sell_Synchro_Inventory" parent="Left_Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1503696425 instance=ExtResource("6_21myi")]
 visible = false
 layout_mode = 2
 
@@ -363,12 +366,9 @@ layout_mode = 2
 [connection signal="mouse_entered" from="Right_Panel/StoreSellCancelButton" to="." method="_on_store_sell_cancel_button_mouse_entered"]
 [connection signal="mouse_exited" from="Right_Panel/StoreSellCancelButton" to="." method="_on_store_sell_cancel_button_mouse_exited"]
 [connection signal="pressed" from="Right_Panel/StoreSellCancelButton" to="." method="_on_store_sell_cancel_button_pressed"]
-[connection signal="mouse_entered" from="Left_Panel/WeaponSellButton" to="." method="_on_weapon_sell_button_mouse_entered"]
-[connection signal="mouse_exited" from="Left_Panel/WeaponSellButton" to="." method="_on_weapon_sell_button_mouse_exited"]
-[connection signal="pressed" from="Left_Panel/WeaponSellButton" to="." method="_on_weapon_sell_button_pressed"]
-[connection signal="mouse_entered" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_entered"]
-[connection signal="mouse_exited" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_exited"]
-[connection signal="pressed" from="Left_Panel/AccessorySellButton" to="." method="_on_accessory_sell_button_pressed"]
-[connection signal="mouse_entered" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_mouse_entered"]
-[connection signal="mouse_exited" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_mouse_exited"]
-[connection signal="pressed" from="Left_Panel/SyncroSellButton" to="." method="_on_syncro_sell_button_pressed"]
+[connection signal="mouse_entered" from="Left_Panel/HBoxContainer/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_entered"]
+[connection signal="mouse_exited" from="Left_Panel/HBoxContainer/AccessorySellButton" to="." method="_on_accessory_sell_button_mouse_exited"]
+[connection signal="pressed" from="Left_Panel/HBoxContainer/AccessorySellButton" to="." method="_on_accessory_sell_button_pressed"]
+[connection signal="mouse_entered" from="Left_Panel/HBoxContainer/SynchroSellButton" to="." method="_on_synchro_sell_button_mouse_entered"]
+[connection signal="mouse_exited" from="Left_Panel/HBoxContainer/SynchroSellButton" to="." method="_on_synchro_sell_button_mouse_exited"]
+[connection signal="pressed" from="Left_Panel/HBoxContainer/SynchroSellButton" to="." method="_on_synchro_sell_button_pressed"]

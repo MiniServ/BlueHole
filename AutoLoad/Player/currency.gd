@@ -63,7 +63,7 @@ func _buy_item_cost(name, item_type, type, use):
 	match type:
 		"weapon": cost = WeaponData.weapons[item_type].data[name]["cost"]
 		"accessory": cost = AccData.data[name]["cost"]
-		"syncro": cost = SyncData.data[name]["cost"]
+		"synchro": cost = SyncData.data[name]["cost"]
 	
 	if use:
 		Game.player.soulstone -= cost

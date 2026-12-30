@@ -122,8 +122,8 @@ func _create_item(item_name: String) -> void:
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	button.custom_minimum_size = Vector2(122, 122)
 	
-	panel.add_child(label)
 	panel.add_child(button)
+	panel.add_child(label)
 	add_child(panel)
 	
 	button.set_anchors_and_offsets_preset(

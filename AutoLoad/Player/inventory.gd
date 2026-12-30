@@ -37,12 +37,12 @@ func _erase_accessory(name):
 
 
 #동기화 인벤토리 추가
-func _add_syncro(name):
+func _add_synchro(name):
 	synchro[name] = {
 		"name": name,
 		"lock": false,
 	}
 
 #동기화 인벤토리 삭제
-func _erase_syncro(name):
+func _erase_synchro(name):
 	synchro.erase(name)

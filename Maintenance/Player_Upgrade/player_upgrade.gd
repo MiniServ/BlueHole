@@ -152,11 +152,13 @@ func _ready() -> void:
 	_set_initial()
 
 func _set_initial():
+	current_point = 0
 	_set_pointed(true)
 	_set_stat()
 	_set_after_stat()
 	_get_need_stone()
 	_set_language()
+	_on_reset_no_pressed()
 
 func _process(delta: float) -> void:
 	if after_stone < need_stone:
@@ -313,7 +315,7 @@ func _set_pointed(first):
 	
 
 func _set_stat():
-	origin_stat = Game.player.stat._set_final_all_stat()
+	origin_stat = Game.player.stat._set_final_all_stat(false)
 	hp_before.text = str(origin_stat["hp"])
 	eng_before.text = str(origin_stat["eng"])
 	def_before.text = str(origin_stat["def"])
@@ -526,6 +528,9 @@ func _on_player_reset_button_pressed() -> void:
 	_get_need_stone()
 	
 func _apply_stat():
+	if current_point == 0:
+		return
+		
 	var data = {
 		"hp": up_hp - up_hp_min,
 		"eng": up_eng - up_eng_min,
@@ -537,7 +542,6 @@ func _apply_stat():
 		"adp": up_adp - up_adp_min,
 		"luk": up_luk - up_luk_min
 	}
-	
 	Game.player._apply_player_upgrade(data, current_point)
 	
 	current_point = 0

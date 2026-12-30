@@ -1,7 +1,7 @@
 extends Resource
 
 #동기화
-var syncro_name = {
+var synchro_name = {
 	0: {
 		"human": "인간",
 		"shark": "상어",

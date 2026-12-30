@@ -9,8 +9,9 @@ static var data: Dictionary ={
 		"texture": preload("res://Art/item/soul_coin.png"),
 		"desc": "최대 체력이 증가한다.",
 		"wgt": 10,
-		"effect_stat": "hp",
-		"effect_value": 5,
+		"effect_stat": {
+			"hp": 5,
+		},
 		"cost": 1000,
 	},
 	#체력 많이 증가
@@ -19,8 +20,9 @@ static var data: Dictionary ={
 		"texture": preload("res://Art/item/coin.png"),
 		"desc": "최대 체력이 크게 증가한다.",
 		"wgt": 15,
-		"effect_stat": "hp",
-		"effect_value": 10,
+		"effect_stat": {
+			"hp": 10,
+		},
 		"cost": 1000,
 	},
 }

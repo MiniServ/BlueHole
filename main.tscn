@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwnndou01x1t3"]
 
-[ext_resource type="Script" uid="uid://bc1h1eivvvygl" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="Script" uid="uid://d07qrtq800bb0" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://7l0tasr5kgoo" path="res://Art/background/main/board.png" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://1d4pv3x5nooq" path="res://Art/background/main/cloud.png" id="2_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dhm4djsr1jrss" path="res://Art/background/main/hole.png" id="2_lquwl"]

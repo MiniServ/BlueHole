@@ -4,13 +4,13 @@ var weapon: Array = [null, null, null, null, null]
 
 var accessory: Array = [null, null, null, null]
 
-var syncro = "human"
+var synchro = "human"
 
 #장비 테마 0: 블랙, 1: 화이트
 var theme = 0
 
 #동기화 강도
-var syncro_rate = 0
+var synchro_rate = 0
 
 func _equip_item(item_name:String, type: String, num: int):
 	match type:
@@ -24,11 +24,11 @@ func _equip_item(item_name:String, type: String, num: int):
 				accessory[num-1] = null
 			else:
 				accessory[num-1] = item_name
-		"syncro": 
+		"synchro": 
 			if item_name == "":
-				syncro = "human"
+				synchro = "human"
 			else:
-				syncro = item_name
+				synchro = item_name
 	
 func _set_weapon_scale(scale):
 	if scale >= 1.4:

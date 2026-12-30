@@ -7,9 +7,9 @@ func _save_dict() -> Dictionary:
 	return{
 	"weapon": Game.player.equipment.weapon,
 	"accessory": Game.player.equipment.accessory,
-	"syncro": Game.player.equipment.syncro,
+	"synchro": Game.player.equipment.synchro,
 	"theme": Game.player.equipment.theme,
-	"syncro_rate": Game.player.equipment.syncro_rate,
+	"synchro_rate": Game.player.equipment.synchro_rate,
 	}
 	
 func _load_dict(data: Dictionary):
@@ -17,12 +17,12 @@ func _load_dict(data: Dictionary):
 		Game.player.equipment.weapon = data["weapon"]
 	if data.has("accessory"):
 		Game.player.equipment.accessory = data["accessory"]
-	if data.has("syncro"):
-		Game.player.equipment.syncro = data["syncro"]
+	if data.has("synchro"):
+		Game.player.equipment.synchro = data["synchro"]
 	if data.has("theme"):
 		Game.player.equipment.theme = int(data["theme"])
-	if data.has("syncro_rate"):
-		Game.player.equipment.syncro_rate = int(data["syncro_rate"])
+	if data.has("synchro_rate"):
+		Game.player.equipment.synchro_rate = int(data["synchro_rate"])
 	
 func get_save_path(file_name: String) -> String:
 	var exe_dir := OS.get_executable_path().get_base_dir()

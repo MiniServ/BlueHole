@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://da6w6ae2ja2gb" path="res://Art/ui/map/map_0_marker_ready.png" id="1_mvqvf"]
 [ext_resource type="Script" uid="uid://c4708i8jmjd32" path="res://Map/stage_button.gd" id="2_gwfd0"]
-[ext_resource type="Texture2D" uid="uid://4gl1vgjolf3q" path="res://Art/ui/map/map_0_marker_clear.png" id="2_q8uet"]
+[ext_resource type="Texture2D" uid="uid://lm7ei4i6medh" path="res://Art/ui/map/map_0_marker_clear.png" id="2_q8uet"]
 [ext_resource type="Texture2D" uid="uid://dsh1rsvkl5hrj" path="res://Art/ui/map/map_0_marker_focus.png" id="3_gwfd0"]
 [ext_resource type="Texture2D" uid="uid://bb43mid3yfvns" path="res://Art/ui/map/map_0_infoBox.png" id="5_gwfd0"]
 [ext_resource type="FontFile" uid="uid://d02hkgqq52dwf" path="res://Font/MonaS12.ttf" id="6_117qf"]
@@ -94,7 +94,6 @@ animations = [{
 
 [sub_resource type="FontVariation" id="FontVariation_gwfd0"]
 base_font = ExtResource("6_117qf")
-variation_embolden = 0.5
 
 [node name="Stage_Button" type="Button" unique_id=343219455 groups=["stage_button"]]
 offset_right = 23.0

@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://c204muqf1y8b8" path="res://Art/ui/normal_-.png" id="6_luvx7"]
 [ext_resource type="Texture2D" uid="uid://bpcwwfmtl4xcp" path="res://Art/ui/over_-.png" id="7_lafjt"]
 [ext_resource type="Texture2D" uid="uid://sxi5c5bneki2" path="res://Art/ui/Strore_ui_ex_1.png" id="8_gdid3"]
+[ext_resource type="Texture2D" uid="uid://bbvbxivk56dbg" path="res://Art/ui/ui_box/modal_box_2.png" id="9_bjdlg"]
+[ext_resource type="Texture2D" uid="uid://ce7u38ikm30yx" path="res://Art/ui/ui_box/select_box_0.png" id="10_u5dqi"]
+[ext_resource type="Texture2D" uid="uid://bfc16pylfrdvl" path="res://Art/ui/ui_box/select_box_1.png" id="11_ffeus"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2dd1r"]
 texture = ExtResource("2_nfgg6")
@@ -22,17 +25,16 @@ texture = ExtResource("2_nfgg6")
 region_rect = Rect2(2181, 1482, 239, 89)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vijx5"]
-texture = ExtResource("2_nfgg6")
-texture_margin_left = 50.0
-region_rect = Rect2(6762, 120, 779, 310)
+texture = ExtResource("9_bjdlg")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cjn88"]
-texture = ExtResource("2_nfgg6")
-region_rect = Rect2(6762, 120, 779, 310)
+texture = ExtResource("10_u5dqi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m2aej"]
+texture = ExtResource("11_ffeus")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2y4bs"]
-texture = ExtResource("2_nfgg6")
-region_rect = Rect2(2181, 1482, 239, 89)
+texture = ExtResource("11_ffeus")
 
 [node name="Player_Upgrade" type="Control" unique_id=629512587]
 layout_mode = 3
@@ -1252,7 +1254,7 @@ offset_right = 818.0
 offset_bottom = 797.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_uit0i")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xje1u")
-text = "포인트 초기화"
+text = "레벨 초기화"
 
 [node name="Reset" type="Label" parent="." unique_id=2022042918]
 visible = false
@@ -1276,6 +1278,7 @@ offset_right = 323.0
 offset_bottom = 327.0
 theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = SubResource("StyleBoxTexture_cjn88")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m2aej")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2y4bs")
 text = "YES"
 

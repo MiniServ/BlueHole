@@ -5,7 +5,7 @@ extends Control
 @onready var storesell_left = $Left_Panel
 @onready var storesell_weapon = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Weapon_Inventory
 @onready var storesell_accessory = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Accessory_Inventory
-@onready var storesell_syncro = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Syncro_Inventory
+@onready var storesell_synchro = $Left_Panel/MarginContainer/VBoxContainer/ScrollContainer/Store_Sell_Synchro_Inventory
 
 @onready var storesellapply_normal = $Right_Panel/StoreSellApplyButton/StoreSellApply_Normal
 @onready var storesellapply_over = $Right_Panel/StoreSellApplyButton/StoreSellApply_Over
@@ -13,15 +13,15 @@ extends Control
 @onready var storesellcancel_normal = $Right_Panel/StoreSellCancelButton/StoreSellCancel_Normal
 @onready var storesellcancel_over = $Right_Panel/StoreSellCancelButton/StoreSellCancel_Over
 @onready var storesellcancel_text = $Right_Panel/StoreSellCancelButton/StoreSellCancel_Text
-@onready var weaponsell_normal = $Left_Panel/WeaponSellButton/WeaponSell_Normal
-@onready var weaponsell_over = $Left_Panel/WeaponSellButton/WeaponSell_Over
-@onready var accessorysell_normal = $Left_Panel/AccessorySellButton/AccessorySell_Normal
-@onready var accessorysell_over = $Left_Panel/AccessorySellButton/AccessorySell_Over
-@onready var syncrosell_normal = $Left_Panel/SyncroSellButton/SyncroSell_Normal
-@onready var syncrosell_over = $Left_Panel/SyncroSellButton/SyncroSell_Over
-@onready var weaponsell_button = $Left_Panel/WeaponSellButton
-@onready var accessorysell_button = $Left_Panel/AccessorySellButton
-@onready var syncroell_button = $Left_Panel/SyncroSellButton
+@onready var weaponsell_normal = $Left_Panel/HBoxContainer/WeaponSellButton/WeaponSell_Normal
+@onready var weaponsell_over = $Left_Panel/HBoxContainer/WeaponSellButton/WeaponSell_Over
+@onready var accessorysell_normal = $Left_Panel/HBoxContainer/AccessorySellButton/AccessorySell_Normal
+@onready var accessorysell_over = $Left_Panel/HBoxContainer/AccessorySellButton/AccessorySell_Over
+@onready var synchrosell_normal = $Left_Panel/HBoxContainer/SynchroSellButton/SynchroSell_Normal
+@onready var synchrosell_over = $Left_Panel/HBoxContainer/SynchroSellButton/SynchroSell_Over
+@onready var weaponsell_button = $Left_Panel/HBoxContainer/WeaponSellButton
+@onready var accessorysell_button = $Left_Panel/HBoxContainer/AccessorySellButton
+@onready var synchroell_button = $Left_Panel/HBoxContainer/SynchroSellButton
 @onready var weaponup_left = $Left_Panel/WeaponUp
 
 @onready var right_panel = $Right_Panel
@@ -44,7 +44,7 @@ func _sell_button_pressed():
 	_on_weapon_sell_button_pressed()
 	storesell_weapon._after_sell()
 	storesell_accessory._after_sell()
-	storesell_syncro._after_sell()
+	storesell_synchro._after_sell()
 	_sell_inventory_control(true)
 
 #func _after_buy():
@@ -83,7 +83,7 @@ func _create_item(item_name: String, item_type: String, type: String) -> void:
 	match type:
 		"weapon": button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
 		"accessory": button.texture_normal = AccData.data[item_name]["texture"]
-		"syncro": button.texture_normal = SyncData.data[item_name]["texture"]
+		"synchro": button.texture_normal = SyncData.data[item_name]["texture"]
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	button.custom_minimum_size = Vector2(122, 122)
@@ -132,9 +132,9 @@ func _on_sell_right_item_button_pressed(panel: Panel) -> void:
 	elif sell_item[panel_name]["type"] == "accessory":
 		var target = storesell_accessory.get_node(panel_name)
 		storesell_accessory._remove_right_panel(target)
-	elif sell_item[panel_name]["type"] == "syncro":
-		var target = storesell_syncro.get_node(panel_name)
-		storesell_syncro._remove_right_panel(target)
+	elif sell_item[panel_name]["type"] == "synchro":
+		var target = storesell_synchro.get_node(panel_name)
+		storesell_synchro._remove_right_panel(target)
 
 
 func _remove_item(target_name: String):
@@ -162,13 +162,13 @@ func _on_store_sell_apply_button_pressed() -> void:
 			storesell_weapon._after_sell()
 		if a["type"] == "accessory":
 			storesell_accessory._after_sell()
-		if a["type"] == "syncro":
-			storesell_syncro._after_sell()
+		if a["type"] == "synchro":
+			storesell_synchro._after_sell()
 	sell_item.clear()
 	for child in storesell_grid.get_children():
 		remove_child(child)
 		child.queue_free()
-	get_parent().get_parent().get_parent()._get_coin()
+	get_parent().get_parent().get_parent()._get_stone()
 	get_parent().get_node("Store_Buy")._after_sell()
 	_set_left_item_name(false, "")
 
@@ -210,7 +210,7 @@ func _on_weapon_sell_button_pressed() -> void:
 	
 	storesell_weapon.visible = true
 	storesell_accessory.visible = false
-	storesell_syncro.visible = false
+	storesell_synchro.visible = false
 
 
 func _on_accessory_sell_button_mouse_entered() -> void:
@@ -234,43 +234,43 @@ func _on_accessory_sell_button_pressed() -> void:
 	
 	storesell_weapon.visible = false
 	storesell_accessory.visible = true
-	storesell_syncro.visible = false
+	storesell_synchro.visible = false
 
 
-func _on_syncro_sell_button_mouse_entered() -> void:
-	syncrosell_normal.visible = false
-	syncrosell_over.visible = true
+func _on_synchro_sell_button_mouse_entered() -> void:
+	synchrosell_normal.visible = false
+	synchrosell_over.visible = true
 
 
-func _on_syncro_sell_button_mouse_exited() -> void:
-	if click_left == "syncro":
+func _on_synchro_sell_button_mouse_exited() -> void:
+	if click_left == "synchro":
 		return
 		
-	syncrosell_normal.visible = true
-	syncrosell_over.visible = false
+	synchrosell_normal.visible = true
+	synchrosell_over.visible = false
 
 
-func _on_syncro_sell_button_pressed() -> void:
-	syncrosell_normal.visible = false
-	syncrosell_over.visible = true
-	click_left = "syncro"
+func _on_synchro_sell_button_pressed() -> void:
+	synchrosell_normal.visible = false
+	synchrosell_over.visible = true
+	click_left = "synchro"
 	_click_left_reset()
 	
 	storesell_weapon.visible = false
 	storesell_accessory.visible = false
-	storesell_syncro.visible = true
+	storesell_synchro.visible = true
 
 func _click_left_reset():
 	_on_weapon_sell_button_mouse_exited()
 	_on_accessory_sell_button_mouse_exited()
-	_on_syncro_sell_button_mouse_exited()
+	_on_synchro_sell_button_mouse_exited()
 
 func _set_left_item_name(selected, type):
 	var lang_stat
 	match type:
 		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
 		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
+		"synchro": lang_stat = LangData.synchro.synchro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

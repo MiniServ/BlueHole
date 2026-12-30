@@ -24,8 +24,11 @@ var inventory_item: Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_set_item()
-	_get_need_coin(false)
+	_set_initial()
+	
+func _set_initial():
+	_after_sell()
+	_get_need_stone(false)
 	_set_left_item_name(false, "", "")
 
 func _set_item():
@@ -73,7 +76,7 @@ func _after_sell():
 	_set_item()
 	
 
-func _get_need_coin(selected):
+func _get_need_stone(selected):
 	used_coin = Game.player.soulstone
 	if selected:
 		used_coin -= Game.player.currency._buy_item_cost(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), false)
@@ -105,7 +108,8 @@ func _on_store_buy_apply_button_pressed() -> void:
 	_create_store_item(selected_panel.get_meta("item_name"), selected_panel.get_meta("item_type"), selected_panel.get_meta("type"), "selled")
 	storebuyapply.disabled = true
 	get_parent().get_parent().get_parent()._get_stone()
-	_get_need_coin(false)
+	_get_need_stone(false)
+	_set_left_item_name(false, "", "")
 
 
 func _on_store_buy_cancel_button_mouse_entered() -> void:
@@ -137,7 +141,7 @@ func _create_store_item(item_name: String, item_type: String, type: String, pane
 	match type:
 		"weapon": button.texture_normal = WeaponData.weapons[item_type].data[item_name]["texture"]
 		"accessory": button.texture_normal = AccData.data[item_name]["texture"]
-		"syncro": button.texture_normal = SyncData.data[item_name]["texture"]
+		"synchro": button.texture_normal = SyncData.data[item_name]["texture"]
 	
 	button.ignore_texture_size = true
 	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
@@ -192,13 +196,13 @@ func _on_store_right_item_button_pressed(panel: Panel) -> void:
 		_set_panel_style(selected_panel, false)
 		selected_panel = null
 		storebuyapply.disabled = true
-		_get_need_coin(false)
+		_get_need_stone(false)
 		_set_left_item_name(false, "", "")
 		return
 	
 	selected_panel  = panel
 	_set_panel_style(panel, true)
-	_get_need_coin(true)
+	_get_need_stone(true)
 	if used_coin >= 0:
 		storebuyapply.disabled = false
 	_set_left_item_name(true, panel.get_meta("item_name"), selected_panel.get_meta("type"))
@@ -234,7 +238,7 @@ func _set_left_item_name(selected, selected_item_name, type):
 	match type:
 		"weapon": lang_stat = LangData.weapon.weapon_name.get(LangData.language)
 		"accessory": lang_stat = LangData.accessory.accessory_name.get(LangData.language)
-		"syncro": lang_stat = LangData.syncro.syncro_name.get(LangData.language)
+		"synchro": lang_stat = LangData.synchro.synchro_name.get(LangData.language)
 	if selected:
 		if lang_stat.get(selected_item_name) == null:
 			item_name_text.text = "테스트 용 아이템"

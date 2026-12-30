@@ -83,7 +83,7 @@ region_rect = Rect2(2303, 731, 745, 882)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6kxi0"]
 
-[node name="Inventory" type="CanvasLayer" unique_id=1515613363]
+[node name="Synchro_Over" type="CanvasLayer" unique_id=1515613363]
 script = ExtResource("1_pu8ov")
 
 [node name="BackPanel" type="Panel" parent="." unique_id=346225301]
@@ -155,7 +155,7 @@ texture = ExtResource("8_r5efx")
 region_enabled = true
 region_rect = Rect2(297, 287, 123, 146)
 
-[node name="SyncroButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1708746538]
+[node name="SynchroButton" type="TextureButton" parent="MarginContainer/Panel" unique_id=1708746538]
 z_index = 1
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 0
@@ -164,14 +164,14 @@ offset_top = 458.0
 offset_right = 135.0
 offset_bottom = 584.0
 
-[node name="Syncro_Normal" type="Sprite2D" parent="MarginContainer/Panel/SyncroButton" unique_id=134273998]
+[node name="Synchro_Normal" type="Sprite2D" parent="MarginContainer/Panel/SynchroButton" unique_id=134273998]
 position = Vector2(58, 63)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_r5efx")
 region_enabled = true
 region_rect = Rect2(553, 46, 147, 174)
 
-[node name="Syncro_Over" type="Sprite2D" parent="MarginContainer/Panel/SyncroButton" unique_id=1245066810]
+[node name="Synchro_Over" type="Sprite2D" parent="MarginContainer/Panel/SynchroButton" unique_id=1245066810]
 visible = false
 position = Vector2(58, 63)
 scale = Vector2(0.5, 0.5)
@@ -327,7 +327,7 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 10
 columns = 5
 
-[node name="SyncroContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=2005991759]
+[node name="SynchroContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer" unique_id=2005991759]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -335,11 +335,11 @@ size_flags_vertical = 3
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_right = 65
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer" unique_id=1128737791]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SynchroContainer" unique_id=1128737791]
 layout_mode = 2
 theme_override_constants/separation = 55
 
-[node name="Syncro" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SyncroContainer/VBoxContainer" unique_id=864310796]
+[node name="Synchro" type="GridContainer" parent="MarginContainer/Panel/VBoxContainer/ScrollContainer/SynchroContainer/VBoxContainer" unique_id=864310796]
 layout_mode = 2
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 10
@@ -443,9 +443,9 @@ text = "나가기"
 [connection signal="mouse_entered" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/AccessoryButton" to="." method="_on_accessory_button_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_mouse_exited"]
-[connection signal="pressed" from="MarginContainer/Panel/SyncroButton" to="." method="_on_syncro_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Panel/SynchroButton" to="." method="_on_synchro_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Panel/SynchroButton" to="." method="_on_synchro_button_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Panel/SynchroButton" to="." method="_on_synchro_button_pressed"]
 [connection signal="mouse_entered" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer/Panel/KeyButton" to="." method="_on_key_button_pressed"]

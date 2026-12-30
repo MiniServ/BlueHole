@@ -31,7 +31,7 @@ func _set_item():
 				var item_dic: Dictionary
 				item_dic["name"] = i["name"]
 				item_dic["item_type"] = ""
-				item_dic["type"] = "syncro"
+				item_dic["type"] = "synchro"
 				item.append(item_dic)
 	
 	return item
@@ -64,7 +64,7 @@ func _set_selled_item():
 				var item_dic: Dictionary
 				item_dic["name"] = i["name"]
 				item_dic["item_type"] = ""
-				item_dic["type"] = "syncro"
+				item_dic["type"] = "synchro"
 				item.append(item_dic)
 	
 	return item
@@ -97,7 +97,7 @@ func _set_locked_item():
 				var item_dic: Dictionary
 				item_dic["name"] = i["name"]
 				item_dic["item_type"] = ""
-				item_dic["type"] = "syncro"
+				item_dic["type"] = "synchro"
 				item.append(item_dic)
 	
 	return item

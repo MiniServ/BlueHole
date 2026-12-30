@@ -126,7 +126,7 @@ func _after_upgrade_text():
 func _on_potion_up_button_pressed() -> void:
 	Game.player._potion_upgrade()
 	_upgrade_preview()
-	#get_parent().get_parent().get_parent()._get_stone()
+	get_parent().get_parent().get_parent()._get_stone()
 	_set_potion()
 
 
@@ -154,5 +154,5 @@ func _on_energy_down_button_pressed() -> void:
 func _reset_potion_up():
 	Game.player._reset_potion_upgrade()
 	_upgrade_preview()
-	#get_parent().get_parent().get_parent()._get_stone()
 	_set_potion()
+	get_parent().get_parent().get_parent()._get_stone()

@@ -30,7 +30,7 @@ var stat_up: Dictionary = {
 var sp_recover = 1
 
 #전체 최종스탯 설정
-func _set_final_all_stat():
+func _set_final_all_stat(equip):
 	var final_stat: Dictionary = {
 		"hp": stat["hp"], #체력
 		"eng": stat["eng"], #에너지
@@ -73,7 +73,59 @@ func _set_final_all_stat():
 	final_stat["luk"] += stat_up["luk"]
 	final_stat["reroll"] += int(stat_up["luk"] / 5.0)
 	
+	if equip:
+		var equip_stat = _set_equip_stat()
+		
+		for i in equip_stat:
+			final_stat[i] += equip_stat[i]
+	
 	return final_stat
+
+#싱크로 스탯 추가
+func _set_equip_stat():
+	var final_stat: Dictionary = {
+		"hp": 0, #체력
+		"eng": 0, #에너지
+		"def": 0, #방어력
+		"sp": 0, #지구력
+		"ms": 0, #이동속도
+		"wgt": 0, #중량
+		"atk": 0, #공격력
+		"absb": 0, #흡수
+		"adp": 0, #적응
+		"luk": 0, #행운
+		"reroll": 0, #새로고침
+	}
+	
+	var weapon_type
+	var weapon_data
+	var weapon_atk = 0
+	for i in 5:
+		if Game.player.equipment.weapon[i] !=  null:
+			weapon_type = Game.player.inventory.weapon[Game.player.equipment.weapon[i]]["type"]
+			weapon_data = WeaponData.weapons[weapon_type].data[Game.player.equipment.weapon[i]]
+			weapon_atk += weapon_data["atk"]
+	
+	var accessory_data
+	var accessory_stat: Dictionary
+	for i in 4:
+		if Game.player.equipment.accessory[i] !=  null:
+			accessory_data = AccData.data[Game.player.equipment.accessory[i]]["effect_stat"]
+			for a in accessory_data:
+				accessory_stat[a] = accessory_stat.get(a, 0) + accessory_data[a]
+
+	var synchro_stat = SyncData.data[Game.player.equipment.synchro]["effect_stat"]
+	
+	final_stat["atk"] += weapon_atk
+	
+	for i in accessory_stat:
+		final_stat[i] += accessory_stat[i]
+	
+	for i in synchro_stat:
+		final_stat[i] += synchro_stat[i]
+	
+	return final_stat
+	
 
 #특정 최종스탯 설정
 func _set_final_one_stat(stat_name, point):
@@ -138,7 +190,7 @@ func _set_final_one_stat(stat_name, point):
 #스탯 업그레이드 확정
 func _apply_player_upgrade_stat(data):
 	for i in stat_up:
-		stat_up[i] = data[i]
+		stat_up[i] += data[i]
 
 #스탯 업그레이드 초기화
 func _reset_player_upgrade_stat():

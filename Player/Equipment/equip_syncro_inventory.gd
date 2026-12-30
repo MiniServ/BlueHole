@@ -6,18 +6,18 @@ var human_panel = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_get_inventory_syncro()
+	_get_inventory_synchro()
 
-func _get_inventory_syncro():
-	for syncro in Game.player.inventory.synchro.values():
-		_create_item(syncro["name"])
+func _get_inventory_synchro():
+	for synchro in Game.player.inventory.synchro.values():
+		_create_item(synchro["name"])
 
 func _reset_inven():
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
 		
-	_get_inventory_syncro()
+	_get_inventory_synchro()
 
 func _set_equiped_item(item_name):
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent().get_parent()
@@ -25,7 +25,7 @@ func _set_equiped_item(item_name):
 	selected_panel.set_meta("type", "equip")
 	_set_panel_style(selected_panel, true)
 	parent.selected_item_name = selected_panel.get_meta("item_name")
-	parent._set_middle_detail(selected_panel.get_meta("item_name"), "syncro")
+	parent._set_middle_detail(selected_panel.get_meta("item_name"), "synchro")
 	
 	_set_item_order()
 	
@@ -110,7 +110,7 @@ func _set_panel_style(panel: Panel, selected: bool) -> void:
 func _button_mouse_entered(panel: Panel) -> void:
 	var parent = get_parent().get_parent().get_parent().get_parent().get_parent().get_parent()
 	parent.selected_item_name = panel.get_meta("item_name")
-	parent._set_left_item_name(true, "syncro")
+	parent._set_left_item_name(true, "synchro")
 	_set_panel_style(panel, true)
 
 
@@ -120,7 +120,7 @@ func _button_mouse_exited(panel: Panel) -> void:
 		return
 	elif selected_panel != null:
 		parent.selected_item_name = selected_panel.get_meta("item_name")
-		parent._set_left_item_name(true, "syncro")
+		parent._set_left_item_name(true, "synchro")
 	else:
 		parent._set_left_item_name(false, "")
 	
@@ -145,6 +145,6 @@ func _button_pressed(panel: Panel) -> void:
 	
 	
 	parent.selected_item_name = panel.get_meta("item_name")
-	parent._set_middle_detail(panel.get_meta("item_name"), "syncro")
+	parent._set_middle_detail(panel.get_meta("item_name"), "synchro")
 	selected_panel = panel
 	_set_panel_style(panel, true)
