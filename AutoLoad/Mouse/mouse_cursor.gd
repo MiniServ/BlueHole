@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 		#mouse_cursor.position = screen_pos
 	
 	
-	mouse_cursor.position = screen_pos + Vector2(9, 9)
+	mouse_cursor.position = screen_pos + Vector2(11.5, 11.5)
 
 	var is_pressed := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	if !click:

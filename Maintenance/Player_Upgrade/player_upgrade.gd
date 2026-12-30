@@ -36,15 +36,6 @@ var player_id = "simul_player_test01"
 
 @onready var level = $Stone_Level_Container/Level_Container/Level
 
-#버튼
-@onready var playerapply_normal = $PlayerApplyButton/PlayerApply_Normal
-@onready var playerapply_over = $PlayerApplyButton/PlayerApply_Over
-@onready var playerapply_text = $PlayerApplyButton/PlayerApply_Text
-
-@onready var playerreset_normal = $PlayerResetButton/PlayerReset_Normal
-@onready var playerreset_over = $PlayerResetButton/PlayerReset_Over
-@onready var playerreset_text = $PlayerResetButton/PlayerReset_Text
-
 #현재 능력치
 @onready var hp_before = $Change_Before/UP_HP_Before
 @onready var eng_before = $Change_Before/UP_Energy_Before
@@ -492,32 +483,8 @@ func _set_level():
 		level.add_theme_color_override("font_color", Color.WHITE)
 
 #버튼
-func _on_player_apply_button_mouse_entered() -> void:
-	playerapply_normal.visible = false
-	playerapply_over.visible = true
-	playerapply_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
-
-
-func _on_player_apply_button_mouse_exited() -> void:
-	playerapply_normal.visible = true
-	playerapply_over.visible = false
-	playerapply_text.add_theme_color_override("font_color", Color.WHITE)
-
-
 func _on_player_apply_button_pressed() -> void:
 	_apply_stat()
-
-
-func _on_player_reset_button_mouse_entered() -> void:
-	playerreset_normal.visible = false
-	playerreset_over.visible = true
-	playerreset_text.add_theme_color_override("font_color", Color(0.549, 0.451, 0.294))
-
-
-func _on_player_reset_button_mouse_exited() -> void:
-	playerreset_normal.visible = true
-	playerreset_over.visible = false
-	playerreset_text.add_theme_color_override("font_color", Color.WHITE)
 
 
 func _on_player_reset_button_pressed() -> void:

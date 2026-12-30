@@ -17,9 +17,9 @@ script = ExtResource("1_ot8bd")
 [node name="StoneContainer" type="HBoxContainer" parent="." unique_id=621301847]
 layout_mode = 0
 offset_left = 163.0
-offset_top = 30.0
+offset_top = 29.0
 offset_right = 317.0
-offset_bottom = 57.0
+offset_bottom = 56.0
 theme_override_constants/separation = 5
 
 [node name="Panel" type="Panel" parent="StoneContainer" unique_id=688279150]
@@ -36,7 +36,7 @@ theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
 theme_override_fonts/font = ExtResource("3_ot8bd")
 theme_override_font_sizes/font_size = 22
 text = "100000000"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Line" type="Sprite2D" parent="." unique_id=1172346158]

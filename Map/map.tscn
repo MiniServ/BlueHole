@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ct38fkarkvhwy" path="res://Map/map.gd" id="1_lymsy"]
 [ext_resource type="Texture2D" uid="uid://ddicfq8ghyb4e" path="res://Art/ui/map/map.png" id="1_ro55w"]
 [ext_resource type="Texture2D" uid="uid://bpunrjrakjihw" path="res://Art/ui/map/map_0_object_oceanCurrents.png" id="2_6yc6o"]
-[ext_resource type="Texture2D" uid="uid://53l0oqwue3it" path="res://Art/ui/map/ex/map_ex.png" id="2_njngi"]
 [ext_resource type="Texture2D" uid="uid://bj7bpxlftra65" path="res://Art/ui/map/map_1_object_fishes.png" id="3_d1580"]
 [ext_resource type="Texture2D" uid="uid://ciqycrtk7tcvc" path="res://Art/ui/map/player_view/compass/기본.png" id="3_vhrv6"]
 [ext_resource type="Texture2D" uid="uid://bquc2tgj5o0yh" path="res://Art/ui/map/map_1_object_shark.png" id="4_5ej7w"]
@@ -14,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ctrdbhfrhr4ws" path="res://Maintenance/maintenance.tscn" id="10_ptuj4"]
 [ext_resource type="PackedScene" uid="uid://goww6w3113by" path="res://Player/Equipment/equipment.tscn" id="11_a0x20"]
 [ext_resource type="PackedScene" uid="uid://cpuvxwn4ss1sf" path="res://Player/Inventory/inventory.tscn" id="12_vhrv6"]
+[ext_resource type="Texture2D" uid="uid://butiqryig8kkm" path="res://Art/참고용/image.png" id="14_vhrv6"]
 
 [node name="Map" type="Control" unique_id=239219245]
 layout_mode = 3
@@ -153,9 +153,9 @@ visible = false
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=694857322]
 visible = false
 modulate = Color(1, 1, 1, 0.47843137)
-position = Vector2(800, 1900)
-scale = Vector2(4, 4)
-texture = ExtResource("2_njngi")
+position = Vector2(799.49994, 445.5)
+scale = Vector2(2.0240507, 1.9977578)
+texture = ExtResource("14_vhrv6")
 
 [connection signal="gui_input" from="Background/TextureButton" to="." method="_on_texture_button_gui_input"]
 [connection signal="pressed" from="Background/TextureButton" to="." method="_on_texture_button_pressed"]

@@ -57,14 +57,14 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_2dd1r")
 [node name="Stone_After" type="Label" parent="." unique_id=1882930470]
 layout_mode = 0
 offset_left = 222.0
-offset_top = 30.0
+offset_top = 29.0
 offset_right = 317.0
-offset_bottom = 57.0
+offset_bottom = 56.0
 theme_override_colors/font_color = Color(0.54901963, 0.4509804, 0.29411766, 1)
 theme_override_fonts/font = ExtResource("3_5o5bn")
 theme_override_font_sizes/font_size = 22
 text = "100000000"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Stone_Level_Container" type="VBoxContainer" parent="." unique_id=1206702372]
@@ -614,67 +614,25 @@ texture = ExtResource("2_nfgg6")
 region_enabled = true
 region_rect = Rect2(1690, 131, 1225, 7)
 
-[node name="PlayerApplyButton" type="TextureButton" parent="." unique_id=994271401]
+[node name="PlayerApplyButton" type="Button" parent="." unique_id=184492801]
 layout_mode = 0
 offset_left = 67.0
 offset_top = 751.0
 offset_right = 187.0
 offset_bottom = 796.0
-
-[node name="PlayerApply_Normal" type="Sprite2D" parent="PlayerApplyButton" unique_id=465659886]
-position = Vector2(60, 23)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nfgg6")
-region_enabled = true
-region_rect = Rect2(1841, 1482, 239, 89)
-
-[node name="PlayerApply_Over" type="Sprite2D" parent="PlayerApplyButton" unique_id=116915213]
-visible = false
-position = Vector2(60, 23)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nfgg6")
-region_enabled = true
-region_rect = Rect2(2181, 1482, 239, 89)
-
-[node name="PlayerApply_Text" type="Label" parent="PlayerApplyButton" unique_id=647213721]
-layout_mode = 0
-offset_right = 120.0
-offset_bottom = 45.0
-theme_override_fonts/font = ExtResource("3_5o5bn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_uit0i")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xje1u")
 text = "적용"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="PlayerResetButton" type="TextureButton" parent="." unique_id=1574143570]
+[node name="PlayerResetButton" type="Button" parent="." unique_id=636822098]
 layout_mode = 0
 offset_left = 223.0
 offset_top = 751.0
 offset_right = 343.0
 offset_bottom = 796.0
-
-[node name="PlayerReset_Normal" type="Sprite2D" parent="PlayerResetButton" unique_id=2040681243]
-position = Vector2(60, 23)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nfgg6")
-region_enabled = true
-region_rect = Rect2(1841, 1482, 239, 89)
-
-[node name="PlayerReset_Over" type="Sprite2D" parent="PlayerResetButton" unique_id=1427385099]
-visible = false
-position = Vector2(60, 23)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_nfgg6")
-region_enabled = true
-region_rect = Rect2(2181, 1482, 239, 89)
-
-[node name="PlayerReset_Text" type="Label" parent="PlayerResetButton" unique_id=777546085]
-layout_mode = 0
-offset_right = 120.0
-offset_bottom = 45.0
-theme_override_fonts/font = ExtResource("3_5o5bn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_uit0i")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xje1u")
 text = "취소"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=853965332]
 visible = false
@@ -1246,7 +1204,7 @@ text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="." unique_id=1495600831]
+[node name="ResetButton" type="Button" parent="." unique_id=1495600831]
 layout_mode = 0
 offset_left = 698.0
 offset_top = 752.0
@@ -1259,24 +1217,26 @@ text = "레벨 초기화"
 [node name="Reset" type="Label" parent="." unique_id=2022042918]
 visible = false
 layout_mode = 0
-offset_top = 306.0
-offset_right = 850.0
-offset_bottom = 445.0
+offset_left = 269.0
+offset_top = 295.0
+offset_right = 669.0
+offset_bottom = 486.0
 theme_override_fonts/font = ExtResource("3_5o5bn")
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxTexture_vijx5")
-text = "모든 포인트가 초기화 됩니다."
+text = "레벨이 초기화 됩니다
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Reset_Yes" type="Button" parent="Reset" unique_id=410795565]
 z_index = 2
 layout_mode = 0
-offset_left = 145.0
-offset_top = 182.0
-offset_right = 323.0
-offset_bottom = 327.0
-theme_override_font_sizes/font_size = 100
+offset_left = 80.0
+offset_top = 118.0
+offset_right = 172.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxTexture_cjn88")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_m2aej")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2y4bs")
@@ -1285,11 +1245,11 @@ text = "YES"
 [node name="Reset_No" type="Button" parent="Reset" unique_id=541120260]
 z_index = 2
 layout_mode = 0
-offset_left = 523.0
-offset_top = 182.0
-offset_right = 688.0
-offset_bottom = 327.0
-theme_override_font_sizes/font_size = 100
+offset_left = 220.0
+offset_top = 118.0
+offset_right = 312.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxTexture_cjn88")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2y4bs")
 text = "NO"
@@ -1312,12 +1272,8 @@ text = "NO"
 [connection signal="pressed" from="Stat_Up_Container/Adapt_Container/Pont_Container/AdaptDownButton" to="." method="_on_adapt_down_button_pressed"]
 [connection signal="pressed" from="Stat_Up_Container/Luck_Container/Pont_Container/LuckUpButton" to="." method="_on_luck_up_button_pressed"]
 [connection signal="pressed" from="Stat_Up_Container/Luck_Container/Pont_Container/LuckDownButton" to="." method="_on_luck_down_button_pressed"]
-[connection signal="mouse_entered" from="PlayerApplyButton" to="." method="_on_player_apply_button_mouse_entered"]
-[connection signal="mouse_exited" from="PlayerApplyButton" to="." method="_on_player_apply_button_mouse_exited"]
 [connection signal="pressed" from="PlayerApplyButton" to="." method="_on_player_apply_button_pressed"]
-[connection signal="mouse_entered" from="PlayerResetButton" to="." method="_on_player_reset_button_mouse_entered"]
-[connection signal="mouse_exited" from="PlayerResetButton" to="." method="_on_player_reset_button_mouse_exited"]
 [connection signal="pressed" from="PlayerResetButton" to="." method="_on_player_reset_button_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ResetButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Reset/Reset_Yes" to="." method="_on_reset_yes_pressed"]
 [connection signal="pressed" from="Reset/Reset_No" to="." method="_on_reset_no_pressed"]

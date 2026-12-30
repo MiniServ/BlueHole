@@ -145,6 +145,5 @@ layer = 99
 script = ExtResource("1_byxlf")
 
 [node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=932539387]
-scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_f6dv8")
 animation = &"click"
